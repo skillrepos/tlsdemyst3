@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real RAG in your browser — Kettlewick lab</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --navy:#002060; --blue:#003366; --orange:#ED7D31; --purple:#7030A0; --pale:#DCE9F7; --line:#D9D9D9; --ink:#222; --grey:#5b6470; --green:#2E7D32; --red:#C00000; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, "Segoe UI", Calibri, Roboto, Arial, sans-serif; color:var(--ink); background:#f5f7fa; font-size:17px; line-height:1.45; }
+  header { background:var(--navy); color:#fff; padding:18px 16px 14px; }
+  header h1 { margin:0 0 4px; font-size:22px; }
+  header p { margin:0; opacity:.9; font-size:15px; }
+  nav { background:#fff; border-bottom:1px solid var(--line); padding:8px 12px; font-size:15px; display:flex; gap:14px; flex-wrap:wrap; }
+  nav a { color:var(--blue); text-decoration:none; padding:4px 0; }
+  nav a.here { font-weight:700; border-bottom:3px solid var(--orange); }
+  main { max-width:760px; margin:0 auto; padding:12px 12px 60px; }
+  .ready { margin:12px 0; padding:10px 12px; border-radius:10px; background:#fff; border:1px solid var(--line); font-size:15px; }
+  .ready b { color:var(--blue); }
+  .bar { height:8px; background:#e6eaf0; border-radius:4px; overflow:hidden; margin-top:6px; }
+  .bar i { display:block; height:100%; width:0; background:var(--orange); transition:width .2s; }
+  section.step { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; margin:12px 0; }
+  section.step.locked { opacity:.45; }
+  .num { display:inline-flex; width:32px; height:32px; border-radius:8px; background:var(--orange); color:#fff; font-weight:700; align-items:center; justify-content:center; margin-right:8px; }
+  h2 { font-size:19px; margin:0 0 6px; color:var(--blue); display:flex; align-items:center; }
+  p.what { margin:4px 0 10px; color:var(--grey); font-size:15.5px; }
+  button { font:inherit; font-weight:600; border:0; border-radius:10px; padding:11px 16px; background:var(--blue); color:#fff; cursor:pointer; }
+  button:disabled { background:#aab3c0; cursor:default; }
+  button.ghost { background:#fff; color:var(--blue); border:1.5px solid var(--blue); padding:8px 12px; font-weight:500; font-size:15px; }
+  .out { margin-top:10px; }
+  .fact { background:var(--pale); border-radius:8px; padding:8px 10px; font-weight:600; color:var(--blue); }
+  details { margin-top:8px; }
+  summary { cursor:pointer; color:var(--blue); font-size:15px; }
+  .box { background:#f7f8fa; border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-top:6px; font-size:14.5px; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size:13px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; }
+  input[type=text] { width:100%; font:inherit; padding:11px 12px; border:1.5px solid #9aa5b4; border-radius:10px; margin-bottom:8px; }
+  .hit { border:1px solid var(--line); border-radius:10px; padding:10px; margin-top:8px; }
+  .hit .head { display:flex; justify-content:space-between; gap:8px; font-weight:700; color:var(--blue); font-size:15.5px; }
+  .hit .score { white-space:nowrap; }
+  .meter { height:8px; background:#e6eaf0; border-radius:4px; margin:6px 0; overflow:hidden; }
+  .meter i { display:block; height:100%; }
+  .strong { color:var(--green); } .fair { color:#9a6700; } .weak { color:var(--red); }
+  .note { border-left:0; background:#EFE6F6; color:var(--purple); border-radius:8px; padding:9px 11px; margin-top:10px; font-weight:600; font-size:15.5px; }
+  .warn { background:#F9E3E3; color:var(--red); }
+  textarea { width:100%; min-height:210px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size:13px; border:1.5px solid #9aa5b4; border-radius:10px; padding:10px; }
+  footer { text-align:center; color:var(--grey); font-size:13px; margin-top:24px; }
+  .err { background:#F9E3E3; color:var(--red); padding:10px; border-radius:8px; margin-top:8px; font-size:15px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Real RAG, in your browser</h1>
+  <p>AI Demystified for Tech Leaders · Lab 2 · Kettlewick is a made-up shop</p>
+</header>
+<nav><a href="./">All labs</a><a class="here" href="rag.html">Lab 2: Real RAG</a><a href="mcp.html">Lab 4: Plug it in</a></nav>
+<main>
+  <div class="ready" id="ready">
+    <span id="readyText">Getting the lab ready… a one-time download of about 25&nbsp;MB. You can read on while it loads.</span>
+    <div class="bar"><i id="readyBar"></i></div>
+  </div>
+
+  <section class="step" id="s1">
+    <h2><span class="num">1</span>Read the PDF</h2>
+    <p class="what">The document is a 4-page customer care handbook. A PDF is made for printing, so the first job is to pull the plain text out of it.</p>
+    <button id="b1">Read the PDF</button> <a href="kettlewick-handbook.pdf" target="_blank" rel="noopener" style="margin-left:10px;font-size:15px">See the PDF</a>
+    <div class="out" id="o1"></div>
+  </section>
+
+  <section class="step locked" id="s2">
+    <h2><span class="num">2</span>Split it into passages</h2>
+    <p class="what">A whole document is too much to search or to hand to a model at once. So it is cut into short passages — here, one per section.</p>
+    <button id="b2" disabled>Split into passages</button>
+    <div class="out" id="o2"></div>
+  </section>
+
+  <section class="step locked" id="s3">
+    <h2><span class="num">3</span>Turn each passage into numbers, and store them</h2>
+    <p class="what">A small model turns each passage into a list of 384 numbers that stands for its meaning. Passages about similar things get similar numbers. The lists go into a vector database, which is built to find the closest ones fast.</p>
+    <button id="b3" disabled>Turn into numbers and store</button>
+    <div class="out" id="o3"></div>
+  </section>
+
+  <section class="step locked" id="s4">
+    <h2><span class="num">4</span>Ask a question</h2>
+    <p class="what">Your question is turned into numbers the same way. The database returns the three passages whose numbers are closest to it.</p>
+    <input type="text" id="q" value="I bought a blender 45 days ago. Can I get my money back?" aria-label="Your question">
+    <div class="chips">
+      <button class="ghost" data-q="I bought a blender 45 days ago. Can I get my money back?">Blender, 45 days</button>
+      <button class="ghost" data-q="My parcel turned up smashed. What now?">Parcel turned up smashed</button>
+      <button class="ghost" data-q="Do you sell gift cards?">Gift cards</button>
+    </div>
+    <button id="b4" disabled>Find the closest passages</button>
+    <div class="out" id="o4"></div>
+  </section>
+
+  <section class="step locked" id="s5">
+    <h2><span class="num">5</span>Hand it to a model</h2>
+    <p class="what">This is the last step of RAG: the passages and your question are put into one message for a model to answer from. Copy it into any chatbot, or open the expected answer below.</p>
+    <div class="out" id="o5"></div>
+  </section>
+
+  <footer>Everything on this page runs on your own device. Nothing you type is sent anywhere.<br>© 2026 Brent C. Laster &amp; Tech Skills Transformations LLC</footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

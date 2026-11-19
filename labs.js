@@ -1,0 +1,205 @@
+// AI Demystified for Tech Leaders — the lab page (all ten labs).
+// Answers are kept in this browser only (localStorage). Nothing is sent anywhere.
+const KEY = 'tlsdemyst-answers-v1';
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// ---------- rows that repeat ----------
+const ACTIONS = ['Read the ticket', 'Look up the order', 'Check payment records', 'Draft a reply', 'Send the reply', 'Refund $20', 'Refund $500', 'Change the customer’s email address'];
+$('l3rows').innerHTML = ACTIONS.map((a, i) => `
+  <div class="item"><div class="t">${i + 1}. ${a}</div>
+    <div class="seg" data-label="${i + 1}. ${a}">
+      <label><input type="radio" name="l3.${i}" value="Alone"><span>Alone</span></label>
+      <label><input type="radio" name="l3.${i}" value="Person approves"><span>Person</span></label>
+      <label><input type="radio" name="l3.${i}" value="Never"><span>Never</span></label>
+    </div>
+    <input type="text" placeholder="Why?" aria-label="Why, for: ${a}" data-k="l3.${i}.why" data-label="   why">
+  </div>`).join('');
+
+$('l6rows').innerHTML = [1, 2, 3].map((n) => `
+  <div class="item" data-l6="${n}">
+    <label class="f" for="l6t${n}" style="margin-top:0">AI tool ${n}</label>
+    <input type="text" id="l6t${n}" data-k="l6.${n}.tool" data-label="Tool ${n}">
+    <div class="checks">
+      <label><input type="checkbox" data-k="l6.${n}.private" data-label="   sees private data"><span><b>Sees private data:</b> customer records, email, files, source code.</span></label>
+      <label><input type="checkbox" data-k="l6.${n}.outside" data-label="   reads outsiders' content"><span><b>Reads outsiders’ content:</b> anything written by people outside your company, such as incoming email, web pages or uploaded documents.</span></label>
+      <label><input type="checkbox" data-k="l6.${n}.send" data-label="   can send things out"><span><b>Can send things out:</b> it can send email or messages, post, or change records without a person doing it.</span></label>
+    </div>
+    <span class="flag">All three ticks. Look at this one first.</span>
+  </div>`).join('');
+
+const QUESTIONS = [
+  ['value', 'Value', 'Which number moves: time, cost, quality or revenue? Who has signed up to be measured on it?', false],
+  ['feas', 'Feasibility', 'Is the data available and clean? Does a bought tool already do this? Can one team own it end to end?', false],
+  ['risk', 'Risk', 'What can it see? What can it do without approval? What is the worst it could do if it were tricked?', true],
+  ['meas', 'Measurability', 'Is there a baseline today? Can we see a result inside 90 days, on one workflow?', true],
+];
+$('l9rows').innerHTML = QUESTIONS.map(([k, name, q, gate], i) => `
+  <div class="item"><div class="t">${i + 1}. ${name}${gate ? ' <span style="color:var(--red)">(must pass)</span>' : ''}</div>
+    <div>${q}</div>
+    <div class="seg" data-label="${name}, score">
+      <label><input type="radio" name="l9.${k}" value="1"${gate ? ' data-gate' : ''}><span>1</span></label>
+      <label><input type="radio" name="l9.${k}" value="2"><span>2</span></label>
+      <label><input type="radio" name="l9.${k}" value="3"><span>3</span></label>
+    </div>
+    <textarea rows="2" placeholder="What I would ask" aria-label="What I would ask about ${name}" data-k="l9.${k}.ask" data-label="   I would ask"></textarea>
+  </div>`).join('');
+
+// ---------- save and restore ----------
+let store = {};
+try { store = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch { store = {}; }
+let canSave = true;
+function persist() {
+  try { localStorage.setItem(KEY, JSON.stringify(store)); canSave = true; }
+  catch { canSave = false; }
+  $('status').textContent = canSave ? 'Saved on this device.' : 'This browser is not saving answers (private mode?). Copy or print them before you close the page.';
+}
+const fields = () => [...document.querySelectorAll('[data-k]')];
+const radios = () => [...document.querySelectorAll('input[type=radio]')];
+function grow(t) { if (t.tagName === 'TEXTAREA') { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; } }
+
+function restore() {
+  for (const f of fields()) {
+    const v = store[f.dataset.k];
+    if (f.type === 'checkbox') f.checked = !!v; else f.value = v == null ? '' : v;
+    grow(f);
+  }
+  for (const r of radios()) r.checked = store[r.name] === r.value;
+  refresh();
+}
+function refresh() {
+  // Lab 1: the count button needs a guess first
+  for (const item of document.querySelectorAll('[data-line]')) {
+    item.querySelector('.countbtn').disabled = item.querySelector('.guess').value === '';
+  }
+  // Lab 6: mark a tool with all three ticks
+  for (const item of document.querySelectorAll('[data-l6]')) {
+    item.classList.toggle('three', [...item.querySelectorAll('input[type=checkbox]')].every((c) => c.checked));
+  }
+  // Lab 9: a 1 on a question that must pass
+  $('l9gate').hidden = !document.querySelector('input[data-gate]:checked');
+}
+document.addEventListener('input', (e) => {
+  const f = e.target;
+  if (f.dataset && f.dataset.k) { store[f.dataset.k] = f.type === 'checkbox' ? f.checked : f.value; grow(f); persist(); }
+  else if (f.type === 'radio') { store[f.name] = f.value; persist(); }
+  refresh();
+});
+
+// ---------- Lab 1: the counter ----------
+let tokenizer = null;
+async function loadTokenizer() {
+  if (!tokenizer) tokenizer = import('./vendor/tokenizer.min.js');
+  return tokenizer;
+}
+function showPieces(el, parts) {
+  el.innerHTML = parts.map((p) => `<span>${esc(p.text).replace(/ /g, '·') || '&nbsp;'}</span>`).join('');
+}
+for (const item of document.querySelectorAll('[data-line]')) {
+  const btn = item.querySelector('.countbtn');
+  btn.addEventListener('click', async () => {
+    const label = btn.textContent; btn.textContent = 'Counting…'; btn.disabled = true;
+    try {
+      const t = await loadTokenizer();
+      const parts = t.pieces(item.querySelector('.sample').textContent);
+      const c = item.querySelector('.count');
+      c.value = parts.length; store[c.dataset.k] = String(parts.length); persist();
+      showPieces(item.querySelector('.tok'), parts);
+      $('tokErr').innerHTML = '';
+    } catch (err) {
+      tokenizer = null;
+      $('tokErr').innerHTML = '<div class="note warn">The counter could not load. Use the tokenizer page linked below and type the count in yourself.</div>';
+    }
+    btn.textContent = label; refresh();
+  });
+}
+let ownTimer = null;
+$('ownText').addEventListener('input', () => {
+  clearTimeout(ownTimer);
+  ownTimer = setTimeout(async () => {
+    const text = $('ownText').value;
+    if (!text) { $('ownTok').innerHTML = ''; $('ownCount').textContent = ''; return; }
+    try {
+      const t = await loadTokenizer(); const parts = t.pieces(text);
+      showPieces($('ownTok'), parts);
+      $('ownCount').textContent = parts.length + (parts.length === 1 ? ' piece' : ' pieces') + ' for ' + text.length + ' characters. A dot marks a space.';
+    } catch { $('ownCount').textContent = 'The counter could not load.'; }
+  }, 200);
+});
+
+// ---------- Lab 5: copy the sample text ----------
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch {
+    const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch { ok = false; }
+    ta.remove(); return ok;
+  }
+}
+for (const b of document.querySelectorAll('[data-copy]')) {
+  b.addEventListener('click', async () => {
+    const ok = await copyText($(b.dataset.copy).textContent);
+    $('l5copied').textContent = ok ? 'Copied. Paste it into your chatbot.' : 'Could not copy. Press and hold the text to select it.';
+  });
+}
+
+// ---------- Lab 8: check the arithmetic ----------
+const num = (s) => { const n = parseFloat(String(s).replace(/[$,\s]/g, '')); return Number.isFinite(n) ? n : null; };
+$('l8check').addEventListener('click', () => {
+  for (const item of document.querySelectorAll('[data-l8]')) {
+    const [bill, save] = item.querySelectorAll('input');
+    const b = num(bill.value), s = num(save.value);
+    const mark = (v, want) => v == null ? '<span class="hint">not filled in</span>' : v === want ? '<span class="ok">✓ correct</span>' : '<span class="no">✗ try again</span>';
+    item.querySelector('.res').innerHTML = `Monthly bill: ${mark(b, +item.dataset.bill)} · Saved: ${mark(s, +item.dataset.save)}`;
+  }
+});
+
+// ---------- keep your answers ----------
+function answersAsText() {
+  const out = ['AI Demystified for Tech Leaders — my lab answers', ''];
+  for (const lab of document.querySelectorAll('section.lab')) {
+    const lines = [];
+    const seen = new Set();
+    for (const el of lab.querySelectorAll('[data-k], .seg[data-label], .checks[data-label]')) {
+      if (el.dataset.k) {
+        if (el.type === 'checkbox') { if (el.checked) lines.push(el.dataset.label + ': yes'); }
+        else if (el.value.trim()) lines.push(el.dataset.label + ': ' + el.value.trim().replace(/\n/g, '; '));
+      } else {
+        const r = el.querySelector('input[type=radio]:checked');
+        if (r && !seen.has(r.name)) { seen.add(r.name); lines.push(el.dataset.label + ': ' + r.value); }
+      }
+    }
+    if (lines.length) out.push(lab.dataset.lab, ...lines.map((l) => '  ' + l), '');
+  }
+  return out.length > 2 ? out.join('\n') : '';
+}
+let clearArmed = null;
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const act = b.dataset.act;
+  if (act === 'print') {
+    document.querySelectorAll('textarea[data-k]').forEach(grow);
+    window.print();
+  } else if (act === 'copy') {
+    const text = answersAsText();
+    if (!text) { $('status').textContent = 'There are no answers to copy yet.'; $('status').scrollIntoView({ block: 'center' }); return; }
+    const ok = await copyText(text);
+    const box = $('copyBox'); box.value = text; box.style.display = 'block'; grow(box);
+    $('status').textContent = ok ? 'Copied. Paste it into an email or note to yourself. The text is also shown below.' : 'Could not copy automatically. Select the text below and copy it.';
+    box.scrollIntoView({ block: 'center' });
+  } else if (act === 'clear') {
+    if (clearArmed !== b) {
+      clearArmed = b; b.textContent = 'Press again to erase every answer on this page';
+      setTimeout(() => { if (clearArmed === b) { clearArmed = null; b.textContent = 'Clear my answers'; } }, 5000);
+      return;
+    }
+    clearArmed = null; b.textContent = 'Clear my answers';
+    store = {}; try { localStorage.removeItem(KEY); } catch { /* nothing to remove */ }
+    restore();
+    document.querySelectorAll('.tok, .res').forEach((el) => { el.innerHTML = ''; });
+    $('copyBox').style.display = 'none';
+    $('status').textContent = 'All answers cleared.';
+  }
+});
+
+restore();
