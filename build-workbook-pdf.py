@@ -214,7 +214,7 @@ d.step("<b>Guess first.</b> Read this ticket:", after=4)
 d.boxed("<i>“The same blender is $15 cheaper at another shop. Not complaining, I love Kettlewick, just thought you'd want to know!”</i>", TD, SAMPLE, x=IND, bar=NAVY, after=4)
 d.radios("The priority I would give it", "l3r_mine", ["P1", "P2", "P3", "P4"], after=2)
 d.radios("What I think the AI will say", "l3r_guess", ["P1", "P2", "P3", "P4"], after=0)
-d.para("<b>P1</b> = most urgent &nbsp;·&nbsp; <b>P4</b> = least urgent", SMALL, x=IND, after=6)
+d.para("The same four levels the AI is given: <b>P1</b> = Critical &nbsp;·&nbsp; <b>P2</b> = High &nbsp;·&nbsp; <b>P3</b> = Medium &nbsp;·&nbsp; <b>P4</b> = Low", SMALL, x=IND, after=6)
 d.step("<b>Just ask.</b> Open a <b>new chat</b>. Copy the first message (“Just ask”) from the lab page and send it. Write the AI’s five answers in the <b>Just ask</b> column in step 5.", after=5)
 d.step("<b>Now see Kettlewick’s rules.</b> These are the rules the company actually uses:", after=3)
 for r in ["Any mention of <b>another shop</b> is <b>P1</b>, even when the customer is happy.",

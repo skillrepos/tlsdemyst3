@@ -111,7 +111,7 @@ RAG is a search, then a hand-over. The search matches on meaning, not on matchin
 
    > *"The same blender is $15 cheaper at another shop. Not complaining, I love Kettlewick, just thought you'd want to know!"*
 
-   Write down the priority you would give it: **P1** (most urgent), **P2**, **P3** or **P4** (least urgent). Then write down what you think the AI will say.
+   Write down the priority you would give it, using the same four levels the AI will be given: **P1-Critical**, **P2-High**, **P3-Medium** or **P4-Low**. Then write down what you think the AI will say.
 
 2. **Just ask.** Open a **new chat**. Copy everything in the box below and send it. (On the lab page there is a **Copy** button.)
 
