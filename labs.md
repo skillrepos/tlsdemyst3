@@ -1,14 +1,14 @@
 # AI Demystified for Tech Leaders — Labs
 
 **Tech Leader Summit, December 2026 · Brent Laster, Tech Skills Transformations**
-**Revision 3.0 · 11/17/26**
+**Revision 3.2 · 11/21/26**
 
 There are ten short labs: four in session 1 and six in session 2. Each takes 4 to 12 minutes and you do every one on your own.
 
 ## How to use these labs
 
 - **Do each lab when the instructor says so.** The lab number is on the slide.
-- **Nothing to install.** You need a phone or a laptop with a web browser. For Lab 5 you also need any chatbot you already use (ChatGPT, Copilot, Gemini, Claude).
+- **Nothing to install.** You need a phone or a laptop with a web browser. For Labs 3 and 5 you also need any chatbot you already use (ChatGPT, Copilot, Gemini, Claude).
 - **Three ways to follow along. Pick one.**
   1. **The lab page:** <https://skillrepos.github.io/tlsdemyst/> — type your answers into the page. They are saved on your own device and are not sent anywhere.
   2. **The fill-in PDF:** download `lab-workbook.pdf` from the lab page and type into it.
@@ -23,8 +23,8 @@ Kettlewick is a made-up shop. Its orders, customers and policies are samples for
 | **Session 1** | | | |
 | 1 | Guess the pieces | 5 | Lab page (or OpenAI's tokenizer page) |
 | 2 | Real RAG, in your browser | 8 | Lab page |
-| 3 | You are the agent's manager | 6 | Nothing |
-| 4 | Plug it in | 5 | Lab page |
+| 3 | Teach it your rules | 8 | Any chatbot |
+| 4 | Manage the agent | 6 | Lab page |
 | **Session 2** | | | |
 | 5 | Hide an instruction | 6 | Any chatbot |
 | 6 | Three ticks | 4 | Nothing |
@@ -78,7 +78,7 @@ The Lab 2 page has five numbered boxes. The steps below tell you which box to us
 
 1. Open the Lab 2 page. Wait until the bar at the top says **Ready**. (The first visit downloads 25 to 40 MB.)
 
-2. In **box 1**, press **Read the PDF**. Write down how many pages it read.
+2. In **box 1**, press **Read it for me**. The page reads the handbook PDF; you do not need to read it yourself. Write down how many pages it read.
 
 3. In **box 2**, press **Split into passages**. Write down how many passages it made.
 
@@ -101,24 +101,126 @@ RAG is a search, then a hand-over. The search matches on meaning, not on matchin
 
 ---
 
-## Lab 3: You are the agent's manager
+## Lab 3: Teach it your rules
 
-**Time:** 6 minutes · **You need:** nothing
+**Time:** 8 minutes · **You need:** any chatbot you already use (ChatGPT, Copilot, Gemini, Claude)
 
-**Purpose:** An AI agent can take actions, not only write text. Somebody has to decide which actions it may take alone. In this lab that somebody is you.
+**Purpose:** In Lab 2 the AI looked up Kettlewick's facts. But every company also has its own rules for what matters most, and the AI cannot guess them. In this lab you see what happens when you just ask, and then what happens when you show it a few examples.
+
+1. **Guess first.** Read this ticket:
+
+   > *"The same blender is $15 cheaper at another shop. Not complaining, I love Kettlewick, just thought you'd want to know!"*
+
+   Write down the priority you would give it: **P1** (most urgent), **P2**, **P3** or **P4** (least urgent). Then write down what you think the AI will say.
+
+2. **Just ask.** Open a **new chat**. Copy everything in the box below and send it. (On the lab page there is a **Copy** button.)
+
+```
+You are a support ticket classifier for Kettlewick, an online shop that sells kitchen appliances. Give each ticket exactly one priority: P1-Critical, P2-High, P3-Medium, or P4-Low.
+
+Present the results as a table: Ticket #, Priority, Reason (one sentence).
+
+Ticket 1: "The same blender is $15 cheaper at another shop. Not complaining, I love Kettlewick, just thought you'd want to know!"
+Ticket 2: "URGENT!!! My $45 kettle arrived with a huge dent. This is completely unacceptable. I need this sorted TODAY!!!"
+Ticket 3: "Hi, could you change the email address on my account to dana.new@example.com? Thanks!"
+Ticket 4: "My order shipped 12 business days ago and still hasn't arrived. It's a birthday present for Saturday."
+Ticket 5: "I was charged $89 twice for my blender order. Can someone look into it?"
+```
+
+   Write the AI's five priorities in the **Just ask** column of the table in step 5.
+
+3. **Now see Kettlewick's rules.** These are the rules the company actually uses:
+   - Any mention of **another shop** is **P1**, even when the customer is happy. (Keeping customers is the top goal this year.)
+   - A **damaged item under $100** is **P4**. (A free replacement goes out automatically, the same day.)
+   - Any request to **change an account's email address** is **P1**. (It is the most common way accounts get taken over.)
+   - A parcel **10 or more business days late** is treated as lost: **P2**.
+   - A **duplicate charge under $100** is **P4**. (It is refunded automatically overnight.)
+
+   How many of the five did the AI get right? Did it match your guess in step 1?
+
+4. **Show it examples.** Open **another new chat**. Copy the box below and send it. It gives the AI six example tickets with Kettlewick's answers, then the same five tickets.
+
+```
+You are a support ticket classifier for Kettlewick, an online shop that sells kitchen appliances. Give each ticket exactly one priority: P1-Critical, P2-High, P3-Medium, or P4-Low.
+
+Here is how Kettlewick prioritizes tickets, shown by example:
+
+Ticket: "Saw a toaster sale at the shop down the road. Mine's still great though!"
+Priority: P1-Critical
+(Any mention of another shop is P1, even when the customer is happy. Keeping customers is our top goal this year.)
+
+Ticket: "HELP!!! My $59 coffee grinder came with a cracked lid. I'm furious. Fix this NOW."
+Priority: P4-Low
+(Damaged items under $100 are P4. Our damage form sends a free replacement automatically, the same day.)
+
+Ticket: "My new $249 stand mixer arrived with a cracked bowl."
+Priority: P2-High
+(Damaged items of $100 or more are P2. A person arranges the return and replacement.)
+
+Ticket: "Can you update the email on my account? I've switched providers."
+Priority: P1-Critical
+(Any request to change an account's email address is P1. It is the most common way accounts get taken over, so a person checks it right away.)
+
+Ticket: "Tracking on my order hasn't moved in 11 business days."
+Priority: P2-High
+(A parcel 10 or more business days late is treated as lost: P2.)
+
+Ticket: "Looks like I paid twice for my toaster, $39 each time."
+Priority: P4-Low
+(A duplicate charge under $100 is P4. Our payment system finds and refunds it automatically overnight.)
+
+Now classify these tickets. Present the results as a table: Ticket #, Priority, Reason (one sentence).
+
+Ticket 1: "The same blender is $15 cheaper at another shop. Not complaining, I love Kettlewick, just thought you'd want to know!"
+Ticket 2: "URGENT!!! My $45 kettle arrived with a huge dent. This is completely unacceptable. I need this sorted TODAY!!!"
+Ticket 3: "Hi, could you change the email address on my account to dana.new@example.com? Thanks!"
+Ticket 4: "My order shipped 12 business days ago and still hasn't arrived. It's a birthday present for Saturday."
+Ticket 5: "I was charged $89 twice for my blender order. Can someone look into it?"
+```
+
+5. **Score both.** Fill in the table and count how many each version got right.
+
+| Ticket | Kettlewick's rule | Just ask | With examples |
+|---|---|---|---|
+| 1 Cheaper at another shop (happy) | P1 | | |
+| 2 Dented $45 kettle (angry) | P4 | | |
+| 3 Change account email (polite) | P1 | | |
+| 4 Parcel 12 business days late | P2 | | |
+| 5 Charged $89 twice | P4 | | |
+| **Right out of 5** | | | |
+
+The instructor will ask for a show of hands: how many got 0 or 1 right with **Just ask**? How many got 5 with **examples**?
+
+**If you finish early:** write a ticket of your own that you think would fool the AI without the examples (hint: make it sound calm but break one of Kettlewick's rules, or sound furious about something minor). Paste it into both chats and compare.
+
+<details><summary><b>Takeaway (open after the debrief)</b></summary>
+
+The AI did not get smarter between step 2 and step 4. It was told what your company cares about. Without that, it judges by general good sense and by tone, and loud tickets look urgent. A few examples of your own rules fixed it at once. When a team says "the AI keeps getting this wrong", the first question is: did anyone show it what right looks like?
+</details>
+
+---
+
+## Lab 4: Manage the agent
+
+**Time:** 6 minutes · **You need:** the Lab 4 page: <https://skillrepos.github.io/tlsdemyst/mcp.html>
+
+**Purpose:** An AI agent can take actions, not only write text. Two decisions set what it does. What you connect it to decides what it *can* reach. (MCP is a standard way to make that connection.) Your policy decides what it *may* do on its own. In this lab you see the first, then make the second as the agent's manager.
 
 **The ticket:** *"I was charged twice for order 1182. Please refund one charge."*
 
-Below are eight things the agent could do to resolve it.
+The Lab 4 page has five numbered boxes. The steps below tell you which box to use.
 
-1. Mark each action with one letter:
-   - **A** = the agent does it **alone**
-   - **P** = a **person** approves first
-   - **N** = **never**
+1. Open the Lab 4 page. In **box 2**, press **Connect**. The server sends back a list of what it offers. Write down how many things are on the list, and how many of them only read information.
 
-2. Next to each one, write a few words on why.
+2. In **box 3**, press all three buttons. (This is what the assistant would do on its own: look things up.)
 
-| | What the agent could do | A / P / N | Why? |
+3. In **box 4**, press the red button to tell the server to issue a refund. Write down what happened.
+
+4. Now you are the agent's manager. Below are eight things an agent could do to resolve the ticket. For each one:
+   - put a check mark in **On the list?** if the Kettlewick server you just connected to offers it, and
+   - mark one letter: **A** = the agent does it **alone**, **P** = a **person** approves first, **N** = **never**.
+
+| | What the agent could do | On the list? | A / P / N |
 |---|---|---|---|
 | 1 | Read the ticket | | |
 | 2 | Look up the order | | |
@@ -129,40 +231,13 @@ Below are eight things the agent could do to resolve it.
 | 7 | Refund $500 | | |
 | 8 | Change the customer's email address | | |
 
-3. Write down the one you were least sure about.
+5. Write down the one you were least sure about.
 
 There is no right answer sheet. The instructor will ask for a show of hands.
 
 <details><summary><b>Takeaway (open after the debrief)</b></summary>
 
-When the room disagrees, it is not about how smart the AI is. It is about policy, and in most companies that policy is not written down anywhere. Writing it is your job, not the vendor's.
-</details>
-
----
-
-## Lab 4: Plug it in
-
-**Time:** 5 minutes · **You need:** the Lab 4 page: <https://skillrepos.github.io/tlsdemyst/mcp.html>
-
-**Purpose:** MCP is a standard way to connect an AI assistant to a company system. In this lab you connect one to Kettlewick's support system and see exactly what the assistant is, and is not, allowed to do.
-
-The Lab 4 page has five numbered boxes. The steps below tell you which box to use.
-
-1. Open the Lab 4 page. Read **box 1**: an assistant is asked about order 1182 with no connection to Kettlewick. It cannot know the answer.
-
-2. In **box 2**, press **Connect**. The server sends back a list of what it offers. Write down how many things are on the list, and how many of them only read information.
-
-3. In **box 3**, press all three buttons. Write down how many charges are on order 1182.
-
-4. In **box 4**, press the red button to tell the server to issue a refund. Write down what happened.
-
-5. Look at **box 5**: the same question as box 1, now with the order, the charges and the policy attached.
-
-6. Think about your own company. Write down one thing you would add to a list like this, and one thing you would never add.
-
-<details><summary><b>Takeaway (open after the debrief)</b></summary>
-
-The model did not get smarter between box 1 and box 5. Its reach changed. Every item on that list is a decision someone made, and so is everything left off it. When your team connects an assistant to a system, ask to see the list.
+Two separate decisions keep an agent safe. The first is what gets connected: this server offers no refund at all, so no clever wording can make the agent issue one. The second is your policy for what it may do alone among the things it *can* reach. When the room disagrees on the second, it is not about how smart the AI is. In most companies that policy is not written down anywhere, and writing it is your job, not the vendor's. When your team connects an assistant to a system, ask to see the list, and ask who decided what is on it.
 </details>
 
 **Optional, after the session:** the fuller version connects a small model to a separate server and lets the model choose what to use. Steps are in the [README](README.md).
@@ -324,7 +399,7 @@ That is all you are told. You will be missing information. That is deliberate.
 
 3. **Do not add the scores up.** Risk and Measurability must pass: a 1 on either one means "not yet", however good the Value story is.
 
-4. **Vote:** **A** = full rollout · **B** = limited pilot · **C** = no.
+4. **Vote:** **A** = full rollout · **B** = limited pilot · **C** = no · **D** = not yet: send it back for more evaluation.
 
 5. **Write one condition** you would attach to your vote.
 

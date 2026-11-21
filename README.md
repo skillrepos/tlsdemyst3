@@ -4,10 +4,10 @@ This repository holds the ten labs of *AI Demystified for Tech Leaders* (Tech Le
 
 **Attendees: open the lab page — https://skillrepos.github.io/tlsdemyst/** — and follow along there. You can type your answers into the page (they stay on your own device), or download the fill-in PDF from it. The same ten labs are written out in [labs.md](labs.md).
 
-Two of the labs have a page of their own where you run something, and an optional deeper version in a GitHub Codespace:
+Two of the labs have a page of their own where you run something, and an optional deeper version in a GitHub Codespace. (Lab 3, Teach it your rules, uses any chatbot you already use; its two messages have Copy buttons on the lab page.)
 
 - **Lab 2: Real RAG.** You take a 4-page PDF, pull the text out, split it into passages, store the passages in a vector database, and search it with a question — the same steps every RAG system runs.
-- **Lab 4: Plug it in.** You connect an assistant to a system through MCP (the Model Context Protocol), see the list of things the system offers, use them, and find out what happens when you ask for something that is not on the list.
+- **Lab 4: Manage the agent.** You connect an assistant to a system through MCP (the Model Context Protocol), see the list of things the system offers, use them, and find out what happens when you ask for something that is not on the list. Then, as the agent's manager, you decide which actions it may take on its own.
 
 Kettlewick is a made-up shop. The handbook is a training sample, not a real policy.
 
@@ -20,14 +20,16 @@ There are two ways to do each lab. Both ways use the same made-up data and get t
 | Lab 2: vector database | Runs inside the browser page | Chroma, saved as a folder |
 | Lab 4: the server | Runs inside the browser page | A separate program the lab starts |
 | Who writes the answer | You paste the message into any chatbot | A small model running in the Codespace |
-| Time | Lab 2: 8 minutes. Lab 4: 5 minutes | 10–12 minutes each |
+| Time | Lab 2: 8 minutes. Lab 4: 6 minutes | 10–12 minutes each |
 
 ---
 
 ## Way 1: in your browser (everyone)
 
 - **Lab 2:** open **https://skillrepos.github.io/tlsdemyst/rag.html** (or tap **Lab 2: Real RAG** at the top of the lab page) and work through the five boxes on the page.
-- **Lab 4:** open **https://skillrepos.github.io/tlsdemyst/mcp.html** (or tap **Lab 4: Plug it in** at the top) and work through its five boxes.
+- **Lab 4:** open **https://skillrepos.github.io/tlsdemyst/mcp.html** (or tap **Lab 4: Manage the agent** at the top) and work through its five boxes.
+
+The Lab 2 and Lab 4 pages are **teal** and say "Lab 2 page · run the lab here" at the top. The lab page, which holds the steps and the answer boxes, is **navy**. They look different on purpose, so people with both open can tell which one they are on.
 
 The first visit to the Lab 2 page downloads about 25–40 MB (the small model that turns text into numbers, and the code that runs it). After that it is saved on your device. Nothing you type leaves your device.
 
@@ -41,7 +43,7 @@ The first visit to the Lab 2 page downloads about 25–40 MB (the small model th
 
 **2.** Wait for setup to finish — about 5 minutes. It installs the vector database and downloads two models: a small one that turns text into numbers, and one that writes answers. It is done when the terminal at the bottom shows a prompt and no more messages scroll past.
 
-**3.** Read the PDF. In the terminal, run:
+**3.** Have the script read the PDF. In the terminal, run:
 
 ```
 python codespace/rag_lab.py read
@@ -107,7 +109,7 @@ A good answer says the handbook does not say. Note what yours does.
 
 **11.** Open `codespace/rag_lab.py` in the editor. The whole pipeline is about 100 lines. Find the five functions that match the five steps: `read_pdf`, `split_into_passages`, `store`, `find_closest`, `build_message`.
 
-### Lab 4: Plug it in
+### Lab 4: Manage the agent (the connection part)
 
 Use the same Codespace. If you have not created it yet, do steps 1 and 2 of Lab 2 first.
 

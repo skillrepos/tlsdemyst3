@@ -3,26 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Real RAG in your browser — Kettlewick lab</title>
-<link rel="icon" href="data:,">
+<title>Lab 2 page — Real RAG in your browser</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A6672'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='white'%3E2%3C/text%3E%3C/svg%3E">
 <style>
-  :root { --navy:#002060; --blue:#003366; --orange:#ED7D31; --purple:#7030A0; --pale:#DCE9F7; --line:#D9D9D9; --ink:#222; --grey:#5b6470; --green:#2E7D32; --red:#C00000; }
+  /* This page is teal on purpose. The All labs page (index.html) is navy.
+     The two must not look alike: people have both open and need to tell at a glance which one they are on. */
+  :root { --navy:#07505A; --blue:#0A6672; --home:#002060; --orange:#ED7D31; --purple:#7030A0; --pale:#D9EEF0; --line:#D9D9D9; --ink:#222; --grey:#5b6470; --green:#2E7D32; --red:#C00000; }
   * { box-sizing: border-box; }
-  body { margin:0; font-family: -apple-system, "Segoe UI", Calibri, Roboto, Arial, sans-serif; color:var(--ink); background:#f5f7fa; font-size:17px; line-height:1.45; }
-  header { background:var(--navy); color:#fff; padding:18px 16px 14px; }
+  body { margin:0; font-family: -apple-system, "Segoe UI", Calibri, Roboto, Arial, sans-serif; color:var(--ink); background:#E9F4F5; font-size:17px; line-height:1.45; }
+  header { background:var(--blue); color:#fff; padding:18px 16px 14px; }
   header h1 { margin:0 0 4px; font-size:22px; }
   header p { margin:0; opacity:.9; font-size:15px; }
+  header .where { display:inline-block; background:#fff; color:var(--navy); font-weight:700; font-size:13px; letter-spacing:.05em; text-transform:uppercase; border-radius:20px; padding:3px 11px; margin:0 0 8px; }
   nav { background:#fff; border-bottom:1px solid var(--line); padding:8px 12px; font-size:15px; display:flex; gap:14px; flex-wrap:wrap; }
   nav a { color:var(--blue); text-decoration:none; padding:4px 0; }
   nav a.here { font-weight:700; border-bottom:3px solid var(--orange); }
-  main { max-width:760px; margin:0 auto; padding:12px 12px 60px; }
+  nav a::before { content:""; display:inline-block; width:10px; height:10px; border-radius:3px; background:var(--blue); margin-right:6px; }
+  nav a.all { color:var(--home); } nav a.all::before { background:var(--home); border-radius:50%; }
+  .youare { background:#fff; border:2px solid var(--blue); border-radius:12px; padding:11px 13px; margin:12px 0; font-size:15.5px; }
+  .youare b { color:var(--navy); } .youare a { color:var(--home); font-weight:600; }
+  main { max-width:760px; margin:0 auto; padding:2px 12px 60px; }
   .ready { margin:12px 0; padding:10px 12px; border-radius:10px; background:#fff; border:1px solid var(--line); font-size:15px; }
   .ready b { color:var(--blue); }
   .bar { height:8px; background:#e6eaf0; border-radius:4px; overflow:hidden; margin-top:6px; }
   .bar i { display:block; height:100%; width:0; background:var(--orange); transition:width .2s; }
-  section.step { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; margin:12px 0; }
+  section.step { background:#fff; border:1px solid var(--line); border-left:6px solid var(--blue); border-radius:12px; padding:14px; margin:12px 0; }
   section.step.locked { opacity:.45; }
-  .num { display:inline-flex; width:32px; height:32px; border-radius:8px; background:var(--orange); color:#fff; font-weight:700; align-items:center; justify-content:center; margin-right:8px; }
+  .num { display:inline-flex; width:32px; height:32px; border-radius:8px; background:var(--blue); color:#fff; font-weight:700; align-items:center; justify-content:center; margin-right:8px; }
   h2 { font-size:19px; margin:0 0 6px; color:var(--blue); display:flex; align-items:center; }
   p.what { margin:4px 0 10px; color:var(--grey); font-size:15.5px; }
   button { font:inherit; font-weight:600; border:0; border-radius:10px; padding:11px 16px; background:var(--blue); color:#fff; cursor:pointer; }
@@ -51,39 +58,41 @@
 </head>
 <body>
 <header>
+  <div class="where">Lab 2 page · run the lab here</div>
   <h1>Real RAG, in your browser</h1>
-  <p>AI Demystified for Tech Leaders · Lab 2 · Kettlewick is a made-up shop</p>
+  <p>AI Demystified for Tech Leaders · Kettlewick is a made-up shop</p>
 </header>
-<nav><a href="./">All labs</a><a class="here" href="rag.html">Lab 2: Real RAG</a><a href="mcp.html">Lab 4: Plug it in</a></nav>
+<nav><a class="all" href="./">All labs</a><a class="here" href="rag.html">Lab 2: Real RAG</a><a href="mcp.html">Lab 4: Manage the agent</a></nav>
 <main>
+  <div class="youare"><b>This is the Lab 2 page: you press the buttons here.</b> The steps to follow and the boxes for your answers are under Lab 2 on the navy <b>All labs</b> page, in your other tab. <a href="./#lab2" target="_blank" rel="noopener">Not open? Open the Lab 2 steps.</a></div>
   <div class="ready" id="ready">
     <span id="readyText">Getting the lab ready… a one-time download of about 25&nbsp;MB. You can read on while it loads.</span>
     <div class="bar"><i id="readyBar"></i></div>
   </div>
 
   <section class="step" id="s1">
-    <h2><span class="num">1</span>Read the PDF</h2>
-    <p class="what">The document is a 4-page customer care handbook. A PDF is made for printing, so the first job is to pull the plain text out of it.</p>
-    <button id="b1">Read the PDF</button> <a href="kettlewick-handbook.pdf" target="_blank" rel="noopener" style="margin-left:10px;font-size:15px">See the PDF</a>
+    <h2><span class="num">1</span>The page reads the PDF</h2>
+    <p class="what">The document is a 4-page customer care handbook. A PDF is made for printing, so the first job is to pull the plain text out of it. The page does that for you — you do not need to read the handbook yourself.</p>
+    <button id="b1">Read it for me</button> <a href="kettlewick-handbook.pdf" target="_blank" rel="noopener" style="margin-left:10px;font-size:15px">See the PDF</a>
     <div class="out" id="o1"></div>
   </section>
 
   <section class="step locked" id="s2">
-    <h2><span class="num">2</span>Split it into passages</h2>
+    <h2><span class="num">2</span>The page splits the text into passages</h2>
     <p class="what">A whole document is too much to search or to hand to a model at once. So it is cut into short passages — here, one per section.</p>
     <button id="b2" disabled>Split into passages</button>
     <div class="out" id="o2"></div>
   </section>
 
   <section class="step locked" id="s3">
-    <h2><span class="num">3</span>Turn each passage into numbers, and store them</h2>
+    <h2><span class="num">3</span>The page turns each passage into numbers, and stores them</h2>
     <p class="what">A small model turns each passage into a list of 384 numbers that stands for its meaning. Passages about similar things get similar numbers. The lists go into a vector database, which is built to find the closest ones fast.</p>
     <button id="b3" disabled>Turn into numbers and store</button>
     <div class="out" id="o3"></div>
   </section>
 
   <section class="step locked" id="s4">
-    <h2><span class="num">4</span>Ask a question</h2>
+    <h2><span class="num">4</span>You ask a question</h2>
     <p class="what">Your question is turned into numbers the same way. The database returns the three passages whose numbers are closest to it.</p>
     <input type="text" id="q" value="I bought a blender 45 days ago. Can I get my money back?" aria-label="Your question">
     <div class="chips">
@@ -96,7 +105,7 @@
   </section>
 
   <section class="step locked" id="s5">
-    <h2><span class="num">5</span>Hand it to a model</h2>
+    <h2><span class="num">5</span>The page builds the message for a model</h2>
     <p class="what">This is the last step of RAG: the passages and your question are put into one message for a model to answer from. Copy it into any chatbot, or open the expected answer below.</p>
     <div class="out" id="o5"></div>
   </section>

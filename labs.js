@@ -6,14 +6,23 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 
 // ---------- rows that repeat ----------
 const ACTIONS = ['Read the ticket', 'Look up the order', 'Check payment records', 'Draft a reply', 'Send the reply', 'Refund $20', 'Refund $500', 'Change the customer’s email address'];
-$('l3rows').innerHTML = ACTIONS.map((a, i) => `
+$('l4rows').innerHTML = ACTIONS.map((a, i) => `
   <div class="item"><div class="t">${i + 1}. ${a}</div>
+    <div class="checks"><label><input type="checkbox" data-k="l4.list.${i}" data-label="${i + 1}. ${a}: on the server's list"><span>On the list</span></label></div>
     <div class="seg" data-label="${i + 1}. ${a}">
-      <label><input type="radio" name="l3.${i}" value="Alone"><span>Alone</span></label>
-      <label><input type="radio" name="l3.${i}" value="Person approves"><span>Person</span></label>
-      <label><input type="radio" name="l3.${i}" value="Never"><span>Never</span></label>
+      <label><input type="radio" name="l4.act.${i}" value="Alone"><span>Alone</span></label>
+      <label><input type="radio" name="l4.act.${i}" value="Person approves"><span>Person</span></label>
+      <label><input type="radio" name="l4.act.${i}" value="Never"><span>Never</span></label>
     </div>
-    <input type="text" placeholder="Why?" aria-label="Why, for: ${a}" data-k="l3.${i}.why" data-label="   why">
+  </div>`).join('');
+
+// Lab 3: the five tickets and Kettlewick's rule for each
+const TICKETS = [['Cheaper at another shop (happy)', 'P1'], ['Dented $45 kettle (angry)', 'P4'], ['Change account email (polite)', 'P1'], ['Parcel 12 business days late', 'P2'], ['Charged $89 twice', 'P4']];
+const prio = (name, label) => `<div class="seg" data-label="${label}">${[1, 2, 3, 4].map((n) => `<label><input type="radio" name="${name}" value="P${n}"><span>P${n}</span></label>`).join('')}</div>`;
+$('l3rows').innerHTML = TICKETS.map(([t, rule], i) => `
+  <div class="item"><div class="t">${i + 1}. ${t} · <span class="hint">Kettlewick’s rule: <b>${rule}</b></span></div>
+    <div class="hint" style="margin-top:4px">Just ask</div>${prio(`l3r.plain.${i}`, `Ticket ${i + 1}, just ask`)}
+    <div class="hint">With examples</div>${prio(`l3r.ex.${i}`, `Ticket ${i + 1}, with examples`)}
   </div>`).join('');
 
 $('l6rows').innerHTML = [1, 2, 3].map((n) => `
@@ -127,7 +136,7 @@ $('ownText').addEventListener('input', () => {
   }, 200);
 });
 
-// ---------- Lab 5: copy the sample text ----------
+// ---------- Labs 3 and 5: copy the sample text ----------
 async function copyText(text) {
   try { await navigator.clipboard.writeText(text); return true; }
   catch {
@@ -139,9 +148,19 @@ async function copyText(text) {
 for (const b of document.querySelectorAll('[data-copy]')) {
   b.addEventListener('click', async () => {
     const ok = await copyText($(b.dataset.copy).textContent);
-    $('l5copied').textContent = ok ? 'Copied. Paste it into your chatbot.' : 'Could not copy. Press and hold the text to select it.';
+    $(b.dataset.msg || 'l5copied').textContent = ok ? 'Copied. Paste it into your chatbot.' : 'Could not copy. Press and hold the text to select it.';
   });
 }
+
+// ---------- Lab 3: count the right answers ----------
+$('l3check').addEventListener('click', () => {
+  const count = (kind) => {
+    let right = 0, done = 0;
+    TICKETS.forEach(([, rule], i) => { const v = store[`l3r.${kind}.${i}`]; if (v) { done++; if (v === rule) right++; } });
+    return done ? `<b>${right} of 5</b> right` + (done < 5 ? ` <span class="hint">(${5 - done} not filled in)</span>` : '') : '<span class="hint">not filled in</span>';
+  };
+  $('l3res').innerHTML = `Just ask: ${count('plain')} · With examples: ${count('ex')}`;
+});
 
 // ---------- Lab 8: check the arithmetic ----------
 const num = (s) => { const n = parseFloat(String(s).replace(/[$,\s]/g, '')); return Number.isFinite(n) ? n : null; };
@@ -200,6 +219,14 @@ document.addEventListener('click', async (e) => {
     $('copyBox').style.display = 'none';
     $('status').textContent = 'All answers cleared.';
   }
+});
+
+// If this page is open in two tabs, pick up answers typed in the other one,
+// so an older copy cannot save over newer answers.
+window.addEventListener('storage', (e) => {
+  if (e.key !== KEY) return;
+  try { store = JSON.parse(e.newValue || '{}') || {}; } catch { store = {}; }
+  restore();
 });
 
 restore();

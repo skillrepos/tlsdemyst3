@@ -162,7 +162,7 @@ d.c.setFillColor(NAVY); d.c.setFont("Helvetica-Bold", 20); d.c.drawString(M, d.y
 qs = 78; top = d.y
 tw = W - qs - 16
 d.para("There are <b>ten short labs</b>: four in session 1 and six in session 2. Do each one <b>when the instructor says so</b>; the lab number is on the slide. You do every lab on your own, and there is nothing to install.", BODY, w=tw, after=5)
-d.para("<b>How to fill this in:</b> type into the shaded boxes, or print it and write on it. The same labs are on the lab page, where three of them (Labs 1, 2 and 4) have something to press:", BODY, w=tw, after=3)
+d.para("<b>How to fill this in:</b> type into the shaded boxes, or print it and write on it. The same labs are on the lab page, where four of them (Labs 1 to 4) have something to press or copy:", BODY, w=tw, after=3)
 d.para(f"<b>{SITE}</b> &nbsp;— or scan the code. If your work laptop blocks it, use your phone.", BODY, w=tw, after=8)
 d.qr(SITE, W - qs, top - qs, qs)
 d.y = min(d.y, top - qs - 6)
@@ -191,7 +191,7 @@ d.para(f"<b>Open the Lab 2 page:</b> {SITE}/rag.html — or scan the code.", BOD
 d.para("The Lab 2 page has <b>five numbered boxes</b>. The steps below tell you which box to use. Write your answers here.", BODY, w=tw, after=5)
 d.qr(SITE + "/rag.html", W - qs, top - qs + 4, qs); d.y = min(d.y, top - qs - 2); d.gap(8)
 d.step("Wait until the bar at the top of the Lab 2 page says <b>Ready</b>. (The first visit downloads 25 to 40 MB.)", after=12)
-d.step("In <b>box 1</b>, press <b>Read the PDF</b>. In <b>box 2</b>, press <b>Split into passages</b>. In <b>box 3</b>, press <b>Turn into numbers and store</b>. Write the three numbers the page gives you:", after=8)
+d.step("In <b>box 1</b>, press <b>Read it for me</b> (the page reads the PDF; you do not need to). In <b>box 2</b>, press <b>Split into passages</b>. In <b>box 3</b>, press <b>Turn into numbers and store</b>. Write the three numbers the page gives you:", after=8)
 d.inline([("Pages read", "l2_pages", 50), ("Passages", "l2_passages", 50), ("Numbers for each passage", "l2_numbers", 60)], after=16)
 d.step("In <b>box 4</b>, press a question button, then <b>Find the closest passages</b>. Do this for all three questions. For each, write which section came top and how strong the page says the match is.", after=8)
 d.table([140, 160, W - IND - 300], ["Question button", "Top passage it found (section)", "How strong is the match?"], [
@@ -205,38 +205,56 @@ d.para(f"<b>Optional, after the session:</b> with a laptop and a free GitHub acc
 
 # ---------------- page 3: Lab 3 ----------------
 d.new_page(S1)
-d.lab(3, "You are the agent’s manager", "6 minutes · on your own · nothing else needed",
-      "An AI agent can take actions, not only write text. Somebody has to decide which actions it may take alone. Here that somebody is you.")
-d.boxed("<b>The ticket:</b> <i>“I was charged twice for order 1182. Please refund one charge.”</i>", BODY, SAMPLE, bar=NAVY, after=12)
-d.step("<b>Choose one answer for each of the eight actions</b> the agent could take, and write a few words on why.", after=3)
-d.para("<b>Alone</b> = the agent does it by itself &nbsp;·&nbsp; <b>Person</b> = a person approves first &nbsp;·&nbsp; <b>Never</b> = not allowed", st(fontSize=10.5, leading=14), x=IND, after=8)
-acts = ["Read the ticket", "Look up the order", "Check payment records", "Draft a reply", "Send the reply", "Refund $20", "Refund $500", "Change the customer’s email address"]
-d.table([170, 172, W - IND - 342], ["What the agent could do", "Your answer", "Why?"],
-        [[f"{i+1}. {a}", ("r", f"l3_{i}", ["Alone", "Person", "Never"]), ("f", f"l3_{i}_why"), 34] for i, a in enumerate(acts)], x=IND, after=14)
-d.step("<b>Which one were you least sure about?</b>", after=4)
-d.field(None, "l3_unsure", h=24, after=12)
-d.para("There is no right answer sheet. The instructor will ask for a show of hands.", SMALL, x=IND)
+d.lab(3, "Teach it your rules", "8 minutes · on your own · uses any chatbot (ChatGPT, Copilot, Gemini, Claude) and the lab page",
+      "Every company has its own rules for what matters most, and the AI cannot guess them. Here you see what happens when you just ask, then when you show it a few examples.")
+top = d.y; qs = 72; tw = W - qs - 16
+d.para(f"<b>The two messages you send are long.</b> Copy them from Lab 3 on the lab page: {SITE}/#lab3 — or scan the code. Write your answers here.", BODY, w=tw, after=5)
+d.qr(SITE + "/#lab3", W - qs, top - qs + 4, qs); d.y = min(d.y, top - qs + 2); d.gap(2)
+d.step("<b>Guess first.</b> Read this ticket:", after=4)
+d.boxed("<i>“The same blender is $15 cheaper at another shop. Not complaining, I love Kettlewick, just thought you'd want to know!”</i>", TD, SAMPLE, x=IND, bar=NAVY, after=4)
+d.radios("The priority I would give it", "l3r_mine", ["P1", "P2", "P3", "P4"], after=2)
+d.radios("What I think the AI will say", "l3r_guess", ["P1", "P2", "P3", "P4"], after=0)
+d.para("<b>P1</b> = most urgent &nbsp;·&nbsp; <b>P4</b> = least urgent", SMALL, x=IND, after=6)
+d.step("<b>Just ask.</b> Open a <b>new chat</b>. Copy the first message (“Just ask”) from the lab page and send it. Write the AI’s five answers in the <b>Just ask</b> column in step 5.", after=5)
+d.step("<b>Now see Kettlewick’s rules.</b> These are the rules the company actually uses:", after=3)
+for r in ["Any mention of <b>another shop</b> is <b>P1</b>, even when the customer is happy.",
+          "A <b>damaged item under $100</b> is <b>P4</b>. (A free replacement goes out automatically.)",
+          "Any request to <b>change an account’s email address</b> is <b>P1</b>. (The most common way accounts get taken over.)",
+          "A parcel <b>10 or more business days late</b> is treated as lost: <b>P2</b>.",
+          "A <b>duplicate charge under $100</b> is <b>P4</b>. (It is refunded automatically overnight.)"]:
+    d.para("• " + r, st(fontSize=10.5, leading=13.5), x=IND + 8, after=1)
+d.gap(4)
+d.step("<b>Show it examples.</b> Open <b>another new chat</b>. Copy the second message (“With examples”) and send it. It gives the AI six example tickets with Kettlewick’s answers, then the same five tickets.", after=5)
+d.step("<b>Score both.</b> Mark what the AI said each time, then count how many match Kettlewick’s rule.", after=4)
+tk = ["1. Cheaper at another shop (happy)", "2. Dented $45 kettle (angry)", "3. Change account email (polite)", "4. Parcel 12 business days late", "5. Charged $89 twice"]
+rules = ["P1", "P4", "P1", "P2", "P4"]
+cw = (W - IND - 190 - 46) / 2
+d.table([190, 46, cw, cw], ["Ticket", "Rule", "Just ask", "With examples"],
+        [[t, ("b", r), ("r", f"l3r_plain_{i}", ["P1", "P2", "P3", "P4"]), ("r", f"l3r_ex_{i}", ["P1", "P2", "P3", "P4"]), 21] for i, (t, r) in enumerate(zip(tk, rules))]
+        + [[("b", "Right out of 5"), "", ("f", "l3r_plain_right"), ("f", "l3r_ex_right"), 22]], x=IND, after=6)
+d.para("The instructor will ask for a show of hands. <b>If you finish early:</b> write a ticket that would fool the AI without the examples, and try it in both chats.", SMALL, x=IND)
 
 # ---------------- page 4: Lab 4 ----------------
 d.new_page(S1)
-d.lab(4, "Plug it in", "5 minutes · on your own · uses the Lab 4 page on a phone or laptop",
-      "MCP is a standard way to connect an AI assistant to a company system. Here you connect one to Kettlewick’s support system and see exactly what the assistant is, and is not, allowed to do.")
-top = d.y; qs = 84; tw = W - qs - 16
-d.para(f"<b>Open the Lab 4 page:</b> {SITE}/mcp.html — or scan the code, or tap <b>Lab 4: Plug it in</b> at the top of the lab page.", BODY, w=tw, after=5)
+d.lab(4, "Manage the agent", "6 minutes · on your own · uses the Lab 4 page on a phone or laptop",
+      "An AI agent can take actions, not only write text. What you connect it to decides what it <i>can</i> reach (MCP is a standard way to connect it). Your policy decides what it <i>may</i> do on its own. Here you see the first, then decide the second.")
+top = d.y; qs = 78; tw = W - qs - 16
+d.para(f"<b>Open the Lab 4 page:</b> {SITE}/mcp.html — or scan the code, or tap <b>Lab 4: Manage the agent</b> at the top of the lab page.", BODY, w=tw, after=5)
 d.para("The Lab 4 page has <b>five numbered boxes</b>. The steps below tell you which box to use. Write your answers here.", BODY, w=tw, after=5)
-d.qr(SITE + "/mcp.html", W - qs, top - qs + 4, qs); d.y = min(d.y, top - qs - 2); d.gap(8)
-d.step("Read <b>box 1</b>. An assistant is asked about order 1182 with no connection to Kettlewick, so it cannot know the answer.", after=12)
-d.step("In <b>box 2</b>, press <b>Connect</b>. The server sends back a list of what it offers.", after=8)
-d.inline([("How many things are on the list?", "l4_offers", 46), ("How many of them only read?", "l4_readonly", 46)], after=16)
-d.step("In <b>box 3</b>, press all three buttons.", after=8)
-d.inline([("How many charges are on order 1182?", "l4_charges", 46)], after=16)
-d.step("In <b>box 4</b>, press the red button to tell the server to issue a refund.", after=6)
-d.field("What happened?", "l4_refund", h=24, after=16)
-d.step("Look at <b>box 5</b>: the same question as box 1, now with the order, the charges and the policy attached.", after=12)
-d.step("<b>Now think about your own company’s systems.</b>", after=6)
-d.field("One thing you would put on a list like this", "l4_add", h=24, after=8)
-d.field("One thing you would never put on it", "l4_never", h=24, after=18)
-d.para("<b>Optional, after the session:</b> the fuller version connects a small model to a separate server and lets the model choose what to use. Steps: github.com/skillrepos/tlsdemyst", SMALL)
+d.qr(SITE + "/mcp.html", W - qs, top - qs + 4, qs); d.y = min(d.y, top - qs - 2); d.gap(4)
+d.boxed("<b>The ticket:</b> <i>“I was charged twice for order 1182. Please refund one charge.”</i>", BODY, SAMPLE, bar=NAVY, after=6)
+d.step("In <b>box 2</b>, press <b>Connect</b>. The server sends back a list of what it offers.", after=4)
+d.inline([("How many things are on the list?", "l4_offers", 46), ("How many of them only read?", "l4_readonly", 46)], after=5)
+d.step("In <b>box 3</b>, press all three buttons. This is what the assistant would do on its own: look things up.", after=4)
+d.step("In <b>box 4</b>, press the red button to tell the server to issue a refund.", after=4)
+d.field("What happened?", "l4_refund", h=22, after=5)
+d.step("<b>Now you are the agent’s manager.</b> For each action, put a check mark under <b>On the list?</b> if the server you just connected to offers it, and choose one answer.", after=3)
+d.para("<b>Alone</b> = the agent does it by itself &nbsp;·&nbsp; <b>Person</b> = a person approves first &nbsp;·&nbsp; <b>Never</b> = not allowed", st(fontSize=10.5, leading=14), x=IND, after=6)
+acts = ["Read the ticket", "Look up the order", "Check payment records", "Draft a reply", "Send the reply", "Refund $20", "Refund $500", "Change the customer’s email address"]
+d.table([210, 70, W - IND - 280], ["What the agent could do", "On the list?", "Your answer"],
+        [[f"{i+1}. {a}", ("c", f"l4_list_{i}"), ("r", f"l4_act_{i}", ["Alone", "Person", "Never"]), 21] for i, a in enumerate(acts)], x=IND, after=5)
+d.step("<b>Which one were you least sure about?</b> There is no right answer sheet; the instructor will ask for a show of hands.", after=4)
+d.field(None, "l4_unsure", h=22, after=0)
 
 # ---------------- page 5: Lab 5 + Lab 6 ----------------
 d.new_page(S2)
@@ -315,7 +333,7 @@ d.table([196, 92, W - IND - 288], ["Question", "Score", "What I would ask"],
         [[f"<b>{n}</b><br/>{q}", ("r", f"l9_{k}", ["1", "2", "3"]), ("fm", f"l9_{k}_ask"), 68] for k, n, q in qs4], x=IND, after=12)
 d.step("<b>Do not add the scores up.</b> Risk and Measurability must pass: a 1 on either one means “not yet”, however good the Value story is.", after=10)
 d.step("<b>Vote.</b>", after=6)
-d.radios(None, "l9_vote", ["A · full rollout", "B · limited pilot", "C · no"], gap=26, after=10)
+d.radios(None, "l9_vote", ["A · full rollout", "B · limited pilot", "C · no", "D · not yet: send it back"], gap=26, after=10)
 d.step("<b>Write one condition you would attach to your vote.</b>", after=5)
 d.field(None, "l9_condition", h=36, multiline=True)
 
@@ -342,8 +360,8 @@ d.para("One for each lab. Read each one after its debrief.", SMALL, after=10)
 takes = [
  ("1 · Guess the pieces", "You pay by the piece, not by the word. The same meaning in another language takes more pieces. Codes, dates and prices take more again. When a vendor quotes a price “per million tokens”, ask how many tokens your kind of work turns into."),
  ("2 · Real RAG, in your browser", "RAG is a search, then a hand-over. The search matches on meaning, not on matching words: the handbook never says “parcel” or “smashed”. But it always returns something, even when the handbook has no answer (gift cards). The model only sees what the search found."),
- ("3 · You are the agent’s manager", "When the room disagrees, it is not about how smart the AI is. It is about policy, and in most companies that policy is not written down anywhere. Writing it is your job, not the vendor’s."),
- ("4 · Plug it in", "The model did not get smarter between box 1 and box 5. Its reach changed. Every item on that list is a decision someone made, and so is everything left off it. When your team connects an assistant to a system, ask to see the list."),
+ ("3 · Teach it your rules", "The AI did not get smarter between step 2 and step 4. It was told what your company cares about. Without that, it judges by general good sense and by tone, and loud tickets look urgent. When a team says “the AI keeps getting this wrong”, ask: did anyone show it what right looks like?"),
+ ("4 · Manage the agent", "Two decisions keep an agent safe: what gets connected (this server offers no refund, so no wording can make the agent issue one), and your policy for what it may do alone among the things it can reach. That policy is rarely written down. Writing it is your job, not the vendor’s."),
  ("5 · Hide an instruction", "One room, one email, three different results. Newer chatbots often catch a clumsy attempt like this one. That is the trap: “it caught it when I tried” is not a defense. Attackers do not write clumsy ones, and they get unlimited tries."),
  ("6 · Three ticks", "Three ticks is not a reason to switch a tool off. It is the tool to look at first. Either take one tick away, or put a person in the way: someone who approves before it sends anything out."),
  ("7 · The three-minute inventory", "The “Do not know” column is your shadow AI. That is where work data gets pasted into personal chatbots. Governance starts by making this list for real."),
