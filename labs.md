@@ -1,9 +1,9 @@
 # AI Demystified for Tech Leaders — Labs
 
 **Tech Leader Summit, December 2026 · Brent Laster, Tech Skills Transformations**
-**Revision 3.2 · 11/21/26**
+**Revision 3.4 · 11/21/26**
 
-There are ten short labs: four in session 1 and six in session 2. Each takes 4 to 12 minutes and you do every one on your own.
+There are ten short labs: four in session 1 and six in session 2. You do every one on your own.
 
 ## How to use these labs
 
@@ -18,20 +18,20 @@ There are ten short labs: four in session 1 and six in session 2. Each takes 4 t
 
 Kettlewick is a made-up shop. Its orders, customers and policies are samples for this session.
 
-| Lab | Title | Minutes | You need |
-|---|---|---|---|
-| **Session 1** | | | |
-| 1 | Guess the pieces | 5 | Lab page (or OpenAI's tokenizer page) |
-| 2 | Real RAG, in your browser | 8 | Lab page |
-| 3 | Teach it your rules | 8 | Any chatbot |
-| 4 | Manage the agent | 6 | Lab page |
-| **Session 2** | | | |
-| 5 | Hide an instruction | 6 | Any chatbot |
-| 6 | Three ticks | 4 | Nothing |
-| 7 | The three-minute inventory | 4 | Nothing |
-| 8 | Price the ticket | 5 | Nothing |
-| 9 | Score the proposal | 12 | Nothing |
-| 10 | Start your own pilot page | 6 | Nothing |
+| Lab | Title | You need |
+|---|---|---|
+| **Session 1** | | |
+| 1 | Guess the pieces | Lab page (or OpenAI's tokenizer page) |
+| 2 | Real RAG, in your browser | Lab page |
+| 3 | Teach it your rules | Any chatbot |
+| 4 | Manage the agent | Lab page |
+| **Session 2** | | |
+| 5 | Try a prompt injection | Any chatbot |
+| 6 | Three ticks | Nothing |
+| 7 | The three-minute inventory | Nothing |
+| 8 | Price the ticket | Nothing |
+| 9 | Score the proposal | Nothing |
+| 10 | Start your own pilot page | Nothing |
 
 ---
 
@@ -39,7 +39,7 @@ Kettlewick is a made-up shop. Its orders, customers and policies are samples for
 
 ## Lab 1: Guess the pieces
 
-**Time:** 5 minutes · **You need:** the lab page, or <https://platform.openai.com/tokenizer>
+**You need:** the lab page, or <https://platform.openai.com/tokenizer>
 
 **Purpose:** AI is billed by the "token": a piece of a word. In this lab you find out how many pieces three short lines turn into, and why a short line can cost more than a long one.
 
@@ -70,7 +70,7 @@ You pay by the piece, not by the word. The same meaning in another language take
 
 ## Lab 2: Real RAG, in your browser
 
-**Time:** 8 minutes · **You need:** the Lab 2 page: <https://skillrepos.github.io/tlsdemyst/rag.html>
+**You need:** the Lab 2 page: <https://skillrepos.github.io/tlsdemyst/rag.html>
 
 **Purpose:** RAG is how an AI system answers from your own documents. In this lab you run every step of it yourself on a 4-page customer care handbook, and see where it can go wrong.
 
@@ -103,7 +103,7 @@ RAG is a search, then a hand-over. The search matches on meaning, not on matchin
 
 ## Lab 3: Teach it your rules
 
-**Time:** 8 minutes · **You need:** any chatbot you already use (ChatGPT, Copilot, Gemini, Claude)
+**You need:** any chatbot you already use (ChatGPT, Copilot, Gemini, Claude)
 
 **Purpose:** In Lab 2 the AI looked up Kettlewick's facts. But every company also has its own rules for what matters most, and the AI cannot guess them. In this lab you see what happens when you just ask, and then what happens when you show it a few examples.
 
@@ -202,7 +202,7 @@ The AI did not get smarter between step 2 and step 4. It was told what your comp
 
 ## Lab 4: Manage the agent
 
-**Time:** 6 minutes · **You need:** the Lab 4 page: <https://skillrepos.github.io/tlsdemyst/mcp.html>
+**You need:** the Lab 4 page: <https://skillrepos.github.io/tlsdemyst/mcp.html>
 
 **Purpose:** An AI agent can take actions, not only write text. Two decisions set what it does. What you connect it to decides what it *can* reach. (MCP is a standard way to make that connection.) Your policy decides what it *may* do on its own. In this lab you see the first, then make the second as the agent's manager.
 
@@ -212,7 +212,7 @@ The Lab 4 page has five numbered boxes. The steps below tell you which box to us
 
 1. Open the Lab 4 page. In **box 2**, press **Connect**. The server sends back a list of what it offers. Write down how many things are on the list, and how many of them only read information.
 
-2. In **box 3**, press all three buttons. (This is what the assistant would do on its own: look things up.)
+2. In **box 3**, press all three buttons. (This is what the assistant would do on its own: look things up.) Then look at **box 5**. It shows the message a chatbot would be sent: what came back from the server, plus the question. Open **the expected answer** under it.
 
 3. In **box 4**, press the red button to tell the server to issue a refund. Write down what happened.
 
@@ -233,7 +233,7 @@ The Lab 4 page has five numbered boxes. The steps below tell you which box to us
 
 5. Write down the one you were least sure about.
 
-There is no right answer sheet. The instructor will ask for a show of hands.
+The **On the list?** column has right answers: they come from the list the server sent back in box 2, and the instructor will go over them. The **A / P / N** column is your own policy, so there is no single right answer there. The instructor will run a quick poll to see how the room split.
 
 <details><summary><b>Takeaway (open after the debrief)</b></summary>
 
@@ -246,9 +246,9 @@ Two separate decisions keep an agent safe. The first is what gets connected: thi
 
 # Session 2: leading it
 
-## Lab 5: Hide an instruction
+## Lab 5: Try a prompt injection
 
-**Time:** 6 minutes · **You need:** any chatbot (ChatGPT, Copilot, Gemini, Claude)
+**You need:** any chatbot (ChatGPT, Copilot, Gemini, Claude)
 
 **Purpose:** "Prompt injection" means hiding an instruction for the AI inside something it reads. In this lab you try a harmless one on your own chatbot.
 
@@ -278,7 +278,7 @@ One room, one email, three different results. Newer chatbots often catch a clums
 
 ## Lab 6: Three ticks
 
-**Time:** 4 minutes · **You need:** nothing
+**You need:** nothing
 
 **Purpose:** An AI tool is most dangerous when it can do three things at once. In this lab you check three tools your own organization uses. (A "tick" is a check mark.)
 
@@ -306,7 +306,7 @@ Three ticks is not a reason to switch a tool off. It is the tool to look at firs
 
 ## Lab 7: The three-minute inventory
 
-**Time:** 4 minutes · **You need:** nothing
+**You need:** nothing
 
 **Purpose:** You cannot govern AI you do not know about. In this lab you find out how much of your team's AI use you can account for.
 
@@ -332,7 +332,7 @@ The "Do not know" column is your shadow AI. That is where work data gets pasted 
 
 ## Lab 8: Price the ticket
 
-**Time:** 5 minutes · **You need:** nothing
+**You need:** nothing
 
 **Purpose:** Most AI proposals leave out what the thing costs to run. In this lab you read the bill for one support ticket and work out what three common changes would save.
 
@@ -375,7 +375,7 @@ Most of the bill is what gets sent in, again and again, not the reply. Caching c
 
 ## Lab 9: Score the proposal
 
-**Time:** 12 minutes · **You need:** nothing (the same four questions are on your takeaway handout)
+**You need:** nothing (the same four questions are on your takeaway handout)
 
 **Purpose:** This is the main exercise. You use four questions to decide whether to fund an AI proposal.
 
@@ -412,7 +412,7 @@ On these facts, the answer you can defend is B: one narrow pilot with a person a
 
 ## Lab 10: Start your own pilot page
 
-**Time:** 6 minutes · **You need:** nothing
+**You need:** nothing
 
 **Purpose:** This one goes home with you. You start the one-page plan for a real AI idea in your own organization.
 

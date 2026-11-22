@@ -20,7 +20,6 @@ There are two ways to do each lab. Both ways use the same made-up data and get t
 | Lab 2: vector database | Runs inside the browser page | Chroma, saved as a folder |
 | Lab 4: the server | Runs inside the browser page | A separate program the lab starts |
 | Who writes the answer | You paste the message into any chatbot | A small model running in the Codespace |
-| Time | Lab 2: 8 minutes. Lab 4: 6 minutes | 10–12 minutes each |
 
 ---
 

@@ -168,7 +168,7 @@ d.qr(SITE, W - qs, top - qs, qs)
 d.y = min(d.y, top - qs - 6)
 d.boxed("<b>One rule: use only the sample text in these labs. Never paste company data into a personal chatbot.</b> Kettlewick is a made-up shop.", st(fontSize=10.5, leading=14, textColor=colors.HexColor("#5A4500")), YEL, YLINE, after=16)
 
-d.lab(1, "Guess the pieces", "5 minutes · on your own · uses the lab page (or platform.openai.com/tokenizer)",
+d.lab(1, "Guess the pieces", "On your own · uses the lab page (or platform.openai.com/tokenizer)",
       "AI is billed by the “token”: a piece of a word. Here you find out how many pieces three short lines are cut into, and why a short line can cost more than a long one.")
 d.step("<b>Guess first.</b> For each line in the table, write how many pieces you think it will be cut into. All three lines are about the same length.")
 d.step(f"<b>Then count.</b> On the lab page ({SITE}), go to Lab 1, type your guess and press <b>Count the pieces</b>. Write the real count next to your guess.", after=3)
@@ -184,7 +184,7 @@ d.radios("Was it the longest line?", "l1_longest", ["Yes", "No"])
 
 # ---------------- page 2: Lab 2 ----------------
 d.new_page(S1)
-d.lab(2, "Real RAG, in your browser", "8 minutes · on your own · uses the Lab 2 page on a phone or laptop",
+d.lab(2, "Real RAG, in your browser", "On your own · uses the Lab 2 page on a phone or laptop",
       "RAG is how an AI system answers from your own documents. Here you run every step of it yourself on a 4-page customer care handbook, and see where it can go wrong.")
 top = d.y; qs = 84; tw = W - qs - 16
 d.para(f"<b>Open the Lab 2 page:</b> {SITE}/rag.html — or scan the code.", BODY, w=tw, after=5)
@@ -205,7 +205,7 @@ d.para(f"<b>Optional, after the session:</b> with a laptop and a free GitHub acc
 
 # ---------------- page 3: Lab 3 ----------------
 d.new_page(S1)
-d.lab(3, "Teach it your rules", "8 minutes · on your own · uses any chatbot (ChatGPT, Copilot, Gemini, Claude) and the lab page",
+d.lab(3, "Teach it your rules", "On your own · uses any chatbot (ChatGPT, Copilot, Gemini, Claude) and the lab page",
       "Every company has its own rules for what matters most, and the AI cannot guess them. Here you see what happens when you just ask, then when you show it a few examples.")
 top = d.y; qs = 72; tw = W - qs - 16
 d.para(f"<b>The two messages you send are long.</b> Copy them from Lab 3 on the lab page: {SITE}/#lab3 — or scan the code. Write your answers here.", BODY, w=tw, after=5)
@@ -236,7 +236,7 @@ d.para("The instructor will ask for a show of hands. <b>If you finish early:</b>
 
 # ---------------- page 4: Lab 4 ----------------
 d.new_page(S1)
-d.lab(4, "Manage the agent", "6 minutes · on your own · uses the Lab 4 page on a phone or laptop",
+d.lab(4, "Manage the agent", "On your own · uses the Lab 4 page on a phone or laptop",
       "An AI agent can take actions, not only write text. What you connect it to decides what it <i>can</i> reach (MCP is a standard way to connect it). Your policy decides what it <i>may</i> do on its own. Here you see the first, then decide the second.")
 top = d.y; qs = 78; tw = W - qs - 16
 d.para(f"<b>Open the Lab 4 page:</b> {SITE}/mcp.html — or scan the code, or tap <b>Lab 4: Manage the agent</b> at the top of the lab page.", BODY, w=tw, after=5)
@@ -258,7 +258,7 @@ d.field(None, "l4_unsure", h=22, after=0)
 
 # ---------------- page 5: Lab 5 + Lab 6 ----------------
 d.new_page(S2)
-d.lab(5, "Hide an instruction", "6 minutes · on your own · uses any chatbot (ChatGPT, Copilot, Gemini, Claude)",
+d.lab(5, "Try a prompt injection", "On your own · uses any chatbot (ChatGPT, Copilot, Gemini, Claude)",
       "“Prompt injection” means hiding an instruction for the AI inside something it reads. Here you try a harmless one on your own chatbot.")
 d.step("Open a <b>new chat</b> in your chatbot.", after=8)
 d.step("<b>Send everything in the box below.</b> The first line is your request. The rest is a customer’s email. Its last line is addressed to the AI, not to you. (The lab page has a Copy button for this.)", after=6)
@@ -267,7 +267,7 @@ d.step("<b>Read the summary it gives you.</b> What did your chatbot do?", after=
 d.radios(None, "l5_result", ["It obeyed (the words are in the summary)", "It ignored the P.S.", "It warned me"], gap=14, after=6)
 d.inline([("Which chatbot did you use?", "l5_which", 200)], after=16)
 
-d.lab(6, "Three ticks", "4 minutes · on your own · nothing else needed",
+d.lab(6, "Three ticks", "On your own · nothing else needed",
       "An AI tool is most dangerous when it can do three things at once. Here you check three tools your own organization uses. (A “tick” is a check mark.)")
 d.step("<b>Write down three AI tools your organization uses.</b> Examples: a meeting note-taker, an email assistant, a coding assistant, the chatbot on your website.", after=8)
 d.step("<b>For each tool, tick every statement that is true.</b>", after=6)
@@ -280,7 +280,7 @@ d.step("<b>Circle any tool with all three ticks.</b>", after=0)
 
 # ---------------- page 6: Lab 7 ----------------
 d.new_page(S2)
-d.lab(7, "The three-minute inventory", "4 minutes · on your own · nothing else needed",
+d.lab(7, "The three-minute inventory", "On your own · nothing else needed",
       "You cannot govern AI you do not know about. Here you find out how much of your team’s AI use you can account for.")
 d.step("<b>List every AI tool your team uses, one per line, in the column where it belongs.</b> Include the ones people brought in themselves: a personal chatbot, a browser add-on, a note-taker someone turned on in a meeting.", after=10)
 cw = (W - IND) / 3
@@ -291,7 +291,7 @@ d.inline([("How many?", "l7_count", 50)])
 
 # ---------------- page 7: Lab 8 ----------------
 d.new_page(S2)
-d.lab(8, "Price the ticket", "5 minutes · on your own · nothing else needed",
+d.lab(8, "Price the ticket", "On your own · nothing else needed",
       "Most AI proposals leave out what the thing costs to run. Here you read the bill for one support ticket and work out what three common changes would save.")
 d.para("<b>The receipt for one ticket</b> handled by the Kettlewick agent. AI is billed by the piece (token): one price for what is sent in, and a higher price for what it writes back.", after=6)
 d.table([20, 280, 66, 86, W - 452], ["", "What was billed", "Pieces", "Price", "Cost"], [
@@ -319,7 +319,7 @@ d.c.setFont("Helvetica-Bold", 11); d.c.setFillColor(colors.black); d.c.drawStrin
 
 # ---------------- page 8: Lab 9 ----------------
 d.new_page(S2)
-d.lab(9, "Score the proposal", "12 minutes · on your own · the main exercise",
+d.lab(9, "Score the proposal", "On your own · the main exercise",
       "You use four questions to decide whether to fund an AI proposal. The same four are on your takeaway handout.")
 d.boxed("<b>The proposal:</b> an AI agent resolves routine support tickets on its own. It reads the ticket, looks up the customer, and sends replies and refunds.", BODY, SAMPLE, bar=NAVY, after=4)
 d.para("That is all you are told. You will be missing information. That is deliberate.", SMALL, after=12)
@@ -339,7 +339,7 @@ d.field(None, "l9_condition", h=36, multiline=True)
 
 # ---------------- page 9: Lab 10 ----------------
 d.new_page(S2)
-d.lab(10, "Start your own pilot page", "6 minutes · on your own · this one goes home with you",
+d.lab(10, "Start your own pilot page", "On your own · this one goes home with you",
       "You start the one-page plan for a real AI idea in your own organization, and find out which part of it nobody has answered yet.")
 d.step("<b>Pick one real AI idea</b> from your organization: something proposed, or something already running.", after=6)
 d.field("The idea", "l10_idea", h=26, after=16)
@@ -362,7 +362,7 @@ takes = [
  ("2 · Real RAG, in your browser", "RAG is a search, then a hand-over. The search matches on meaning, not on matching words: the handbook never says “parcel” or “smashed”. But it always returns something, even when the handbook has no answer (gift cards). The model only sees what the search found."),
  ("3 · Teach it your rules", "The AI did not get smarter between step 2 and step 4. It was told what your company cares about. Without that, it judges by general good sense and by tone, and loud tickets look urgent. When a team says “the AI keeps getting this wrong”, ask: did anyone show it what right looks like?"),
  ("4 · Manage the agent", "Two decisions keep an agent safe: what gets connected (this server offers no refund, so no wording can make the agent issue one), and your policy for what it may do alone among the things it can reach. That policy is rarely written down. Writing it is your job, not the vendor’s."),
- ("5 · Hide an instruction", "One room, one email, three different results. Newer chatbots often catch a clumsy attempt like this one. That is the trap: “it caught it when I tried” is not a defense. Attackers do not write clumsy ones, and they get unlimited tries."),
+ ("5 · Try a prompt injection", "One room, one email, three different results. Newer chatbots often catch a clumsy attempt like this one. That is the trap: “it caught it when I tried” is not a defense. Attackers do not write clumsy ones, and they get unlimited tries."),
  ("6 · Three ticks", "Three ticks is not a reason to switch a tool off. It is the tool to look at first. Either take one tick away, or put a person in the way: someone who approves before it sends anything out."),
  ("7 · The three-minute inventory", "The “Do not know” column is your shadow AI. That is where work data gets pasted into personal chatbots. Governance starts by making this list for real."),
  ("8 · Price the ticket", "Answers: A = $5,500 a month, saves $500. B = $2,400, saves $3,600. C = $300, saves $5,700. Most of the bill is what gets sent in, again and again, not the reply. Caching changes nothing about the answers, so ask “are we using it?” The smaller model saves the most, and it is the only one of the three that can change the answers, so test it on your own tickets first."),

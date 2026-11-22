@@ -15,7 +15,7 @@ MUST = [
     "Which number moves: time, cost, quality or revenue?",
     "Is there a baseline today? Can we see a result inside 90 days, on one workflow?",
     "What is the worst it could do if it were tricked?",
-    "Guess the pieces", "Real RAG, in your browser", "Teach it your rules", "Manage the agent", "Hide an instruction", "Three ticks",
+    "Guess the pieces", "Real RAG, in your browser", "Teach it your rules", "Manage the agent", "Try a prompt injection", "Three ticks",
     "Cheaper at another shop (happy)", "Dented $45 kettle (angry)", "Change account email (polite)", "Parcel 12 business days late", "Charged $89 twice",
     "The same blender is $15 cheaper at another shop. Not complaining, I love Kettlewick, just thought you'd want to know!",
     "10 or more business days late",
