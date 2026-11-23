@@ -161,7 +161,7 @@ d.new_page(S1)
 d.c.setFillColor(NAVY); d.c.setFont("Helvetica-Bold", 20); d.c.drawString(M, d.y - 18, "Lab workbook"); d.y -= 30
 qs = 78; top = d.y
 tw = W - qs - 16
-d.para("There are <b>ten short labs</b>: four in session 1 and six in session 2. Do each one <b>when the instructor says so</b>; the lab number is on the slide. You do every lab on your own, and there is nothing to install.", BODY, w=tw, after=5)
+d.para("There are <b>ten short labs</b>: four in session 1 and six in session 2. We do them one at a time during the session; each lab’s slide shows its number. You do every lab on your own, and there is nothing to install. Labs 2 and 4 also have their own page on the lab site, where you press the buttons to run the lab; you write your answers here.", BODY, w=tw, after=5)
 d.para("<b>How to fill this in:</b> type into the shaded boxes, or print it and write on it. The same labs are on the lab page, where four of them (Labs 1 to 4) have something to press or copy:", BODY, w=tw, after=3)
 d.para(f"<b>{SITE}</b> &nbsp;— or scan the code. If your work laptop blocks it, use your phone.", BODY, w=tw, after=8)
 d.qr(SITE, W - qs, top - qs, qs)
@@ -225,14 +225,14 @@ for r in ["Any mention of <b>another shop</b> is <b>P1</b>, even when the custom
     d.para("• " + r, st(fontSize=10.5, leading=13.5), x=IND + 8, after=1)
 d.gap(4)
 d.step("<b>Show it examples.</b> Open <b>another new chat</b>. Copy the second message (“With examples”) and send it. It gives the AI six example tickets with Kettlewick’s answers, then the same five tickets.", after=5)
-d.step("<b>Score both.</b> Mark what the AI said each time, then count how many match Kettlewick’s rule.", after=4)
+d.step("<b>Score the AI.</b> Mark what it said in each chat; count how many match Kettlewick’s rule.", after=4)
 tk = ["1. Cheaper at another shop (happy)", "2. Dented $45 kettle (angry)", "3. Change account email (polite)", "4. Parcel 12 business days late", "5. Charged $89 twice"]
 rules = ["P1", "P4", "P1", "P2", "P4"]
 cw = (W - IND - 190 - 46) / 2
 d.table([190, 46, cw, cw], ["Ticket", "Rule", "Just ask", "With examples"],
         [[t, ("b", r), ("r", f"l3r_plain_{i}", ["P1", "P2", "P3", "P4"]), ("r", f"l3r_ex_{i}", ["P1", "P2", "P3", "P4"]), 21] for i, (t, r) in enumerate(zip(tk, rules))]
-        + [[("b", "Right out of 5"), "", ("f", "l3r_plain_right"), ("f", "l3r_ex_right"), 22]], x=IND, after=6)
-d.para("The instructor will ask for a show of hands. <b>If you finish early:</b> write a ticket that would fool the AI without the examples, and try it in both chats.", SMALL, x=IND)
+        + [[("b", "AI matched the rule (of 5)"), "", ("f", "l3r_plain_right"), ("f", "l3r_ex_right"), 22]], x=IND, after=6)
+d.para("Show of hands: whose AI got 0 or 1 right with Just ask? All 5 with examples? <b>If you finish early:</b> write a ticket that would fool the AI without the examples, and try it in both chats.", SMALL, x=IND)
 
 # ---------------- page 4: Lab 4 ----------------
 d.new_page(S1)
@@ -244,7 +244,7 @@ d.para("The Lab 4 page has <b>five numbered boxes</b>. The steps below tell you 
 d.qr(SITE + "/mcp.html", W - qs, top - qs + 4, qs); d.y = min(d.y, top - qs - 2); d.gap(4)
 d.boxed("<b>The ticket:</b> <i>“I was charged twice for order 1182. Please refund one charge.”</i>", BODY, SAMPLE, bar=NAVY, after=6)
 d.step("In <b>box 2</b>, press <b>Connect</b>. The server sends back a list of what it offers.", after=4)
-d.inline([("How many things are on the list?", "l4_offers", 46), ("How many of them only read?", "l4_readonly", 46)], after=5)
+d.inline([("How many actions does it offer?", "l4_offers", 46), ("How many only look things up?", "l4_readonly", 46)], after=5)
 d.step("In <b>box 3</b>, press all three buttons. This is what the assistant would do on its own: look things up.", after=4)
 d.step("In <b>box 4</b>, press the red button to tell the server to issue a refund.", after=4)
 d.field("What happened?", "l4_refund", h=22, after=5)

@@ -1,13 +1,14 @@
 # AI Demystified for Tech Leaders — Labs
 
 **Tech Leader Summit, December 2026 · Brent Laster, Tech Skills Transformations**
-**Revision 3.4 · 11/21/26**
+**Revision 3.5 · 11/22/26**
 
 There are ten short labs: four in session 1 and six in session 2. You do every one on your own.
 
 ## How to use these labs
 
-- **Do each lab when the instructor says so.** The lab number is on the slide.
+- **One lab at a time.** We do the labs one at a time during the session; each lab's slide shows its number.
+- **Where you work:** you do most labs on the lab page. **Labs 2 and 4** also have their own page, where you press the buttons to run the lab (linked from the top of the lab page). You still type your answers for Labs 2 and 4 on the lab page.
 - **Nothing to install.** You need a phone or a laptop with a web browser. For Labs 3 and 5 you also need any chatbot you already use (ChatGPT, Copilot, Gemini, Claude).
 - **Three ways to follow along. Pick one.**
   1. **The lab page:** <https://skillrepos.github.io/tlsdemyst/> — type your answers into the page. They are saved on your own device and are not sent anywhere.
@@ -127,7 +128,7 @@ Ticket 4: "My order shipped 12 business days ago and still hasn't arrived. It's 
 Ticket 5: "I was charged $89 twice for my blender order. Can someone look into it?"
 ```
 
-   Write the AI's five priorities in the **Just ask** column of the table in step 5.
+   Copy the AI's whole reply and paste it into the box under the message on the lab page. The page picks out the five priorities and puts them in the **Just ask** column in step 5, so you don't type them. (On paper, write them in that column.)
 
 3. **Now see Kettlewick's rules.** These are the rules the company actually uses:
    - Any mention of **another shop** is **P1**, even when the customer is happy. (Keeping customers is the top goal this year.)
@@ -136,9 +137,9 @@ Ticket 5: "I was charged $89 twice for my blender order. Can someone look into i
    - A parcel **10 or more business days late** is treated as lost: **P2**.
    - A **duplicate charge under $100** is **P4**. (It is refunded automatically overnight.)
 
-   How many of the five did the AI get right? Did it match your guess in step 1?
+   Step 5 now shows which of the five the AI followed. Did it match your guess in step 1?
 
-4. **Show it examples.** Open **another new chat**. Copy the box below and send it. It gives the AI six example tickets with Kettlewick's answers, then the same five tickets.
+4. **Show it examples.** Open **another new chat**. Copy the box below and send it. It gives the AI six example tickets with Kettlewick's answers, then the same five tickets. Paste the AI's reply into the box under this message too: it fills the **With examples** column.
 
 ```
 You are a support ticket classifier for Kettlewick, an online shop that sells kitchen appliances. Give each ticket exactly one priority: P1-Critical, P2-High, P3-Medium, or P4-Low.
@@ -178,7 +179,7 @@ Ticket 4: "My order shipped 12 business days ago and still hasn't arrived. It's 
 Ticket 5: "I was charged $89 twice for my blender order. Can someone look into it?"
 ```
 
-5. **Score both.** Fill in the table and count how many each version got right.
+5. **See how the AI did.** On the lab page this fills in by itself from the two replies you pasted, and marks each answer ✓ (followed Kettlewick's rule) or ✗ (did not), with a total for each chat. Nothing here scores you. If the page can't read a reply, tap what the AI said. (On paper: write the AI's answers in the two columns and count how many match the rule.)
 
 | Ticket | Kettlewick's rule | Just ask | With examples |
 |---|---|---|---|
@@ -187,9 +188,9 @@ Ticket 5: "I was charged $89 twice for my blender order. Can someone look into i
 | 3 Change account email (polite) | P1 | | |
 | 4 Parcel 12 business days late | P2 | | |
 | 5 Charged $89 twice | P4 | | |
-| **Right out of 5** | | | |
+| **AI's answers that match the rule (out of 5)** | | | |
 
-The instructor will ask for a show of hands: how many got 0 or 1 right with **Just ask**? How many got 5 with **examples**?
+The instructor will ask for a show of hands: whose AI followed the rule on 0 or 1 tickets with **Just ask**? Whose followed it on all 5 **with examples**?
 
 **If you finish early:** write a ticket of your own that you think would fool the AI without the examples (hint: make it sound calm but break one of Kettlewick's rules, or sound furious about something minor). Paste it into both chats and compare.
 
@@ -210,7 +211,7 @@ The AI did not get smarter between step 2 and step 4. It was told what your comp
 
 The Lab 4 page has five numbered boxes. The steps below tell you which box to use.
 
-1. Open the Lab 4 page. In **box 2**, press **Connect**. The server sends back a list of what it offers. Write down how many things are on the list, and how many of them only read information.
+1. Open the Lab 4 page. In **box 2**, press **Connect**. The server sends back a list of what it offers. Write down how many actions the server offers, and how many of those just look something up and change nothing.
 
 2. In **box 3**, press all three buttons. (This is what the assistant would do on its own: look things up.) Then look at **box 5**. It shows the message a chatbot would be sent: what came back from the server, plus the question. Open **the expected answer** under it.
 

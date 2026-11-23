@@ -118,7 +118,8 @@
 
 <div class="card start">
   <h2>Start here</h2>
-  <p>This page holds all ten labs. Do each one <b>when the instructor says so</b>; the lab number is on the slide. You do every lab on your own, and there is nothing to install.</p>
+  <p>This page holds all ten labs. We will do them one at a time during the session, and each lab’s slide shows its number. You do every lab on your own, and there is nothing to install.</p>
+  <p><b>Where you work:</b> you do most labs right here on this page. <b>Labs 2 and 4</b> also have their own page, where you press the buttons to run the lab (links at the top, and in those labs). You still type your answers for Labs 2 and 4 here.</p>
   <ol>
     <li><b>Type your answers into the boxes.</b> They are saved on this device as you type. Nothing you type is sent anywhere, and there is no sign-in.</li>
     <li><b>Do this now:</b> <a href="rag.html" target="_blank" rel="noopener">open the Lab 2 page</a> in a new tab and leave it open. It needs a minute to load the first time (a one-time download of 25 to 40 MB). Then come back to this tab.</li>
@@ -282,7 +283,7 @@ Ticket 3: &quot;Hi, could you change the email address on my account to dana.new
 Ticket 4: &quot;My order shipped 12 business days ago and still hasn&#x27;t arrived. It&#x27;s a birthday present for Saturday.&quot;
 Ticket 5: &quot;I was charged $89 twice for my blender order. Can someone look into it?&quot;</div>
       <button class="noprint" data-copy="l3plain" data-msg="l3plainmsg">Copy</button> <span class="saved" id="l3plainmsg" style="display:inline"></span>
-      <p class="hint">Put the AI’s five answers in the <b>Just ask</b> rows in step 5.</p>
+      <label class="f noprint" for="l3paste_plain">Paste the AI’s whole reply here</label><textarea class="noprint" rows="3" id="l3paste_plain" data-l3paste="plain" placeholder="Copy the AI’s reply in your chatbot, then paste it here"></textarea><div class="res noprint" id="l3read_plain"></div><p class="hint">The page picks out the AI’s five priorities and puts them in the <b>Just ask</b> column in step 5, so you don’t have to type them. To copy the reply: use the chatbot’s copy button under its answer, or press and hold the reply on a phone.</p>
     </li>
     <li>
       <p><b>Now see Kettlewick’s rules.</b> These are the rules the company actually uses:</p>
@@ -293,7 +294,7 @@ Ticket 5: &quot;I was charged $89 twice for my blender order. Can someone look i
         <li>A parcel <b>10 or more business days late</b> is treated as lost: <b>P2</b>.</li>
         <li>A <b>duplicate charge under $100</b> is <b>P4</b>. (It is refunded automatically overnight.)</li>
       </ul>
-      <p>How many of the five did the AI get right? Did it match your guess in step 1?</p>
+      <p>Now look at step 5: it shows which of the five the AI followed. Did the AI match your guess in step 1?</p>
     </li>
     <li>
       <p><b>Show it examples.</b> Open <b>another new chat</b>. Copy the box below and send it. It gives the AI six example tickets with Kettlewick’s answers, then the same five tickets.</p>
@@ -333,13 +334,13 @@ Ticket 3: &quot;Hi, could you change the email address on my account to dana.new
 Ticket 4: &quot;My order shipped 12 business days ago and still hasn&#x27;t arrived. It&#x27;s a birthday present for Saturday.&quot;
 Ticket 5: &quot;I was charged $89 twice for my blender order. Can someone look into it?&quot;</div>
       <button class="noprint" data-copy="l3examples" data-msg="l3exmsg">Copy</button> <span class="saved" id="l3exmsg" style="display:inline"></span>
+      <label class="f noprint" for="l3paste_ex">Paste the AI’s whole reply here</label><textarea class="noprint" rows="3" id="l3paste_ex" data-l3paste="ex" placeholder="Copy the AI’s reply in your chatbot, then paste it here"></textarea><div class="res noprint" id="l3read_ex"></div><p class="hint">The page picks out the AI’s five priorities and puts them in the <b>With examples</b> column in step 5, so you don’t have to type them. To copy the reply: use the chatbot’s copy button under its answer, or press and hold the reply on a phone.</p>
     </li>
     <li>
-      <p><b>Score both.</b> For each ticket, choose what the AI said each time. Kettlewick’s rule is shown next to the ticket.</p>
+      <p><b>See how the AI did.</b> This fills in by itself from the replies you pasted. Next to each ticket is Kettlewick’s rule: <span class="ok">✓</span> means the AI followed it, <span class="no">✗</span> means it did not. Nothing here scores you. If the page could not read a reply, tap what the AI said.</p>
       <div id="l3rows"></div>
-      <button class="ghost noprint" id="l3check">Count my right answers</button>
-      <div class="res" id="l3res"></div>
-      <p class="hint">The instructor will ask for a show of hands: how many got 0 or 1 right with <b>Just ask</b>? How many got 5 with <b>examples</b>?</p>
+            <div class="res" id="l3res"></div>
+      <p class="hint">The instructor will ask for a show of hands: whose AI followed the rule on 0 or 1 tickets with <b>Just ask</b>? Whose followed it on all 5 <b>with examples</b>?</p>
     </li>
   </ol>
   <p class="later"><b>If you finish early:</b> write a ticket of your own that you think would fool the AI without the examples (hint: make it sound calm but break one of Kettlewick’s rules, or sound furious about something minor). Paste it into both chats and compare.</p>
@@ -359,8 +360,8 @@ Ticket 5: &quot;I was charged $89 twice for my blender order. Can someone look i
     <li>
       <p>In <b>box 2</b>, press <b>Connect</b>. The server sends back a list of what it offers.</p>
       <div class="row">
-        <div><label class="f" for="l4a">How many things are on the list?</label><input class="short" type="number" inputmode="numeric" id="l4a" data-k="l4.offers" data-label="Things the server offers"></div>
-        <div><label class="f" for="l4b">How many of them only read?</label><input class="short" type="number" inputmode="numeric" id="l4b" data-k="l4.readonly" data-label="Of those, read only"></div>
+        <div><label class="f" for="l4a">How many actions does the server offer?</label><input class="short" type="number" inputmode="numeric" id="l4a" data-k="l4.offers" data-label="Actions the server offers"></div>
+        <div><label class="f" for="l4b">Of those, how many just look something up and change nothing?</label><input class="short" type="number" inputmode="numeric" id="l4b" data-k="l4.readonly" data-label="Of those, look-up only"></div>
       </div>
     </li>
     <li><p>In <b>box 3</b>, press all three buttons. This is what the assistant would do on its own: look things up. Then look at <b>box 5</b>: it shows the message a chatbot would be sent, which is what came back from the server plus the question. Open <b>the expected answer</b> under it.</p></li>

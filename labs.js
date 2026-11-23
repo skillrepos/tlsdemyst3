@@ -21,8 +21,8 @@ const TICKETS = [['Cheaper at another shop (happy)', 'P1'], ['Dented $45 kettle 
 const prio = (name, label) => `<div class="seg" data-label="${label}">${[1, 2, 3, 4].map((n) => `<label><input type="radio" name="${name}" value="P${n}"><span>P${n}</span></label>`).join('')}</div>`;
 $('l3rows').innerHTML = TICKETS.map(([t, rule], i) => `
   <div class="item"><div class="t">${i + 1}. ${t} · <span class="hint">Kettlewick’s rule: <b>${rule}</b></span></div>
-    <div class="hint" style="margin-top:4px">Just ask</div>${prio(`l3r.plain.${i}`, `Ticket ${i + 1}, just ask`)}
-    <div class="hint">With examples</div>${prio(`l3r.ex.${i}`, `Ticket ${i + 1}, with examples`)}
+    <div class="hint" style="margin-top:4px">What the AI said: Just ask <span id="l3m.plain.${i}"></span></div>${prio(`l3r.plain.${i}`, `Ticket ${i + 1}, just ask`)}
+    <div class="hint">What the AI said: With examples <span id="l3m.ex.${i}"></span></div>${prio(`l3r.ex.${i}`, `Ticket ${i + 1}, with examples`)}
   </div>`).join('');
 
 $('l6rows').innerHTML = [1, 2, 3].map((n) => `
@@ -87,6 +87,8 @@ function refresh() {
   }
   // Lab 9: a 1 on a question that must pass
   $('l9gate').hidden = !document.querySelector('input[data-gate]:checked');
+  // Lab 3: marks and totals
+  if (typeof l3score === 'function' && $('l3res')) l3score();
 }
 document.addEventListener('input', (e) => {
   const f = e.target;
@@ -152,15 +154,51 @@ for (const b of document.querySelectorAll('[data-copy]')) {
   });
 }
 
-// ---------- Lab 3: count the right answers ----------
-$('l3check').addEventListener('click', () => {
-  const count = (kind) => {
+// ---------- Lab 3: read the AI's reply and show where it followed the rule ----------
+// Finds the five priorities in a pasted reply. Handles tables (markdown, tab-separated,
+// one cell per line) and "Ticket 1: P4" lines. Returns five values; null where not found.
+function readPriorities(text) {
+  const out = [null, null, null, null, null];
+  for (const line of String(text).split(/\r?\n/)) {
+    const m = line.match(/^[\s|*#>\-]*(?:ticket\s*(?:#|no\.?|number)?\s*)?\**\s*([1-5])\s*\**(?![\d$.,%]\d)(.*)$/i);
+    if (!m) continue;
+    const p = m[2].match(/\bP\s*([1-4])\b/i);
+    if (p && !out[m[1] - 1]) out[m[1] - 1] = 'P' + p[1];
+  }
+  if (out.every(Boolean)) return out;
+  const labelled = [...String(text).matchAll(/\bP\s*([1-4])\s*[-–—:(]?\s*(?:critical|high|medium|low)\b/gi)].map((x) => 'P' + x[1]);
+  if (labelled.length === 5) return labelled;
+  const bare = [...String(text).matchAll(/\bP([1-4])\b/g)].map((x) => 'P' + x[1]);
+  if (bare.length === 5) return bare;
+  return out;
+}
+for (const box of document.querySelectorAll('[data-l3paste]')) {
+  box.addEventListener('input', () => {
+    const kind = box.dataset.l3paste, msg = $('l3read_' + kind);
+    grow(box);
+    if (!box.value.trim()) { msg.innerHTML = ''; return; }
+    const found = readPriorities(box.value);
+    found.forEach((v, i) => { if (v) store[`l3r.${kind}.${i}`] = v; });
+    for (const r of radios()) if (r.name.startsWith(`l3r.${kind}.`)) r.checked = store[r.name] === r.value;
+    persist(); refresh();
+    const n = found.filter(Boolean).length;
+    msg.innerHTML = n === 5 ? '<span class="ok">Found all five.</span> They are in step 5.'
+      : n ? `Found ${n} of 5. Tap the missing ones in step 5.`
+      : 'Could not find the priorities in that. Tap what the AI said in step 5 instead.';
+  });
+}
+function l3score() {
+  const line = (kind) => {
     let right = 0, done = 0;
-    TICKETS.forEach(([, rule], i) => { const v = store[`l3r.${kind}.${i}`]; if (v) { done++; if (v === rule) right++; } });
-    return done ? `<b>${right} of 5</b> right` + (done < 5 ? ` <span class="hint">(${5 - done} not filled in)</span>` : '') : '<span class="hint">not filled in</span>';
+    TICKETS.forEach(([, rule], i) => {
+      const v = store[`l3r.${kind}.${i}`], mark = $(`l3m.${kind}.${i}`);
+      if (v) { done++; if (v === rule) right++; }
+      if (mark) mark.innerHTML = !v ? '' : v === rule ? '<span class="ok">✓ followed it</span>' : '<span class="no">✗ rule says ' + rule + '</span>';
+    });
+    return done ? `the AI followed the rule on <b>${right} of 5</b>` + (done < 5 ? ` <span class="hint">(${5 - done} not filled in)</span>` : '') : '<span class="hint">no reply yet</span>';
   };
-  $('l3res').innerHTML = `Just ask: ${count('plain')} · With examples: ${count('ex')}`;
-});
+  $('l3res').innerHTML = `Just ask: ${line('plain')} · With examples: ${line('ex')}`;
+}
 
 // ---------- Lab 8: check the arithmetic ----------
 const num = (s) => { const n = parseFloat(String(s).replace(/[$,\s]/g, '')); return Number.isFinite(n) ? n : null; };
@@ -216,6 +254,8 @@ document.addEventListener('click', async (e) => {
     store = {}; try { localStorage.removeItem(KEY); } catch { /* nothing to remove */ }
     restore();
     document.querySelectorAll('.tok, .res').forEach((el) => { el.innerHTML = ''; });
+    document.querySelectorAll('[data-l3paste]').forEach((t) => { t.value = ''; grow(t); });
+    l3score();
     $('copyBox').style.display = 'none';
     $('status').textContent = 'All answers cleared.';
   }
