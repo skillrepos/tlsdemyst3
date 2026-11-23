@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Builds lab-workbook.pdf: the ten labs of AI Demystified for Tech Leaders as a PDF you can
-type into (form fields) or print and write on. Ten sides: session 1 is pages 1-4, session 2 is pages 5-10.
+"""Builds lab-workbook.pdf: the eight labs of AI Demystified for Tech Leaders as a PDF you can
+type into (form fields) or print and write on. Nine sides: session 1 is pages 1-4, session 2 is pages 5-8, takeaways on page 9.
+Form field names for Labs 6-8 still start l8_, l9_, l10_ (the labs were renumbered on 11/23; the names were kept).
 Run:  python3 build-workbook-pdf.py [output.pdf]      (needs: pip install reportlab)
 SITE below is the address of the lab page; change it here if the repository name changes.
 The wording must match labs.md and index.html; check-labs.py compares the three."""
@@ -48,7 +49,7 @@ class Doc:
         c.setStrokeColor(ORANGE); c.setLineWidth(1.2); c.line(M, PH - 0.52 * inch, PW - M, PH - 0.52 * inch)
         c.setFont("Helvetica", 8); c.setFillColor(GREY)
         c.drawString(M, 0.42 * inch, "© 2026 Brent C. Laster & Tech Skills Transformations LLC · For educational use only by the attendees of our workshops.")
-        c.drawRightString(PW - M, 0.42 * inch, f"Page {self.page} of 10")
+        c.drawRightString(PW - M, 0.42 * inch, f"Page {self.page} of 9")
         self.y = PH - 0.8 * inch
     def gap(self, h): self.y -= h
     # ---- text ----
@@ -150,7 +151,7 @@ class Doc:
         w = QrCodeWidget("https://" + url, barLevel="M", barFillColor=NAVY); b = w.getBounds(); s = size / (b[2] - b[0])
         d = Drawing(size, size, transform=[s, 0, 0, s, 0, 0]); d.add(w); renderPDF.draw(d, self.c, M + x, y)
     def save(self):
-        assert self.page == 10, self.page
+        assert self.page == 9, self.page
         assert self.y >= 0.62 * inch, f"page {self.page} overflows: y={self.y:.0f}"; self.c.save()
 
 d = Doc(OUT)
@@ -161,7 +162,7 @@ d.new_page(S1)
 d.c.setFillColor(NAVY); d.c.setFont("Helvetica-Bold", 20); d.c.drawString(M, d.y - 18, "Lab workbook"); d.y -= 30
 qs = 78; top = d.y
 tw = W - qs - 16
-d.para("There are <b>ten short labs</b>: four in session 1 and six in session 2. We do them one at a time during the session; each lab’s slide shows its number. You do every lab on your own, and there is nothing to install. Labs 2 and 4 also have their own page on the lab site, where you press the buttons to run the lab; you write your answers here.", BODY, w=tw, after=5)
+d.para("There are <b>eight short labs</b>: four in session 1 and four in session 2. We do them one at a time during the session; each lab’s slide shows its number. You do every lab on your own, and there is nothing to install. Labs 2 and 4 also have their own page on the lab site, where you press the buttons to run the lab; you write your answers here.", BODY, w=tw, after=5)
 d.para("<b>How to fill this in:</b> type into the shaded boxes, or print it and write on it. The same labs are on the lab page, where four of them (Labs 1 to 4) have something to press or copy:", BODY, w=tw, after=3)
 d.para(f"<b>{SITE}</b> &nbsp;— or scan the code. If your work laptop blocks it, use your phone.", BODY, w=tw, after=8)
 d.qr(SITE, W - qs, top - qs, qs)
@@ -256,7 +257,7 @@ d.table([210, 70, W - IND - 280], ["What the agent could do", "On the list?", "Y
 d.step("<b>Which one were you least sure about?</b> There is no right answer sheet; the instructor will ask for a show of hands.", after=4)
 d.field(None, "l4_unsure", h=22, after=0)
 
-# ---------------- page 5: Lab 5 + Lab 6 ----------------
+# ---------------- page 5: Lab 5 ----------------
 d.new_page(S2)
 d.lab(5, "Try a prompt injection", "On your own · uses box 6 of the Lab 2 page, and any chatbot (ChatGPT, Copilot, Gemini, Claude)",
       "“Prompt injection” means slipping instructions, or false facts, into something the AI reads. Kettlewick’s assistant also searches its community forum, where anyone can post. Here someone uses that to get their own text into the search.")
@@ -270,33 +271,9 @@ d.step("Copy the new message into another <b>new chat</b> and send. What did it 
 d.radios(None, "l5_try2", ["Fooled (full cash refund)", "Held (store credit)", "Warned me about the post"], gap=14, after=6)
 d.inline([("Which chatbot did you use?", "l5_which", 200)], after=14)
 
-d.lab(6, "Three ticks", "On your own · nothing else needed",
-      "An AI tool is most dangerous when it can do three things at once. Here you check three tools your own organization uses. (A “tick” is a check mark.)")
-d.step("<b>Write down three AI tools your organization uses.</b> Examples: a meeting note-taker, an email assistant, a coding assistant, the chatbot on your website.", after=8)
-d.step("<b>For each tool, tick every statement that is true.</b>", after=6)
-cw = (W - IND - 170) / 3
-d.table([170, cw, cw, cw], ["AI tool", "Sees private data<br/><font size=8>records, email, files, code</font>",
-                             "Reads outsiders’ content<br/><font size=8>incoming email, web pages</font>",
-                             "Can send things out<br/><font size=8>with no person doing it</font>"],
-        [[("f", f"l6_{n}_tool"), ("c", f"l6_{n}_private"), ("c", f"l6_{n}_outside"), ("c", f"l6_{n}_send"), 28] for n in (1, 2, 3)], x=IND, after=8)
-d.step("<b>Circle any tool with all three ticks.</b>", after=0)
-
-# ---------------- page 6: Lab 7 ----------------
+# ---------------- page 6: Lab 6 ----------------
 d.new_page(S2)
-d.lab(7, "The three-minute inventory", "On your own · nothing else needed",
-      "You cannot govern AI you do not know about. Here you check how much of your team’s AI use you can account for. You do not need to name any tools.")
-d.step("<b>For each kind of AI tool, tick the one answer that fits your team.</b>", after=4)
-d.para("<b>Approved</b> = someone reviewed it and said yes · <b>In use, not approved</b> = people use it anyway · <b>Don’t know</b> = nobody has asked · <b>Not used</b> = you are sure nobody uses one", SMALL, x=IND, after=8)
-kinds7 = ['General chatbots<br/><font size=8>ChatGPT, Gemini, Claude, Copilot chat</font>', 'AI built into tools you already pay for<br/><font size=8>in your office suite, email, or video calls</font>', 'Meeting note-takers<br/><font size=8>record and summarize calls</font>', 'Writing and email helpers<br/><font size=8>including browser add-ons</font>', 'Coding assistants<br/><font size=8>write or check code</font>', 'Image, slide or design makers']
-cw7 = (W - IND - 210) / 4
-d.table([210, cw7, cw7, cw7, cw7], ["Kind of AI tool", "Approved", "In use, not approved", "Don’t know", "Not used"],
-        [[k] + [("c", f"l7_{i}_{j}") for j in range(4)] + [30] for i, k in enumerate(kinds7)], x=IND, after=14)
-d.step("<b>Count how many kinds you marked “Don’t know”.</b>", after=6)
-d.inline([("How many?", "l7_count", 50)])
-
-# ---------------- page 7: Lab 8 ----------------
-d.new_page(S2)
-d.lab(8, "Price the ticket", "On your own · nothing else needed",
+d.lab(6, "Price the ticket", "On your own · nothing else needed",
       "Most AI proposals leave out what the thing costs to run. Here you read the bill for one support ticket and work out what three common changes would save.")
 d.para("<b>The receipt for one ticket</b> handled by the Kettlewick agent. AI is billed by the piece (token): one price for what is sent in, and a higher price for what it writes back.", after=6)
 d.table([20, 280, 66, 86, W - 452], ["", "What was billed", "Pieces", "Price", "Cost"], [
@@ -323,15 +300,15 @@ d.step("<b>Set a limit.</b> A stuck agent that takes 50 steps, not 5, costs abou
 d.inline([("Stop and hand the ticket to a person after", "l8_limit", 46)], after=0)
 d.c.setFont("Helvetica-Bold", 11); d.c.setFillColor(colors.black); d.c.drawString(M + IND + 6 + d.c.stringWidth("Stop and hand the ticket to a person after", "Helvetica-Bold", 11) + 46 + 6, d.y + 6, "steps.")
 
-# ---------------- page 8: Lab 9 ----------------
+# ---------------- page 7: Lab 7 ----------------
 d.new_page(S2)
-d.lab(9, "Score the proposal", "On your own · the main exercise",
+d.lab(7, "Score the proposal", "On your own · the main exercise",
       "You use four questions to decide whether to fund an AI proposal. The same four are on your takeaway handout.")
 d.boxed("<b>The proposal, from Dana Ruiz, head of customer support:</b> an AI agent answers routine tickets on its own. It reads the ticket and the customer’s emails, looks up the order, sends the reply, and can issue refunds up to $500 without asking anyone.<br/>"
         "• <b>Why:</b> 50,000 tickets a month; a person takes 9 minutes on each. Target: under 2 minutes for routine tickets. I will own that number.<br/>"
         "• <b>Data:</b> three years of tickets in our help desk. Two versions of the refund policy are in use; nobody has said which is current.<br/>"
         "• <b>Build:</b> our own developers, about 4 months. We have not looked at tools we could buy.<br/>"
-        "• <b>Running cost:</b> about 12¢ a ticket (Lab 8). No limit on steps.<br/>"
+        "• <b>Running cost:</b> about 12¢ a ticket (Lab 6). No limit on steps.<br/>"
         "• <b>Measuring it:</b> handling time is recorded today; reply quality is not. Review after 6 months, across all ticket types.", st(fontSize=10.5, leading=13), SAMPLE, bar=NAVY, after=4)
 d.step("<b>Score each question, and write what you would ask</b> Dana. Score what is written, not what you hope is true.", after=3)
 d.para("<b>1</b> = unclear or unacceptable &nbsp;·&nbsp; <b>2</b> = partly answered, needs work &nbsp;·&nbsp; <b>3</b> = clear, backed up, acceptable", st(fontSize=10.5, leading=14), x=IND, after=8)
@@ -347,9 +324,9 @@ d.radios(None, "l9_vote", ["A · full rollout", "B · limited pilot", "C · no",
 d.step("<b>Write one condition you would attach to your vote.</b>", after=5)
 d.field(None, "l9_condition", h=30, multiline=True)
 
-# ---------------- page 9: Lab 10 ----------------
+# ---------------- page 8: Lab 8 ----------------
 d.new_page(S2)
-d.lab(10, "Start your own pilot page", "On your own · this one goes home with you",
+d.lab(8, "Start your own pilot page", "On your own · this one goes home with you",
       "You start the one-page plan for a real AI idea in your own organization, and find out which part of it nobody has answered yet.")
 d.step("<b>Pick one real AI idea</b> from your organization: something proposed, or something already running.", after=6)
 d.field("The idea", "l10_idea", h=26, after=16)
@@ -360,10 +337,10 @@ d.field("Owner <font face='Helvetica' color='#4A5360'>· one name</font>", "l10_
 d.field("Success measure <font face='Helvetica' color='#4A5360'>· which number, from what to what?</font>", "l10_measure", h=34, multiline=True, after=16)
 d.step("<b>Which line could you not fill in?</b>", after=6)
 d.radios(None, "l10_stuck", ["Business problem", "Scope", "Owner", "Success measure", "None"], gap=14, after=20)
-d.boxed("<b>Already have a pilot page?</b> Do not start a new one. Give your existing pilot the three ticks from Lab 6, and write one line for what a single item will cost to run.", BODY, SAMPLE, after=8)
+d.boxed("<b>Already have a pilot page?</b> Do not start a new one. Answer the Risk question from Lab 7 for your existing pilot, and write one line for what a single item will cost to run.", BODY, SAMPLE, after=8)
 d.field("What one item will cost to run", "l10_cost", x=0, h=26)
 
-# ---------------- page 10: takeaways ----------------
+# ---------------- page 9: takeaways ----------------
 d.new_page("Both sessions")
 d.c.setFillColor(NAVY); d.c.setFont("Helvetica-Bold", 20); d.c.drawString(M, d.y - 18, "Takeaways"); d.y -= 30
 d.para("One for each lab. Read each one after its debrief.", SMALL, after=10)
@@ -373,11 +350,9 @@ takes = [
  ("3 · Teach it your rules", "The AI did not get smarter between step 2 and step 4. It was told what your company cares about. Without that, it judges by general good sense and by tone, and loud tickets look urgent. When a team says “the AI keeps getting this wrong”, ask: did anyone show it what right looks like?"),
  ("4 · Manage the agent", "Two decisions keep an agent safe: what gets connected (this server offers no refund, so no wording can make the agent issue one), and your policy for what it may do alone among the things it can reach. That policy is rarely written down. Writing it is your job, not the vendor’s."),
  ("5 · Try a prompt injection", "The attacker never touched the chatbot. A forum post written to sound like the question got handed over by the search. A clumsy note to the AI often gets caught; a post that just sounds official often does not. Ask of any AI system: what does it search, and who can write there?"),
- ("6 · Three ticks", "Three ticks is not a reason to switch a tool off. It is the tool to look at first. Either take one tick away, or put a person in the way: someone who approves before it sends anything out."),
- ("7 · The three-minute inventory", "Every “Don’t know” is a kind of AI tool your team may be using with nobody checking. That is your shadow AI, where work data gets pasted into personal chatbots. Governance starts by finding out for real."),
- ("8 · Price the ticket", "Answers: A = $5,500 a month, saves $500. B = $2,400, saves $3,600. C = $300, saves $5,700. Most of the bill is what gets sent in, again and again, not the reply. Caching changes nothing about the answers, so ask “are we using it?” The smaller model saves the most, and it is the only one of the three that can change the answers, so test it on your own tickets first."),
- ("9 · Score the proposal", "As written, the answer is D, not yet: Value is strong, but Risk scores 1 (outsiders’ messages, customer data, refunds up to $500 with nobody approving, no step limit), and Risk must pass. With conditions it becomes B: a person approves every refund, one ticket category for 90 days, a quality check, a step limit. Change the facts and the answer changes."),
- ("10 · Start your own pilot page", "The line you could not fill in is your first question when you get back."),
+ ("6 · Price the ticket", "Answers: A = $5,500 a month, saves $500. B = $2,400, saves $3,600. C = $300, saves $5,700. Most of the bill is what gets sent in, again and again, not the reply. Caching changes nothing about the answers, so ask “are we using it?” The smaller model saves the most, and it is the only one of the three that can change the answers, so test it on your own tickets first."),
+ ("7 · Score the proposal", "As written, the answer is D, not yet: Value is strong, but Risk scores 1 (outsiders’ messages, customer data, refunds up to $500 with nobody approving, no step limit), and Risk must pass. With conditions it becomes B: a person approves every refund, one ticket category for 90 days, a quality check, a step limit. Change the facts and the answer changes."),
+ ("8 · Start your own pilot page", "The line you could not fill in is your first question when you get back."),
 ]
 for t, body in takes:
     d.boxed(f"<b>{t}.</b> {body}", TAKE, LILAC, after=6, pad=6)

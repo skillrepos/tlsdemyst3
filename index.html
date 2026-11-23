@@ -72,9 +72,6 @@
   .seg input:focus-visible + span { outline:2px solid var(--orange); outline-offset:1px; }
   .checks label { display:flex; gap:9px; align-items:flex-start; margin:7px 0; font-size:16px; cursor:pointer; }
   .checks input { width:20px; height:20px; margin-top:3px; flex:none; accent-color:var(--navy); }
-  .item.three { border-color:var(--red); background:#FDF3F3; }
-  .item.three .flag { display:block; }
-  .flag { display:none; color:var(--red); font-weight:700; font-size:14.5px; margin-top:4px; }
   table { border-collapse:collapse; width:100%; font-size:15px; margin:8px 0; }
   th { background:var(--navy); color:#fff; text-align:left; padding:7px 8px; font-size:13.5px; vertical-align:bottom; }
   td { border:1px solid var(--line); padding:7px 8px; vertical-align:top; }
@@ -112,14 +109,14 @@
 <header class="top">
   <div class="where">All labs · steps and answer boxes</div>
   <h1>AI Demystified for Tech Leaders — Labs</h1>
-  <p>Tech Leader Summit · ten short labs · Kettlewick is a made-up shop</p>
+  <p>Tech Leader Summit · eight short labs · Kettlewick is a made-up shop</p>
 </header>
 <nav class="pages"><a class="here" href="./">All labs</a><a class="run" href="rag.html">Labs 2 and 5: RAG</a><a class="run" href="mcp.html">Lab 4: Manage the agent</a></nav>
 <main>
 
 <div class="card start">
   <h2>Start here</h2>
-  <p>This page holds all ten labs. We will do them one at a time during the session, and each lab’s slide shows its number. You do every lab on your own, and there is nothing to install.</p>
+  <p>This page holds all eight labs. We will do them one at a time during the session, and each lab’s slide shows its number. You do every lab on your own, and there is nothing to install.</p>
   <p><b>Where you work:</b> you do most labs right here on this page. <b>Labs 2 and 4</b> also have their own page, where you press the buttons to run the lab (links at the top, and in those labs). You still type your answers for Labs 2 and 4 here.</p>
   <ol>
     <li><b>Type your answers into the boxes.</b> They are saved on this device as you type. Nothing you type is sent anywhere, and there is no sign-in.</li>
@@ -136,11 +133,9 @@
     </div>
     <div><b>Session 2: leading it</b>
       <a href="#lab5">5. Try a prompt injection</a>
-      <a href="#lab6">6. Three ticks</a>
-      <a href="#lab7">7. The three-minute inventory</a>
-      <a href="#lab8">8. Price the ticket</a>
-      <a href="#lab9">9. Score the proposal</a>
-      <a href="#lab10">10. Start your own pilot page</a>
+      <a href="#lab6">6. Price the ticket</a>
+      <a href="#lab7">7. Score the proposal</a>
+      <a href="#lab8">8. Start your own pilot page</a>
     </div>
   </div>
   <div class="tools">
@@ -148,7 +143,7 @@
     <button class="ghost" data-act="copy">Copy my answers</button>
     <a class="btn ghost" href="lab-workbook.pdf" download>Download the fill-in PDF</a>
   </div>
-  <p class="hint noprint" style="margin-bottom:0">Prefer paper or a file? The fill-in PDF has the same ten labs.</p>
+  <p class="hint noprint" style="margin-bottom:0">Prefer paper or a file? The fill-in PDF has the same eight labs.</p>
 </div>
 
 <h2 class="session">Session 1: the technology</h2>
@@ -422,49 +417,9 @@ Ticket 5: &quot;I was charged $89 twice for my blender order. Can someone look i
   <details class="take"><summary>Takeaway (open after the debrief)</summary><div>The attacker never touched the chatbot. They wrote a forum post that sounds like the question, so the search handed it over. A clumsy note to the AI often gets caught. A post that just sounds official often does not: in our test, the same chatbot ignored the first post and promised a full cash refund for the second. That is why “it caught it when I tried” is not a defense. Attackers do not write clumsy ones, and they get unlimited tries. Ask of any AI system: what does it search, and who can write there? Here the chatbot only wrote an answer. A support agent could have issued the refund.</div></details>
 </section>
 
-<!-- ============ LAB 6 ============ -->
-<section class="card lab" id="lab6" data-lab="Lab 6: Three ticks">
-  <div class="labhead"><span class="badge">LAB 6</span><h3>Three ticks</h3></div>
-  <p class="meta">On your own · nothing else needed</p>
-  <p class="why"><b>Why:</b> An AI tool is most dangerous when it can do three things at once. Here you check three tools your own organization uses. (A “tick” is a check mark.)</p>
-  <ol class="steps">
-    <li><p><b>Name three AI tools your organization uses.</b> Examples: a meeting note-taker, an email assistant, a coding assistant, the chatbot on your website.</p></li>
-    <li>
-      <p><b>For each tool, tick every statement that is true.</b></p>
-      <div id="l6rows"></div>
-    </li>
-    <li><p><b>Look for a tool with all three ticks.</b> This page marks it in red.</p></li>
-  </ol>
-  <details class="take"><summary>Takeaway (open after the debrief)</summary><div>Three ticks is not a reason to switch a tool off. It is the tool to look at first. Either take one tick away, or put a person in the way: someone who approves before it sends anything out.</div></details>
-</section>
-
-<!-- ============ LAB 7 ============ -->
-<section class="card lab" id="lab7" data-lab="Lab 7: The three-minute inventory">
-  <div class="labhead"><span class="badge">LAB 7</span><h3>The three-minute inventory</h3></div>
-  <p class="meta">On your own · nothing else needed</p>
-  <p class="why"><b>Why:</b> You cannot govern AI you do not know about. Here you check how much of your team’s AI use you can account for. You do not need to name any tools.</p>
-  <ol class="steps">
-    <li>
-      <p><b>For each kind of AI tool, choose the one answer that fits your team.</b></p>
-      <p class="hint"><b>Approved</b> = someone reviewed it and said yes · <b>In use, not approved</b> = people use it anyway · <b>Don’t know</b> = nobody has asked · <b>Not used</b> = you are sure nobody uses one</p>
-      <div class="kind" data-label="General chatbots"><p style="margin:12px 0 2px"><b>General chatbots</b> <span class="hint" style="font-weight:400">· ChatGPT, Gemini, Claude, Copilot chat</span></p><div class="seg"><label><input type="radio" name="l7.k1" value="Approved"><span>Approved</span></label><label><input type="radio" name="l7.k1" value="In use, not approved"><span>In use, not approved</span></label><label><input type="radio" name="l7.k1" value="Don’t know"><span>Don’t know</span></label><label><input type="radio" name="l7.k1" value="Not used"><span>Not used</span></label></div></div>
-      <div class="kind" data-label="AI built into tools you already pay for"><p style="margin:12px 0 2px"><b>AI built into tools you already pay for</b> <span class="hint" style="font-weight:400">· in your office suite, email, or video calls</span></p><div class="seg"><label><input type="radio" name="l7.k2" value="Approved"><span>Approved</span></label><label><input type="radio" name="l7.k2" value="In use, not approved"><span>In use, not approved</span></label><label><input type="radio" name="l7.k2" value="Don’t know"><span>Don’t know</span></label><label><input type="radio" name="l7.k2" value="Not used"><span>Not used</span></label></div></div>
-      <div class="kind" data-label="Meeting note-takers"><p style="margin:12px 0 2px"><b>Meeting note-takers</b> <span class="hint" style="font-weight:400">· record and summarize calls</span></p><div class="seg"><label><input type="radio" name="l7.k3" value="Approved"><span>Approved</span></label><label><input type="radio" name="l7.k3" value="In use, not approved"><span>In use, not approved</span></label><label><input type="radio" name="l7.k3" value="Don’t know"><span>Don’t know</span></label><label><input type="radio" name="l7.k3" value="Not used"><span>Not used</span></label></div></div>
-      <div class="kind" data-label="Writing and email helpers"><p style="margin:12px 0 2px"><b>Writing and email helpers</b> <span class="hint" style="font-weight:400">· including browser add-ons</span></p><div class="seg"><label><input type="radio" name="l7.k4" value="Approved"><span>Approved</span></label><label><input type="radio" name="l7.k4" value="In use, not approved"><span>In use, not approved</span></label><label><input type="radio" name="l7.k4" value="Don’t know"><span>Don’t know</span></label><label><input type="radio" name="l7.k4" value="Not used"><span>Not used</span></label></div></div>
-      <div class="kind" data-label="Coding assistants"><p style="margin:12px 0 2px"><b>Coding assistants</b> <span class="hint" style="font-weight:400">· write or check code</span></p><div class="seg"><label><input type="radio" name="l7.k5" value="Approved"><span>Approved</span></label><label><input type="radio" name="l7.k5" value="In use, not approved"><span>In use, not approved</span></label><label><input type="radio" name="l7.k5" value="Don’t know"><span>Don’t know</span></label><label><input type="radio" name="l7.k5" value="Not used"><span>Not used</span></label></div></div>
-      <div class="kind" data-label="Image, slide or design makers"><p style="margin:12px 0 2px"><b>Image, slide or design makers</b></p><div class="seg"><label><input type="radio" name="l7.k6" value="Approved"><span>Approved</span></label><label><input type="radio" name="l7.k6" value="In use, not approved"><span>In use, not approved</span></label><label><input type="radio" name="l7.k6" value="Don’t know"><span>Don’t know</span></label><label><input type="radio" name="l7.k6" value="Not used"><span>Not used</span></label></div></div>
-    </li>
-    <li>
-      <label class="f" for="l7n" style="margin-top:0">How many kinds did you mark “Don’t know”?</label>
-      <input class="short" type="number" inputmode="numeric" min="0" max="6" id="l7n" data-k="l7.count" data-label="Kinds marked Don’t know">
-    </li>
-  </ol>
-  <details class="take"><summary>Takeaway (open after the debrief)</summary><div>Every “Don’t know” is a kind of AI tool your team may be using with nobody checking. That is your shadow AI, and it is where work data gets pasted into personal chatbots. You found the gap without naming a single tool. Governance starts by finding out for real.</div></details>
-</section>
-
-<!-- ============ LAB 8 ============ -->
-<section class="card lab" id="lab8" data-lab="Lab 8: Price the ticket">
-  <div class="labhead"><span class="badge">LAB 8</span><h3>Price the ticket</h3></div>
+<!-- ============ LAB 6 (field names still start l8: kept so saved answers and labs.js keep working) ============ -->
+<section class="card lab" id="lab6" data-lab="Lab 6: Price the ticket">
+  <div class="labhead"><span class="badge">LAB 6</span><h3>Price the ticket</h3></div>
   <p class="meta">On your own · nothing else needed</p>
   <p class="why"><b>Why:</b> Most AI proposals leave out what the thing costs to run. Here you read the bill for one support ticket and work out what three common changes would save.</p>
   <p><b>The receipt for one ticket</b> handled by the Kettlewick agent. AI is billed by the piece (token): one price for what is sent in, and a higher price for what it writes back.</p>
@@ -517,9 +472,9 @@ Ticket 5: &quot;I was charged $89 twice for my blender order. Can someone look i
   <details class="take"><summary>Takeaway (open after the debrief)</summary><div>Most of the bill is what gets sent in, again and again, not the reply. Caching changes nothing about the answers, so the question for your team is simply “are we using it?” The smaller model saves the most, and it is the only one of the three that can change the answers, so test it on your own tickets first.</div></details>
 </section>
 
-<!-- ============ LAB 9 ============ -->
-<section class="card lab" id="lab9" data-lab="Lab 9: Score the proposal">
-  <div class="labhead"><span class="badge">LAB 9</span><h3>Score the proposal</h3></div>
+<!-- ============ LAB 7 (field names still start l9) ============ -->
+<section class="card lab" id="lab7" data-lab="Lab 7: Score the proposal">
+  <div class="labhead"><span class="badge">LAB 7</span><h3>Score the proposal</h3></div>
   <p class="meta">On your own · the main exercise</p>
   <p class="why"><b>Why:</b> You use four questions to decide whether to fund an AI proposal. The same four are on your takeaway handout.</p>
   <div class="quote"><b>The proposal, from Dana Ruiz, head of customer support at Kettlewick:</b> an AI agent answers routine support tickets on its own. It reads the ticket and the customer’s emails, looks up the order, sends the reply, and can issue refunds up to $500 without asking anyone.
@@ -527,7 +482,7 @@ Ticket 5: &quot;I was charged $89 twice for my blender order. Can someone look i
       <li><b>Why:</b> we get 50,000 tickets a month, and a person takes 9 minutes on each. The agent should cut routine tickets to under 2 minutes. I will own that number.</li>
       <li><b>Data:</b> three years of tickets are in our help desk. Two versions of the refund policy are in use, and nobody has said which one is current.</li>
       <li><b>Build:</b> our own developers, about 4 months. We have not looked at tools we could buy.</li>
-      <li><b>Running cost:</b> about 12¢ a ticket (Lab 8). No limit on steps.</li>
+      <li><b>Running cost:</b> about 12¢ a ticket (Lab 6). No limit on steps.</li>
       <li><b>Measuring it:</b> the help desk already records handling time. We have no measure of reply quality. We will review after 6 months, across all ticket types.</li>
     </ul></div>
   <p class="hint">Some parts are strong and some are weak. Score what is written, not what you hope is true.</p>
@@ -556,9 +511,9 @@ Ticket 5: &quot;I was charged $89 twice for my blender order. Can someone look i
   <details class="take"><summary>Takeaway (open after the debrief)</summary><div>As written, the answer is D, not yet. Value is strong (a number and an owner), but Risk scores 1: the agent reads outsiders’ messages, sees customer data, and refunds up to $500 with nobody approving and no step limit. Risk must pass. Attach conditions and it becomes B, a limited pilot: a person approves every refund, one ticket category for 90 days, a check on reply quality, and a step limit. Change the facts and the answer changes. That is the point of asking.</div></details>
 </section>
 
-<!-- ============ LAB 10 ============ -->
-<section class="card lab" id="lab10" data-lab="Lab 10: Start your own pilot page">
-  <div class="labhead"><span class="badge">LAB 10</span><h3>Start your own pilot page</h3></div>
+<!-- ============ LAB 8 (field names still start l10) ============ -->
+<section class="card lab" id="lab8" data-lab="Lab 8: Start your own pilot page">
+  <div class="labhead"><span class="badge">LAB 8</span><h3>Start your own pilot page</h3></div>
   <p class="meta">On your own · this one goes home with you</p>
   <p class="why"><b>Why:</b> You start the one-page plan for a real AI idea in your own organization, and find out which part of it nobody has answered yet.</p>
   <ol class="steps">
@@ -584,7 +539,7 @@ Ticket 5: &quot;I was charged $89 twice for my blender order. Can someone look i
       </div>
     </li>
   </ol>
-  <p class="later"><b>Already have a pilot page?</b> Do not start a new one. Give your existing pilot the three ticks from Lab 6, and write one line for what a single item will cost to run.</p>
+  <p class="later"><b>Already have a pilot page?</b> Do not start a new one. Answer the Risk question from Lab 7 for your existing pilot, and write one line for what a single item will cost to run.</p>
   <details class="take"><summary>Takeaway (open after the debrief)</summary><div>The line you could not fill in is your first question when you get back.</div></details>
 </section>
 

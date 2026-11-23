@@ -14,19 +14,23 @@ MUST = [
     "Which number moves: time, cost, quality or revenue?",
     "Is there a baseline today? Can we see a result inside 90 days, on one workflow?",
     "What is the worst it could do if it were tricked?",
-    "Guess the pieces", "Real RAG, in your browser", "Teach it your rules", "Manage the agent", "Try a prompt injection", "Three ticks",
+    "Guess the pieces", "Real RAG, in your browser", "Teach it your rules", "Manage the agent", "Try a prompt injection",
     "Cheaper at another shop (happy)", "Dented $45 kettle (angry)", "Change account email (polite)", "Parcel 12 business days late", "Charged $89 twice",
     "The same blender is $15 cheaper at another shop. Not complaining, I love Kettlewick, just thought you'd want to know!",
     "10 or more business days late",
     "On the list",
-    "The three-minute inventory", "Price the ticket", "Score the proposal", "Start your own pilot page",
+    "Price the ticket", "Score the proposal", "Start your own pilot page",
 ]
 files = {"labs.md": open("labs.md", encoding="utf-8").read(),
          "index.html + labs.js": html.unescape(open("index.html", encoding="utf-8").read() + open("labs.js", encoding="utf-8").read()),
          "build-workbook-pdf.py": open("build-workbook-pdf.py", encoding="utf-8").read()}
+# Labs 6 (Three ticks) and 7 (inventory) were cut on 11/23; the old numbers must not come back.
+MUST_NOT = ["Three ticks", "three-minute inventory", "Lab 9", "Lab 10", "LAB 9", "LAB 10", "ten labs", "ten short labs"]
 bad = 0
 for name, text in files.items():
     for m in MUST:
         if m not in text: print(f"MISSING in {name}: {m}"); bad += 1
+    for m in MUST_NOT:
+        if m in text: print(f"LEFT OVER in {name}: {m}"); bad += 1
 print("All three match." if not bad else f"{bad} problem(s).")
 sys.exit(1 if bad else 0)

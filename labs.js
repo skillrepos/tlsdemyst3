@@ -1,4 +1,4 @@
-// AI Demystified for Tech Leaders — the lab page (all ten labs).
+// AI Demystified for Tech Leaders — the lab page (all eight labs).
 // Answers are kept in this browser only (localStorage). Nothing is sent anywhere.
 const KEY = 'tlsdemyst-answers-v1';
 const $ = (id) => document.getElementById(id);
@@ -23,18 +23,6 @@ $('l3rows').innerHTML = TICKETS.map(([t, rule], i) => `
   <div class="item"><div class="t">${i + 1}. ${t} · <span class="hint">Kettlewick’s rule: <b>${rule}</b></span></div>
     <div class="hint" style="margin-top:4px">What the AI said: Just ask <span id="l3m.plain.${i}"></span></div>${prio(`l3r.plain.${i}`, `Ticket ${i + 1}, just ask`)}
     <div class="hint">What the AI said: With examples <span id="l3m.ex.${i}"></span></div>${prio(`l3r.ex.${i}`, `Ticket ${i + 1}, with examples`)}
-  </div>`).join('');
-
-$('l6rows').innerHTML = [1, 2, 3].map((n) => `
-  <div class="item" data-l6="${n}">
-    <label class="f" for="l6t${n}" style="margin-top:0">AI tool ${n}</label>
-    <input type="text" id="l6t${n}" data-k="l6.${n}.tool" data-label="Tool ${n}">
-    <div class="checks">
-      <label><input type="checkbox" data-k="l6.${n}.private" data-label="   sees private data"><span><b>Sees private data:</b> customer records, email, files, source code.</span></label>
-      <label><input type="checkbox" data-k="l6.${n}.outside" data-label="   reads outsiders' content"><span><b>Reads outsiders’ content:</b> anything written by people outside your company, such as incoming email, web pages or uploaded documents.</span></label>
-      <label><input type="checkbox" data-k="l6.${n}.send" data-label="   can send things out"><span><b>Can send things out:</b> it can send email or messages, post, or change records without a person doing it.</span></label>
-    </div>
-    <span class="flag">All three ticks. Look at this one first.</span>
   </div>`).join('');
 
 const QUESTIONS = [
@@ -81,11 +69,7 @@ function refresh() {
   for (const item of document.querySelectorAll('[data-line]')) {
     item.querySelector('.countbtn').disabled = item.querySelector('.guess').value === '';
   }
-  // Lab 6: mark a tool with all three ticks
-  for (const item of document.querySelectorAll('[data-l6]')) {
-    item.classList.toggle('three', [...item.querySelectorAll('input[type=checkbox]')].every((c) => c.checked));
-  }
-  // Lab 9: a 1 on a question that must pass
+  // Lab 7 (fields named l9): a 1 on a question that must pass
   $('l9gate').hidden = !document.querySelector('input[data-gate]:checked');
   // Lab 3: marks and totals
   if (typeof l3score === 'function' && $('l3res')) l3score();
@@ -200,7 +184,7 @@ function l3score() {
   $('l3res').innerHTML = `Just ask: ${line('plain')} · With examples: ${line('ex')}`;
 }
 
-// ---------- Lab 8: check the arithmetic ----------
+// ---------- Lab 6 (fields named l8): check the arithmetic ----------
 const num = (s) => { const n = parseFloat(String(s).replace(/[$,\s]/g, '')); return Number.isFinite(n) ? n : null; };
 $('l8check').addEventListener('click', () => {
   for (const item of document.querySelectorAll('[data-l8]')) {

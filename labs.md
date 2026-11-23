@@ -1,9 +1,9 @@
 # AI Demystified for Tech Leaders — Labs
 
 **Tech Leader Summit, December 2026 · Brent Laster, Tech Skills Transformations**
-**Revision 4.0 · 11/22/26**
+**Revision 4.1 · 11/23/26**
 
-There are ten short labs: four in session 1 and six in session 2. You do every one on your own.
+There are eight short labs: four in session 1 and four in session 2. You do every one on your own.
 
 ## How to use these labs
 
@@ -28,11 +28,9 @@ Kettlewick is a made-up shop. Its orders, customers and policies are samples for
 | 4 | Manage the agent | Lab page |
 | **Session 2** | | |
 | 5 | Try a prompt injection | Any chatbot |
-| 6 | Three ticks | Nothing |
-| 7 | The three-minute inventory | Nothing |
-| 8 | Price the ticket | Nothing |
-| 9 | Score the proposal | Nothing |
-| 10 | Start your own pilot page | Nothing |
+| 6 | Price the ticket | Nothing |
+| 7 | Score the proposal | Nothing |
+| 8 | Start your own pilot page | Nothing |
 
 ---
 
@@ -275,65 +273,7 @@ The attacker never touched the chatbot. They wrote a forum post that sounds like
 
 ---
 
-## Lab 6: Three ticks
-
-**You need:** nothing
-
-**Purpose:** An AI tool is most dangerous when it can do three things at once. In this lab you check three tools your own organization uses. (A "tick" is a check mark.)
-
-1. Write down **three AI tools your organization uses.** Examples: a meeting note-taker, an email assistant, a coding assistant, the chatbot on your website.
-
-2. For each tool, tick every statement that is true:
-   - **Sees private data:** customer records, email, files, source code.
-   - **Reads outsiders' content:** anything written by people outside your company, such as incoming email, web pages or uploaded documents.
-   - **Can send things out:** it can send email or messages, post, or change records without a person doing it.
-
-| AI tool | Sees private data | Reads outsiders' content | Can send things out |
-|---|---|---|---|
-| | | | |
-| | | | |
-| | | | |
-
-3. Circle any tool that has **all three ticks.**
-
-<details><summary><b>Takeaway (open after the debrief)</b></summary>
-
-Three ticks is not a reason to switch a tool off. It is the tool to look at first. Either take one tick away, or put a person in the way: someone who approves before it sends anything out.
-</details>
-
----
-
-## Lab 7: The three-minute inventory
-
-**You need:** nothing
-
-**Purpose:** You cannot govern AI you do not know about. In this lab you check how much of your team's AI use you can account for. You do not need to name any tools.
-
-1. **For each kind of AI tool below, mark the one answer that fits your team:**
-   - **Approved:** someone reviewed it and said yes.
-   - **In use, not approved:** people use it anyway.
-   - **Don't know:** nobody has asked.
-   - **Not used:** you are sure nobody uses one.
-
-| Kind of AI tool | Approved | In use, not approved | Don't know | Not used |
-|---|---|---|---|---|
-| General chatbots (ChatGPT, Gemini, Claude, Copilot chat) | | | | |
-| AI built into tools you already pay for (in your office suite, email, or video calls) | | | | |
-| Meeting note-takers (record and summarize calls) | | | | |
-| Writing and email helpers (including browser add-ons) | | | | |
-| Coding assistants (write or check code) | | | | |
-| Image, slide or design makers | | | | |
-
-2. **Count** how many kinds you marked "Don't know". Write the number down.
-
-<details><summary><b>Takeaway (open after the debrief)</b></summary>
-
-Every "Don't know" is a kind of AI tool your team may be using with nobody checking. That is your shadow AI, and it is where work data gets pasted into personal chatbots. You found the gap without naming a single tool. Governance starts by finding out for real.
-</details>
-
----
-
-## Lab 8: Price the ticket
+## Lab 6: Price the ticket
 
 **You need:** nothing
 
@@ -385,7 +325,7 @@ Most of the bill is what gets sent in, again and again, not the reply. Caching c
 
 ---
 
-## Lab 9: Score the proposal
+## Lab 7: Score the proposal
 
 **You need:** nothing (the same four questions are on your takeaway handout)
 
@@ -396,7 +336,7 @@ Most of the bill is what gets sent in, again and again, not the reply. Caching c
 - **Why:** we get 50,000 tickets a month, and a person takes 9 minutes on each. The agent should cut routine tickets to under 2 minutes. I will own that number.
 - **Data:** three years of tickets are in our help desk. Two versions of the refund policy are in use, and nobody has said which one is current.
 - **Build:** our own developers, about 4 months. We have not looked at tools we could buy.
-- **Running cost:** about 12¢ a ticket (Lab 8). No limit on steps.
+- **Running cost:** about 12¢ a ticket (Lab 6). No limit on steps.
 - **Measuring it:** the help desk already records handling time. We have no measure of reply quality. We will review after 6 months, across all ticket types.
 
 Some parts are strong and some are weak. Score what is written, not what you hope is true.
@@ -428,7 +368,7 @@ As written, the answer is D, not yet. Value is strong (a number and an owner), b
 
 ---
 
-## Lab 10: Start your own pilot page
+## Lab 8: Start your own pilot page
 
 **You need:** nothing
 
@@ -447,7 +387,7 @@ As written, the answer is D, not yet. Value is strong (a number and an owner), b
 
 3. **Mark the line you could not fill in.**
 
-*Already have a pilot page?* Do not start a new one. Give your existing pilot the three ticks from Lab 6, and write one line for what a single item will cost to run.
+*Already have a pilot page?* Do not start a new one. Answer the Risk question from Lab 7 for your existing pilot, and write one line for what a single item will cost to run.
 
 <details><summary><b>Takeaway (open after the debrief)</b></summary>
 
