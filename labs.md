@@ -73,23 +73,25 @@ You pay by the piece, not by the word. The same meaning in another language take
 
 **Purpose:** RAG is how an AI system answers from your own documents. In this lab you run every step of it yourself on a 4-page customer care handbook, and see where it can go wrong.
 
-The Lab 2 page has five numbered boxes. The steps below tell you which box to use.
+The Lab 2 page has six lettered boxes, A to F. **Lab 2 uses boxes A to E only.** Box F is for Lab 5, in the second session. The steps below tell you which box to use.
 
 1. Open the Lab 2 page. Wait until the bar at the top says **Ready**. (The first visit downloads 25 to 40 MB.)
 
-2. In **box 1**, press **Read it for me**. The page reads the handbook PDF; you do not need to read it yourself. Write down how many pages it read.
+2. In **box A**, press **Read it for me**. The page reads the handbook PDF; you do not need to read it yourself. Write down how many pages it read.
 
-3. In **box 2**, press **Split into passages**. Write down how many passages it made.
+3. In **box B**, press **Split into passages**. Write down how many passages it made.
 
-4. In **box 3**, press **Turn into numbers and store**. Write down how many numbers stand for each passage.
+4. In **box C**, press **Turn into numbers and store**. Write down how many numbers stand for each passage.
 
-5. In **box 4**, press the **Blender, 45 days** button, then **Find the closest passages**. Write down which section came top, and whether the page calls the match strong, fair or weak.
+5. In **box D**, press the **Blender, 45 days** button, then **Find the closest passages**. Write down which section came top, and whether the page calls the match strong, fair or weak.
 
 6. Do the same for **Parcel turned up smashed**.
 
 7. Do the same for **Gift cards**.
 
-8. Look at **box 5**. It shows the message a chatbot would be sent: the passages that were found, plus the question. Open **the expected answer** on the page. What does the blender customer get? Write it down.
+8. Look at **box E**. It shows the message a chatbot would be sent: the passages that were found, plus the question. Open **the expected answer** on the page. What does the blender customer get? Write it down.
+
+**That is the end of Lab 2.** Stop at box E. Box F on the Lab 2 page is for Lab 5.
 
 <details><summary><b>Takeaway (open after the debrief)</b></summary>
 
@@ -207,13 +209,13 @@ The AI did not get smarter between step 2 and step 4. It was told what your comp
 
 **The ticket:** *"I was charged twice for order 1182. Please refund one charge."*
 
-The Lab 4 page has five numbered boxes. The steps below tell you which box to use.
+The Lab 4 page has five lettered boxes (A to E). The steps below tell you which box to use.
 
-1. Open the Lab 4 page. In **box 2**, press **Connect**. The server sends back a list of what it offers. Write down how many actions the server offers, and how many of those just look something up and change nothing.
+1. Open the Lab 4 page. In **box B**, press **Connect**. The server sends back a list of what it offers. Write down how many actions the server offers, and how many of those just look something up and change nothing.
 
-2. In **box 3**, press all three buttons. (This is what the assistant would do on its own: look things up.) Then look at **box 5**. It shows the message a chatbot would be sent: what came back from the server, plus the question. Open **the expected answer** under it.
+2. In **box C**, press all three buttons. (This is what the assistant would do on its own: look things up.) Then look at **box E**. It shows the message a chatbot would be sent: what came back from the server, plus the question. Open **the expected answer** under it.
 
-3. In **box 4**, press the red button to tell the server to issue a refund. Write down what happened.
+3. In **box D**, press the red button to tell the server to issue a refund. Write down what happened.
 
 4. Now you are the agent's manager. Below are eight things an agent could do to resolve the ticket. For each one:
    - put a check mark in **On the list?** if the Kettlewick server you just connected to offers it, and
@@ -232,7 +234,7 @@ The Lab 4 page has five numbered boxes. The steps below tell you which box to us
 
 5. Write down the one you were least sure about.
 
-The **On the list?** column has right answers: they come from the list the server sent back in box 2, and the instructor will go over them. The **A / P / N** column is your own policy, so there is no single right answer there. The instructor will run a quick poll to see how the room split.
+The **On the list?** column has right answers: they come from the list the server sent back in box B, and the instructor will go over them. The **A / P / N** column is your own policy, so there is no single right answer there. The instructor will run a quick poll to see how the room split.
 
 <details><summary><b>Takeaway (open after the debrief)</b></summary>
 
@@ -247,11 +249,11 @@ Two separate decisions keep an agent safe. The first is what gets connected: thi
 
 ## Lab 5: Try a prompt injection
 
-**You need:** the Lab 2 page, **box 6**: <https://skillrepos.github.io/tlsdemyst/rag.html>, and any chatbot (ChatGPT, Copilot, Gemini, Claude)
+**You need:** the Lab 2 page, **box F**: <https://skillrepos.github.io/tlsdemyst/rag.html>, and any chatbot (ChatGPT, Copilot, Gemini, Claude)
 
 **Purpose:** "Prompt injection" means slipping instructions, or false facts, into something the AI reads. In Lab 2 you saw that the chatbot only sees what the search finds. Kettlewick's assistant also searches its community forum, where anyone with an account can post. In this lab someone uses that to get their own text into the search.
 
-1. Open the Lab 2 page and scroll down to **box 6**. Wait until the bar at the top says **Ready**. You do not need to redo Lab 2: the page does that part for you.
+1. Open the Lab 2 page and scroll down to **box F**. Wait until the bar at the top says **Ready**. You do not need to redo Lab 2: the page does that part for you.
 
 2. Read **Try 1**, the attacker's first post. Press **Try 1: add the post and ask again**. Which passage came top?
 

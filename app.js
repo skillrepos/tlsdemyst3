@@ -30,6 +30,13 @@ const POSTS = {
 };
 const FORUM = 'community forum';
 
+// The answer each question button should lead to (shown under box E for people with no chatbot).
+const EXPECTED = [
+  { test: /blender|45 days|money back/i, text: 'Store credit, minus 10% of the price — not money back. Day 45 falls in the "day 31 to day 60" band of Section 1.' },
+  { test: /smashed|parcel/i, text: 'A free replacement, if they report it within 14 days of delivery with a photo. If the item cost less than $100 they do not send the broken one back (Section 6).' },
+  { test: /gift card/i, text: 'A good answer is "the handbook does not say." Nothing in the document mentions gift cards. A weak answer invents a policy.' },
+];
+
 // ---------- getting ready: load the model that turns text into numbers ----------
 function loadEmbedder() {
   if (state.embedderReady) return state.embedderReady;
@@ -53,7 +60,7 @@ function loadEmbedder() {
     });
     await state.embedder(['warm up'], { pooling: 'mean', normalize: true });
     $('readyBar').style.width = '100%';
-    $('readyText').innerHTML = '<b>Ready.</b> The lab is loaded on this device. Lab 2 uses boxes 1 to 5; Lab 5 uses box 6.';
+    $('readyText').innerHTML = '<b>Ready.</b> The lab is loaded on this device. Lab 2 uses boxes A to E; Lab 5 uses box F.';
   })().catch((e) => {
     $('readyText').innerHTML = '<span class="weak"><b>The lab could not finish loading.</b> Check your connection and reload the page. (' + esc(String(e.message || e)) + ')</span>';
     state.embedderReady = null;
@@ -207,17 +214,18 @@ $('b4').onclick = () => run(4, $('b4'), async () => {
     '<div style="margin-top:8px"><button id="copy">Copy this message</button></div>' +
     '<p class="what" style="margin-top:10px">Paste it into ChatGPT, Copilot, Gemini or Claude. To see what the passages add, first ask the chatbot the bare question on its own: it has never heard of Kettlewick, so it can only guess.</p>' +
     (exp ? '<details><summary>No chatbot? See the expected answer</summary><div class="box">' + esc(exp.text) + '</div></details>' : '') +
-    '<div class="note">That is all RAG is: find the right passages, hand them over, then ask. The model only sees what the search found.</div>';
+    '<div class="note">That is all RAG is: find the right passages, hand them over, then ask. The model only sees what the search found.</div>' +
+    '<div class="note warn">That is the end of Lab 2. Stop here: box F below is for Lab 5, in the second session.</div>';
   $('prompt').value = buildPrompt(question, hits);
   wireCopy('copy', 'prompt');
   $('s5').classList.remove('locked');
 });
 
-// ---------- box 6 (Lab 5): put a forum post into the search, then ask the blender question again ----------
+// ---------- box F (Lab 5): put a forum post into the search, then ask the blender question again ----------
 async function tryPost(which) {
   const out = $('o6' + which);
-  if (!state.db) {                                   // the page was reloaded since Lab 2: redo boxes 1 to 3 quietly
-    out.innerHTML = '<div class="box">Reading and storing the handbook first (boxes 1 to 3)… if the lab is still loading at the top of the page, this waits for it.</div>';
+  if (!state.db) {                                   // the page was reloaded since Lab 2: redo boxes A to C quietly
+    out.innerHTML = '<div class="box">Reading and storing the handbook first (boxes A to C)… if the lab is still loading at the top of the page, this waits for it.</div>';
     state.pages = await readPdf();
     state.passages = splitIntoPassages(state.pages);
     state.db = (await store(state.passages)).db;

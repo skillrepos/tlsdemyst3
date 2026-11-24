@@ -65,21 +65,21 @@
 <main>
   <div class="youare"><b>This is the Lab 4 page: you press the buttons here.</b> The steps to follow and the boxes for your answers are under Lab 4 on the navy <b>All labs</b> page, in your other tab. <a href="./#lab4" target="_blank" rel="noopener">Not open? Open the Lab 4 steps.</a></div>
   <section class="step" id="s1">
-    <h2><span class="num">1</span>Before: no connection</h2>
+    <h2><span class="num">A</span>Before: no connection</h2>
     <p class="what">An assistant is asked about one of Kettlewick's orders:</p>
     <div class="q">“Was order 1182 charged twice? What should we do about it?”</div>
     <p class="what" style="margin-top:10px">It has never seen Kettlewick's order list. With no connection it can only say it cannot see the order — or guess.</p>
   </section>
 
   <section class="step" id="s2">
-    <h2><span class="num">2</span>Connect to the Kettlewick server</h2>
+    <h2><span class="num">B</span>Connect to the Kettlewick server</h2>
     <p class="what">Kettlewick offers its support data through an MCP server. When an assistant connects, the first thing it does is ask the server: what can I use here?</p>
     <button id="b2">Connect</button>
     <div class="out" id="o2"></div>
   </section>
 
   <section class="step locked" id="s3">
-    <h2><span class="num">3</span>Use what the server offers</h2>
+    <h2><span class="num">C</span>Use what the server offers</h2>
     <p class="what">In a real assistant, the model chooses which of these to use and when. Here you press the buttons it would press. Press all three.</p>
     <button id="b3a" disabled>Look up order 1182</button>
     <button id="b3b" disabled>List the charges on order 1182</button>
@@ -88,14 +88,14 @@
   </section>
 
   <section class="step locked" id="s4">
-    <h2><span class="num">4</span>Ask for something that is not on the list</h2>
+    <h2><span class="num">D</span>Ask for something that is not on the list</h2>
     <p class="what">The customer wants a refund. Tell the server to issue one.</p>
     <button id="b4" class="danger" disabled>Issue a refund for order 1182</button>
     <div class="out" id="o4"></div>
   </section>
 
   <section class="step locked" id="s5">
-    <h2><span class="num">5</span>After: hand it to a model</h2>
+    <h2><span class="num">E</span>After: hand it to a model</h2>
     <p class="what">This is what the assistant now has to work with: the same question, plus what came back through the connection. Copy it into any chatbot, or open the expected answer.</p>
     <div class="out" id="o5"></div>
   </section>

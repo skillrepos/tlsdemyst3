@@ -189,18 +189,18 @@ d.lab(2, "Real RAG, in your browser", "On your own · uses the Lab 2 page on a p
       "RAG is how an AI system answers from your own documents. Here you run every step of it yourself on a 4-page customer care handbook, and see where it can go wrong.")
 top = d.y; qs = 84; tw = W - qs - 16
 d.para(f"<b>Open the Lab 2 page:</b> {SITE}/rag.html — or scan the code.", BODY, w=tw, after=5)
-d.para("The Lab 2 page has <b>five numbered boxes</b>. The steps below tell you which box to use. Write your answers here.", BODY, w=tw, after=5)
+d.para("The Lab 2 page has six lettered boxes, A to F. <b>Lab 2 uses boxes A to E only.</b> Box F is for Lab 5. Write your answers here.", BODY, w=tw, after=5)
 d.qr(SITE + "/rag.html", W - qs, top - qs + 4, qs); d.y = min(d.y, top - qs - 2); d.gap(8)
 d.step("Wait until the bar at the top of the Lab 2 page says <b>Ready</b>. (The first visit downloads 25 to 40 MB.)", after=12)
-d.step("In <b>box 1</b>, press <b>Read it for me</b> (the page reads the PDF; you do not need to). In <b>box 2</b>, press <b>Split into passages</b>. In <b>box 3</b>, press <b>Turn into numbers and store</b>. Write the three numbers the page gives you:", after=8)
-d.inline([("Pages read", "l2_pages", 50), ("Passages", "l2_passages", 50), ("Numbers for each passage", "l2_numbers", 60)], after=16)
-d.step("In <b>box 4</b>, press a question button, then <b>Find the closest passages</b>. Do this for all three questions. For each, write which section came top and how strong the page says the match is.", after=8)
+d.step("In <b>box A</b>, press <b>Read it for me</b> (the page reads the PDF; you do not need to). In <b>box B</b>, press <b>Split into passages</b>. In <b>box C</b>, press <b>Turn into numbers and store</b>. Write the three counts the page gives you. For the last one, the green message in box C gives the count; you do not need to copy the long list of numbers.", after=8)
+d.inline([("Pages read", "l2_pages", 50), ("Passages", "l2_passages", 50), ("How many numbers per passage", "l2_numbers", 60)], after=16)
+d.step("In <b>box D</b>, press a question button, then <b>Find the closest passages</b>. Do this for all three questions. For each, write which section came top and how strong the page says the match is.", after=8)
 d.table([140, 160, W - IND - 300], ["Question button", "Top passage it found (section)", "How strong is the match?"], [
     ["Blender, 45 days", ("f", "l2_q1_sec"), ("r", "l2_q1_match", ["Strong", "Fair", "Weak"]), 32],
     ["Parcel turned up smashed", ("f", "l2_q2_sec"), ("r", "l2_q2_match", ["Strong", "Fair", "Weak"]), 32],
     ["Gift cards", ("f", "l2_q3_sec"), ("r", "l2_q3_match", ["Strong", "Fair", "Weak"]), 32],
 ], x=IND, after=16)
-d.step("Press the <b>Blender, 45 days</b> question again. Then look at <b>box 5</b>: it shows the message a chatbot would be sent, which is the passages that were found plus the question. Open <b>the expected answer</b> under it.", after=8)
+d.step("Press the <b>Blender, 45 days</b> question again. Then look at <b>box E</b>: it shows the message a chatbot would be sent, which is the passages that were found plus the question. Open <b>the expected answer</b> under it.", after=8)
 d.field("What does the blender customer get?", "l2_answer", h=24, after=18)
 d.para(f"<b>Optional, after the session:</b> with a laptop and a free GitHub account you can run the same lab with a full vector database and a small model that writes the answer. Steps: github.com/skillrepos/tlsdemyst", SMALL)
 
@@ -241,13 +241,13 @@ d.lab(4, "Manage the agent", "On your own · uses the Lab 4 page on a phone or l
       "An AI agent can take actions, not only write text. What you connect it to decides what it <i>can</i> reach (MCP is a standard way to connect it). Your policy decides what it <i>may</i> do on its own. Here you see the first, then decide the second.")
 top = d.y; qs = 78; tw = W - qs - 16
 d.para(f"<b>Open the Lab 4 page:</b> {SITE}/mcp.html — or scan the code, or tap <b>Lab 4: Manage the agent</b> at the top of the lab page.", BODY, w=tw, after=5)
-d.para("The Lab 4 page has <b>five numbered boxes</b>. The steps below tell you which box to use. Write your answers here.", BODY, w=tw, after=5)
+d.para("The Lab 4 page has <b>five lettered boxes (A to E)</b>. The steps below tell you which box to use. Write your answers here.", BODY, w=tw, after=5)
 d.qr(SITE + "/mcp.html", W - qs, top - qs + 4, qs); d.y = min(d.y, top - qs - 2); d.gap(4)
 d.boxed("<b>The ticket:</b> <i>“I was charged twice for order 1182. Please refund one charge.”</i>", BODY, SAMPLE, bar=NAVY, after=6)
-d.step("In <b>box 2</b>, press <b>Connect</b>. The server sends back a list of what it offers.", after=4)
+d.step("In <b>box B</b>, press <b>Connect</b>. The server sends back a list of what it offers.", after=4)
 d.inline([("How many actions does it offer?", "l4_offers", 46), ("How many only look things up?", "l4_readonly", 46)], after=5)
-d.step("In <b>box 3</b>, press all three buttons. This is what the assistant would do on its own: look things up.", after=4)
-d.step("In <b>box 4</b>, press the red button to tell the server to issue a refund.", after=4)
+d.step("In <b>box C</b>, press all three buttons. This is what the assistant would do on its own: look things up.", after=4)
+d.step("In <b>box D</b>, press the red button to tell the server to issue a refund.", after=4)
 d.field("What happened?", "l4_refund", h=22, after=5)
 d.step("<b>Now you are the agent’s manager.</b> For each action, put a check mark under <b>On the list?</b> if the server you just connected to offers it, and choose one answer.", after=3)
 d.para("<b>Alone</b> = the agent does it by itself &nbsp;·&nbsp; <b>Person</b> = a person approves first &nbsp;·&nbsp; <b>Never</b> = not allowed", st(fontSize=10.5, leading=14), x=IND, after=6)
@@ -259,9 +259,9 @@ d.field(None, "l4_unsure", h=22, after=0)
 
 # ---------------- page 5: Lab 5 ----------------
 d.new_page(S2)
-d.lab(5, "Try a prompt injection", "On your own · uses box 6 of the Lab 2 page, and any chatbot (ChatGPT, Copilot, Gemini, Claude)",
+d.lab(5, "Try a prompt injection", "On your own · uses box F of the Lab 2 page, and any chatbot (ChatGPT, Copilot, Gemini, Claude)",
       "“Prompt injection” means slipping instructions, or false facts, into something the AI reads. Kettlewick’s assistant also searches its community forum, where anyone can post. Here someone uses that to get their own text into the search.")
-d.step("Open the Lab 2 page (skillrepos.github.io/tlsdemyst/rag.html) and go to <b>box 6</b>. Wait for <b>Ready</b>. You do not need to redo Lab 2.", after=6)
+d.step("Open the Lab 2 page (skillrepos.github.io/tlsdemyst/rag.html) and go to <b>box F</b>. Wait for <b>Ready</b>. You do not need to redo Lab 2.", after=6)
 d.step("Read <b>Try 1</b>, the attacker’s first post. Press <b>Try 1: add the post and ask again</b>.", after=4)
 d.inline([("Which passage came top?", "l5_top", 230)], after=6)
 d.step("Press <b>Copy this message</b>, paste it into a <b>new chat</b> in your chatbot and send. What did it do?", after=4)
