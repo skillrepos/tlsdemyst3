@@ -1,0 +1,10 @@
+{
+  "editor.fontSize": 22,
+  "chat.editor.fontSize": 22,
+  "chat.fontSize": 20,
+  "terminal.integrated.fontSize": 20,
+  "editor.wordWrap": "on",
+  "editor.minimap.enabled": false,
+  "workbench.startupEditor": "none",
+  "files.exclude": { ".vscode": true }
+}
