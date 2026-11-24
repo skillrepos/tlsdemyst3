@@ -64,10 +64,11 @@ class Doc:
         p.drawOn(c, M + x + pad, self.y - h - pad); self.y -= h + 2 * pad + after
     def lab(self, n, title, meta, why):
         c = self.c; self.stepn = 0
-        c.setFillColor(ORANGE); c.roundRect(M, self.y - 22, 52, 22, 4, fill=1, stroke=0)
-        c.setFillColor(colors.white); c.setFont("Helvetica-Bold", 10.5); c.drawCentredString(M + 26, self.y - 15.5, f"LAB {n}")
-        c.setFillColor(NAVY); c.setFont("Helvetica-Bold", 17); c.drawString(M + 62, self.y - 17, title)
-        self.y -= 28; self.para(meta, SMALL, after=7)
+        # Lab badge: bigger, darker orange so white text stays readable (BC, 11/24)
+        c.setFillColor(colors.HexColor("#C55A11")); c.roundRect(M, self.y - 30, 78, 30, 5, fill=1, stroke=0)
+        c.setFillColor(colors.white); c.setFont("Helvetica-Bold", 16); c.drawCentredString(M + 39, self.y - 20.5, f"LAB {n}")
+        c.setFillColor(NAVY); c.setFont("Helvetica-Bold", 19); c.drawString(M + 90, self.y - 21.5, title)
+        self.y -= 33; self.para(meta, SMALL, after=7)
         self.boxed("<b>Why:</b> " + why, WHY, PALE, after=10)
     def step(self, text, after=5):
         self.stepn += 1; c = self.c
@@ -162,12 +163,12 @@ d.new_page(S1)
 d.c.setFillColor(NAVY); d.c.setFont("Helvetica-Bold", 20); d.c.drawString(M, d.y - 18, "Lab workbook"); d.y -= 30
 qs = 78; top = d.y
 tw = W - qs - 16
-d.para("There are <b>seven short labs</b>: four in session 1 and three in session 2. We do them one at a time during the session; each lab’s slide shows its number. You do every lab on your own, and there is nothing to install. Labs 2 and 4 also have their own page on the lab site, where you press the buttons to run the lab; you write your answers here.", BODY, w=tw, after=5)
-d.para("<b>How to fill this in:</b> type into the shaded boxes, or print it and write on it. The same labs are on the lab page, where four of them (Labs 1 to 4) have something to press or copy:", BODY, w=tw, after=3)
+d.para("There are <b>seven short labs</b>: four in session 1 and three in session 2. We do them one at a time during the session; each lab’s slide shows its number. You do every lab on your own, and there is nothing to install. Labs 2, 4 and 5 also have their own page on the lab site, where you press the buttons to run the lab; you write your answers here.", BODY, w=tw, after=5)
+d.para("<b>How to fill this in:</b> type into the shaded boxes, or print it and write on it. The same labs are on the lab page, where five of them (Labs 1 to 5) have something to press or copy:", BODY, w=tw, after=3)
 d.para(f"<b>{SITE}</b> &nbsp;— or scan the code. If your work laptop blocks it, use your phone.", BODY, w=tw, after=8)
 d.qr(SITE, W - qs, top - qs, qs)
 d.y = min(d.y, top - qs - 6)
-d.boxed("<b>One rule: use only the sample text in these labs. Never paste company data into a personal chatbot.</b> Kettlewick is a made-up shop.", st(fontSize=10.5, leading=14, textColor=colors.HexColor("#5A4500")), YEL, YLINE, after=16)
+d.boxed("<b>One rule: never paste company data into a chatbot.</b> Labs 1–6 use only the sample text in these labs. Lab 7 is about your own work, but it uses no chatbot, and your answers stay with you. Kettlewick is a made-up shop.", st(fontSize=10.5, leading=14, textColor=colors.HexColor("#5A4500")), YEL, YLINE, after=16)
 
 d.lab(1, "Guess the pieces", "On your own · uses the lab page (or platform.openai.com/tokenizer)",
       "AI is billed by the “token”: a piece of a word. Here you find out how many pieces three short lines are cut into, and why a short line can cost more than a long one.")
@@ -282,16 +283,16 @@ d.boxed("<b>The proposal, from Dana Ruiz, head of customer support:</b> an AI ag
         "• <b>Running cost:</b> about 12¢ a ticket in AI fees, about $6,000 a month. No limit on steps.<br/>"
         "• <b>Measuring it:</b> handling time is recorded today; reply quality is not. Review after 6 months, across all ticket types.", st(fontSize=10.5, leading=13), SAMPLE, bar=NAVY, after=4)
 d.step("<b>Score each question, and write what you would ask</b> Dana. Score what is written, not what you hope is true.", after=3)
-d.para("<b>1</b> = unclear or unacceptable &nbsp;·&nbsp; <b>2</b> = partly answered, needs work &nbsp;·&nbsp; <b>3</b> = clear, backed up, acceptable", st(fontSize=10.5, leading=14), x=IND, after=8)
+d.para("<b>1</b> = unclear or unacceptable &nbsp;·&nbsp; <b>2</b> = partly answered, needs work &nbsp;·&nbsp; <b>3</b> = clear, backed up, acceptable", st(fontSize=10.5, leading=14), x=IND, after=5)
 qs4 = [("value", "1. Value", "Which number moves: time, cost, quality or revenue? Who has signed up to be measured on it?"),
        ("feas", "2. Feasibility", "Is the data available and clean? Does a bought tool already do this? Can one team own it end to end?"),
        ("risk", "3. Risk <font color='#C00000'>(must pass)</font>", "What can it see? What can it do without approval? What is the worst it could do if it were tricked?"),
        ("meas", "4. Measurability <font color='#C00000'>(must pass)</font>", "Is there a baseline today? Can we see a result inside 90 days, on one workflow?")]
 d.table([262, 84, W - IND - 346], ["Question", "Score", "What I would ask"],
-        [[f"<b>{n}</b><br/>{q}", ("r", f"l9_{k}", ["1", "2", "3"]), ("fm", f"l9_{k}_ask"), 46] for k, n, q in qs4], x=IND, after=8)
+        [[f"<b>{n}</b><br/>{q}", ("r", f"l9_{k}", ["1", "2", "3"]), ("fm", f"l9_{k}_ask"), 44] for k, n, q in qs4], x=IND, after=8)
 d.step("<b>Do not add the scores up.</b> Risk and Measurability must pass: a 1 on either one means “not yet”, however good the Value story is.", after=6)
 d.step("<b>Vote.</b>", after=6)
-d.radios(None, "l9_vote", ["A · full rollout", "B · limited pilot", "C · no", "D · not yet: send it back"], gap=26, after=10)
+d.radios(None, "l9_vote", ["A · full rollout", "B · limited pilot", "C · no", "D · not yet: send it back"], gap=26, after=6)
 d.step("<b>Write one condition you would attach to your vote.</b>", after=5)
 d.field(None, "l9_condition", h=30, multiline=True)
 
@@ -299,12 +300,12 @@ d.field(None, "l9_condition", h=30, multiline=True)
 d.new_page(S2)
 d.lab(7, "Start your own pilot page", "On your own · this one goes home with you",
       "You start the one-page plan for a real AI idea in your own organization, and find out which part of it nobody has answered yet.")
-d.step("<b>Pick one real AI idea</b> from your organization: something proposed, or something already running.", after=6)
+d.step("<b>Pick one real AI idea</b> from your organization: something proposed, or something already running. There is no chatbot in this lab, and your answers stay with you. Describe the idea in general terms.", after=6)
 d.field("The idea", "l10_idea", h=26, after=16)
 d.step("<b>Fill in four lines.</b> Leave a line empty if you cannot answer it.", after=8)
 d.field("Business problem <font face='Helvetica' color='#4A5360'>· what is going wrong today, in one sentence?</font>", "l10_problem", h=52, multiline=True, after=10)
 d.field("Scope <font face='Helvetica' color='#4A5360'>· which one workflow?</font>", "l10_scope", h=34, multiline=True, after=10)
-d.field("Owner <font face='Helvetica' color='#4A5360'>· one name</font>", "l10_owner", h=26, after=10)
+d.field("Owner <font face='Helvetica' color='#4A5360'>· one person (a name or a job title)</font>", "l10_owner", h=26, after=10)
 d.field("Success measure <font face='Helvetica' color='#4A5360'>· which number, from what to what?</font>", "l10_measure", h=34, multiline=True, after=16)
 d.step("<b>Which line could you not fill in?</b>", after=6)
 d.radios(None, "l10_stuck", ["Business problem", "Scope", "Owner", "Success measure", "None"], gap=14, after=20)

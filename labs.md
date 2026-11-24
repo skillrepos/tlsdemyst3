@@ -1,21 +1,21 @@
 # AI Demystified for Tech Leaders — Labs
 
 **Tech Leader Summit, December 2026 · Brent Laster, Tech Skills Transformations**
-**Revision 4.2 · 11/24/26**
+**Revision 4.3 · 11/24/26**
 
 There are seven short labs: four in session 1 and three in session 2. You do every one on your own.
 
 ## How to use these labs
 
 - **One lab at a time.** We do the labs one at a time during the session; each lab's slide shows its number.
-- **Where you work:** you do most labs on the lab page. **Labs 2 and 4** also have their own page, where you press the buttons to run the lab (linked from the top of the lab page). You still type your answers for Labs 2 and 4 on the lab page.
+- **Where you work:** you do most labs on the lab page. **Labs 2, 4 and 5** also have their own page, where you press the buttons to run the lab (linked from the top of the lab page). You still type your answers for those labs on the lab page.
 - **Nothing to install.** You need a phone or a laptop with a web browser. For Labs 3 and 5 you also need any chatbot you already use (ChatGPT, Copilot, Gemini, Claude).
 - **Three ways to follow along. Pick one.**
   1. **The lab page:** <https://skillrepos.github.io/tlsdemyst/> — type your answers into the page. They are saved on your own device and are not sent anywhere.
   2. **The fill-in PDF:** download `lab-workbook.pdf` from the lab page and type into it.
   3. **Paper:** a printed copy of the same PDF.
 - **If your work laptop blocks the lab page, use your phone.**
-- **One rule:** use only the sample text in these labs. Never paste company data into a personal chatbot.
+- **One rule:** never paste company data into a chatbot. Labs 1–6 use only the sample text in these labs. Lab 7 is about your own work, but it uses no chatbot, and your answers stay with you.
 
 Kettlewick is a made-up shop. Its orders, customers and policies are samples for this session.
 
@@ -325,7 +325,7 @@ As written, the answer is D, not yet. Value is strong (a number and an owner), b
 
 **Purpose:** This one goes home with you. You start the one-page plan for a real AI idea in your own organization.
 
-1. **Pick one real AI idea** from your organization: something proposed, or something already running.
+1. **Pick one real AI idea** from your organization: something proposed, or something already running. There is no chatbot in this lab, and your answers stay on your device (or on your paper). Describe the idea in general terms.
 
 2. **Fill in four lines:**
 
@@ -333,7 +333,7 @@ As written, the answer is D, not yet. Value is strong (a number and an owner), b
 |---|---|
 | **Business problem:** what is going wrong today, in one sentence? | |
 | **Scope:** which one workflow? | |
-| **Owner:** one name | |
+| **Owner:** one person (a name or a job title) | |
 | **Success measure:** which number, from what to what? | |
 
 3. **Mark the line you could not fill in.**

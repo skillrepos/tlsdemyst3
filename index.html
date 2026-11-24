@@ -37,10 +37,11 @@
   a.ghost, button.ghost { background:#fff; color:var(--blue); border:1.5px solid var(--blue); font-weight:600; font-size:15px; padding:8px 12px; }
   button.quiet { background:none; color:var(--grey); border:0; text-decoration:underline; font-weight:400; font-size:14.5px; padding:8px 4px; }
 
-  section.lab { scroll-margin-top:8px; }
-  .labhead { display:flex; align-items:center; gap:10px; margin:0 0 4px; }
-  .badge { background:var(--orange); color:#fff; font-weight:700; border-radius:8px; padding:5px 10px; font-size:14px; white-space:nowrap; }
-  .labhead h3 { margin:0; font-size:21px; color:var(--navy); line-height:1.2; }
+  section.lab { scroll-margin-top:8px; border-top:6px solid var(--orange); }
+  .labhead { display:flex; align-items:center; gap:14px; margin:2px 0 8px; }
+  /* Lab badge: big and darker orange so white text stays readable (BC, 11/24) */
+  .badge { background:#C55A11; color:#fff; font-weight:800; border-radius:10px; padding:8px 16px; font-size:22px; letter-spacing:.05em; line-height:1.1; white-space:nowrap; box-shadow:0 2px 6px rgba(197,90,17,.35); }
+  .labhead h3 { margin:0; font-size:23px; color:var(--navy); line-height:1.2; }
   .meta { color:var(--grey); font-size:14.5px; margin:2px 0 10px; }
   .why { background:var(--pale); border-radius:10px; padding:10px 12px; margin:0 0 14px; color:#12305a; }
   .why b { color:var(--navy); }
@@ -91,7 +92,7 @@
   .saved { color:var(--green); font-size:14px; min-height:20px; margin-top:6px; }
   footer { text-align:center; color:var(--grey); font-size:13px; margin-top:28px; }
   #copyBox { display:none; margin-top:10px; min-height:180px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size:13px; }
-  @media (max-width:520px) { .toc { grid-template-columns:1fr; } .labhead h3 { font-size:19px; } ol.steps > li { padding-left:40px; } }
+  @media (max-width:520px) { .toc { grid-template-columns:1fr; } .labhead h3 { font-size:20px; } .badge { font-size:19px; padding:7px 13px; } ol.steps > li { padding-left:40px; } }
   @media print {
     body { background:#fff; font-size:11.5pt; }
     nav.pages, .tools, .noprint, button, details.take:not([open]) { display:none !important; }
@@ -123,7 +124,7 @@
     <li><b>Do this now:</b> <a href="rag.html" target="_blank" rel="noopener">open the Lab 2 page</a> in a new tab and leave it open. It needs a minute to load the first time (a one-time download of 25 to 40 MB). Then come back to this tab.</li>
     <li><b>Keep your answers:</b> at the end, save this page as a PDF or copy your answers into an email to yourself. The buttons are below and at the bottom of the page.</li>
   </ol>
-  <div class="rule">One rule: use only the sample text in these labs. Never paste company data into a personal chatbot.</div>
+  <div class="rule">One rule: never paste company data into a chatbot. Labs 1–6 use only the sample text in these labs. Lab 7 is about your own work, but it uses no chatbot, and your answers stay on your device.</div>
   <div class="toc">
     <div><b>Session 1: the technology</b>
       <a href="#lab1">1. Guess the pieces</a>
@@ -464,14 +465,14 @@ Ticket 5: &quot;I was charged $89 twice for my blender order. Can someone look i
   <p class="why"><b>Why:</b> You start the one-page plan for a real AI idea in your own organization, and find out which part of it nobody has answered yet.</p>
   <ol class="steps">
     <li>
-      <p><b>Pick one real AI idea</b> from your organization: something proposed, or something already running. Describe it in general terms; this stays on your device.</p>
+      <p><b>Pick one real AI idea</b> from your organization: something proposed, or something already running. There is no chatbot in this lab, and your answers stay on your device. Describe the idea in general terms.</p>
       <label class="f" for="l10i">The idea</label><input type="text" id="l10i" data-k="l10.idea" data-label="The idea">
     </li>
     <li>
       <p><b>Fill in four lines.</b> Leave a line empty if you cannot answer it.</p>
       <label class="f" for="l10a">Business problem <span class="hint" style="font-weight:400">· what is going wrong today, in one sentence?</span></label><textarea id="l10a" rows="2" data-k="l10.problem" data-label="Business problem"></textarea>
       <label class="f" for="l10b">Scope <span class="hint" style="font-weight:400">· which one workflow?</span></label><input type="text" id="l10b" data-k="l10.scope" data-label="Scope">
-      <label class="f" for="l10c">Owner <span class="hint" style="font-weight:400">· one name</span></label><input type="text" id="l10c" data-k="l10.owner" data-label="Owner">
+      <label class="f" for="l10c">Owner <span class="hint" style="font-weight:400">· one person (a name or a job title)</span></label><input type="text" id="l10c" data-k="l10.owner" data-label="Owner">
       <label class="f" for="l10d">Success measure <span class="hint" style="font-weight:400">· which number, from what to what?</span></label><input type="text" id="l10d" data-k="l10.measure" data-label="Success measure">
     </li>
     <li>
