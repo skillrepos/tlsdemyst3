@@ -1,4 +1,4 @@
-// AI Demystified for Tech Leaders — the lab page (all eight labs).
+// AI Demystified for Tech Leaders — the lab page (all seven labs).
 // Answers are kept in this browser only (localStorage). Nothing is sent anywhere.
 const KEY = 'tlsdemyst-answers-v1';
 const $ = (id) => document.getElementById(id);
@@ -69,7 +69,7 @@ function refresh() {
   for (const item of document.querySelectorAll('[data-line]')) {
     item.querySelector('.countbtn').disabled = item.querySelector('.guess').value === '';
   }
-  // Lab 7 (fields named l9): a 1 on a question that must pass
+  // Lab 6 (fields named l9): a 1 on a question that must pass
   $('l9gate').hidden = !document.querySelector('input[data-gate]:checked');
   // Lab 3: marks and totals
   if (typeof l3score === 'function' && $('l3res')) l3score();
@@ -183,17 +183,6 @@ function l3score() {
   };
   $('l3res').innerHTML = `Just ask: ${line('plain')} · With examples: ${line('ex')}`;
 }
-
-// ---------- Lab 6 (fields named l8): check the arithmetic ----------
-const num = (s) => { const n = parseFloat(String(s).replace(/[$,\s]/g, '')); return Number.isFinite(n) ? n : null; };
-$('l8check').addEventListener('click', () => {
-  for (const item of document.querySelectorAll('[data-l8]')) {
-    const [bill, save] = item.querySelectorAll('input');
-    const b = num(bill.value), s = num(save.value);
-    const mark = (v, want) => v == null ? '<span class="hint">not filled in</span>' : v === want ? '<span class="ok">✓ correct</span>' : '<span class="no">✗ try again</span>';
-    item.querySelector('.res').innerHTML = `Monthly bill: ${mark(b, +item.dataset.bill)} · Saved: ${mark(s, +item.dataset.save)}`;
-  }
-});
 
 // ---------- keep your answers ----------
 function answersAsText() {

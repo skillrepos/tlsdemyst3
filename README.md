@@ -1,6 +1,6 @@
 # AI Demystified for Tech Leaders — Labs
 
-This repository holds the eight labs of *AI Demystified for Tech Leaders* (Tech Leader Summit, December 2026).
+This repository holds the seven labs of *AI Demystified for Tech Leaders* (Tech Leader Summit, December 2026).
 
 **Attendees: open the lab page — https://skillrepos.github.io/tlsdemyst/** — and follow along there. You can type your answers into the page (they stay on your own device), or download the fill-in PDF from it. The same eight labs are written out in [labs.md](labs.md).
 
@@ -175,9 +175,9 @@ Watch the steps: the model chooses what to ask the server for, reads what comes 
 
 | File or folder | What it is |
 |---|---|
-| `index.html`, `labs.js` | The lab page: all eight labs, with boxes to type answers into. Answers are saved in the visitor's own browser and are not sent anywhere. Lab 1's piece counter is built in. |
-| `labs.md` | The eight labs written out in full. This is the master copy of the wording. |
-| `lab-workbook.pdf` | The eight labs as a PDF to type into or print (nine sides: one per lab, then the takeaways). `build-workbook-pdf.py` rebuilds it. |
+| `index.html`, `labs.js` | The lab page: all seven labs, with boxes to type answers into. Answers are saved in the visitor's own browser and are not sent anywhere. Lab 1's piece counter is built in. |
+| `labs.md` | The seven labs written out in full. This is the master copy of the wording. |
+| `lab-workbook.pdf` | The seven labs as a PDF to type into or print (eight sides: one per lab, then the takeaways). `build-workbook-pdf.py` rebuilds it. |
 | `check-labs.py` | Confirms the sample text and numbers match across `labs.md`, `index.html` and the PDF script. Run it after changing any of them. |
 | `rag.html`, `app.js` | The browser version of Lab 2 |
 | `injection.html` | The browser version of Lab 5. It uses the same `app.js` as Lab 2 (the `data-page` on `<body>` says which part runs). |

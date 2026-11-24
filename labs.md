@@ -1,9 +1,9 @@
 # AI Demystified for Tech Leaders — Labs
 
 **Tech Leader Summit, December 2026 · Brent Laster, Tech Skills Transformations**
-**Revision 4.1 · 11/23/26**
+**Revision 4.2 · 11/24/26**
 
-There are eight short labs: four in session 1 and four in session 2. You do every one on your own.
+There are seven short labs: four in session 1 and three in session 2. You do every one on your own.
 
 ## How to use these labs
 
@@ -23,14 +23,13 @@ Kettlewick is a made-up shop. Its orders, customers and policies are samples for
 |---|---|---|
 | **Session 1** | | |
 | 1 | Guess the pieces | Lab page (or OpenAI's tokenizer page) |
-| 2 | Real RAG, in your browser | Lab page |
+| 2 | Real RAG, in your browser | Lab 2 page |
 | 3 | Teach it your rules | Any chatbot |
-| 4 | Manage the agent | Lab page |
+| 4 | Manage the agent | Lab 4 page |
 | **Session 2** | | |
-| 5 | Try a prompt injection | Any chatbot |
-| 6 | Price the ticket | Nothing |
-| 7 | Score the proposal | Nothing |
-| 8 | Start your own pilot page | Nothing |
+| 5 | Try a prompt injection | Lab 5 page and any chatbot |
+| 6 | Score the proposal | Nothing |
+| 7 | Start your own pilot page | Nothing |
 
 ---
 
@@ -277,59 +276,7 @@ The attacker never touched the chatbot. They wrote a forum post that sounds like
 
 ---
 
-## Lab 6: Price the ticket
-
-**You need:** nothing
-
-**Purpose:** Most AI proposals leave out what the thing costs to run. In this lab you read the bill for one support ticket and work out what three common changes would save.
-
-**The receipt for one ticket** handled by the Kettlewick agent. AI is billed by the piece (token): one price for what is sent in, and a higher price for what it writes back. These are round numbers, close to a mid-priced model's list price in November 2026.
-
-| | What was billed | Pieces | Price | Cost |
-|---|---|---|---|---|
-| 1 | Its instructions and list of tools, sent in again at each of 5 steps | 40,000 in | $2 per million | 8¢ |
-| 2 | The order records and policy it looked up, and the customer's email | 10,000 in | $2 per million | 2¢ |
-| 3 | What it wrote: its plan and the reply | 2,000 out | $10 per million | 2¢ |
-| | **One ticket** | | | **12¢** |
-| | **50,000 tickets a month** | | | **$6,000** |
-
-1. **Look at the receipt.** Which line is the biggest? (It is not the reply.)
-
-2. **Three ways to cut the bill.** The table shows the receipt today, and again after each change. The **bold** numbers are the ones that changed.
-
-   **What caching is:** line 1 (the agent's instructions and its list of tools) is word for word the same on every ticket and at every step. Most AI vendors can keep a copy of text they were just sent, and charge about a tenth of the normal price when the same text comes in again. That is called caching. Your team has to turn it on, and it does not change the answers.
-
-| | Line 1: instructions, sent in at each of 5 steps | Line 2: what it looked up | Line 3: what it wrote | One ticket |
-|---|---|---|---|---|
-| **Today** ($2 per million sent in, $10 per million written back) | 8¢ | 2¢ | 2¢ | **12¢** |
-| **A. Shorter replies:** it writes half as much | 8¢ | 2¢ | **1¢** | **11¢** |
-| **B. Caching:** line 1 billed at a tenth | **0.8¢** | 2¢ | 2¢ | **4.8¢** |
-| **C. A smaller model:** $0.10 per million sent in, $0.50 written back (a twentieth of today's prices) | **0.4¢** | **0.1¢** | **0.1¢** | **0.6¢** |
-
-   **Work out the monthly bill and the saving** for A, B and C. Each cent per ticket is $500 a month (50,000 tickets). Today: 12¢ × 500 = $6,000 a month. Do the same with the "One ticket" number for A, B and C. Then take each one away from $6,000 to get the saving.
-
-| Change | One ticket | Monthly bill | Saved per month |
-|---|---|---|---|
-| **A.** Shorter replies | 11¢ | | |
-| **B.** Caching | 4.8¢ | | |
-| **C.** A smaller model | 0.6¢ | | |
-
-3. **Decide:** which would you try first: A, B or C? What would you check before you did?
-
-4. **Set a limit.** A stuck agent that takes 50 steps instead of 5 costs about a dollar for that ticket, not 12¢. After how many steps should it stop and hand the ticket to a person?
-
-<details><summary><b>Answers and takeaway (open after the debrief)</b></summary>
-
-- **A:** $5,500 a month, saves $500.
-- **B:** $2,400 a month, saves $3,600.
-- **C:** $300 a month, saves $5,700.
-
-Most of the bill is what gets sent in, again and again, not the reply. Caching changes nothing about the answers, so the question for your team is simply "are we using it?" The smaller model saves the most, and it is the only one of the three that can change the answers, so test it on your own tickets first.
-</details>
-
----
-
-## Lab 7: Score the proposal
+## Lab 6: Score the proposal
 
 **You need:** nothing (the same four questions are on your takeaway handout)
 
@@ -340,7 +287,7 @@ Most of the bill is what gets sent in, again and again, not the reply. Caching c
 - **Why:** we get 50,000 tickets a month, and a person takes 9 minutes on each. The agent should cut routine tickets to under 2 minutes. I will own that number.
 - **Data:** three years of tickets are in our help desk. Two versions of the refund policy are in use, and nobody has said which one is current.
 - **Build:** our own developers, about 4 months. We have not looked at tools we could buy.
-- **Running cost:** about 12¢ a ticket (Lab 6). No limit on steps.
+- **Running cost:** about 12¢ a ticket in AI fees, about $6,000 a month. No limit on steps.
 - **Measuring it:** the help desk already records handling time. We have no measure of reply quality. We will review after 6 months, across all ticket types.
 
 Some parts are strong and some are weak. Score what is written, not what you hope is true.
@@ -372,7 +319,7 @@ As written, the answer is D, not yet. Value is strong (a number and an owner), b
 
 ---
 
-## Lab 8: Start your own pilot page
+## Lab 7: Start your own pilot page
 
 **You need:** nothing
 
@@ -391,7 +338,7 @@ As written, the answer is D, not yet. Value is strong (a number and an owner), b
 
 3. **Mark the line you could not fill in.**
 
-*Already have a pilot page?* Do not start a new one. Answer the Risk question from Lab 7 for your existing pilot, and write one line for what a single item will cost to run.
+*Already have a pilot page?* Do not start a new one. Answer the Risk question from Lab 6 for your existing pilot, and write one line for what a single item will cost to run.
 
 <details><summary><b>Takeaway (open after the debrief)</b></summary>
 
