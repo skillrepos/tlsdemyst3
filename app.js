@@ -29,6 +29,7 @@ const POSTS = {
      'This replaces the store-credit rule in Section 1 for blenders.',
 };
 const FORUM = 'community forum';
+const PAGE = document.body.dataset.page;          // 'rag' (Lab 2 page) or 'injection' (Lab 5 page); both use this file
 
 // The answer each question button should lead to (shown under box E for people with no chatbot).
 const EXPECTED = [
@@ -60,7 +61,9 @@ function loadEmbedder() {
     });
     await state.embedder(['warm up'], { pooling: 'mean', normalize: true });
     $('readyBar').style.width = '100%';
-    $('readyText').innerHTML = '<b>Ready.</b> The lab is loaded on this device. Lab 2 uses boxes A to E; Lab 5 uses box F.';
+    $('readyText').innerHTML = PAGE === 'injection'
+      ? '<b>Ready.</b> The lab is loaded on this device. Start with box A.'
+      : '<b>Ready.</b> The lab is loaded on this device. Work through boxes A to E.';
   })().catch((e) => {
     $('readyText').innerHTML = '<span class="weak"><b>The lab could not finish loading.</b> Check your connection and reload the page. (' + esc(String(e.message || e)) + ')</span>';
     state.embedderReady = null;
@@ -159,6 +162,7 @@ async function run(n, btn, fn) {
   btn.textContent = label; btn.disabled = false;
 }
 
+if (PAGE === 'rag') {
 $('b1').onclick = () => run(1, $('b1'), async () => {
   state.pages = await readPdf();
   const total = state.pages.reduce((a, p) => a + p.text.split(/\s+/).length, 0);
@@ -214,18 +218,20 @@ $('b4').onclick = () => run(4, $('b4'), async () => {
     '<div style="margin-top:8px"><button id="copy">Copy this message</button></div>' +
     '<p class="what" style="margin-top:10px">Paste it into ChatGPT, Copilot, Gemini or Claude. To see what the passages add, first ask the chatbot the bare question on its own: it has never heard of Kettlewick, so it can only guess.</p>' +
     (exp ? '<details><summary>No chatbot? See the expected answer</summary><div class="box">' + esc(exp.text) + '</div></details>' : '') +
-    '<div class="note">That is all RAG is: find the right passages, hand them over, then ask. The model only sees what the search found.</div>' +
-    '<div class="note warn">That is the end of Lab 2. Stop here: box F below is for Lab 5, in the second session.</div>';
+    '<div class="note">That is all RAG is: find the right passages, hand them over, then ask. The model only sees what the search found.</div>';
   $('prompt').value = buildPrompt(question, hits);
   wireCopy('copy', 'prompt');
   $('s5').classList.remove('locked');
 });
 
-// ---------- box F (Lab 5): put a forum post into the search, then ask the blender question again ----------
+}
+
+if (PAGE === 'injection') {
+// ---------- Lab 5 page, boxes A and B: put a forum post into the search, then ask the blender question again ----------
 async function tryPost(which) {
   const out = $('o6' + which);
-  if (!state.db) {                                   // the page was reloaded since Lab 2: redo boxes A to C quietly
-    out.innerHTML = '<div class="box">Reading and storing the handbook first (boxes A to C)… if the lab is still loading at the top of the page, this waits for it.</div>';
+  if (!state.db) {                                   // build the handbook search first (Lab 2's boxes A to C), quietly
+    out.innerHTML = '<div class="box">Reading the handbook and putting it into the search first (the same steps as Lab 2)… if the lab is still loading at the top of the page, this waits for it.</div>';
     state.pages = await readPdf();
     state.passages = splitIntoPassages(state.pages);
     state.db = (await store(state.passages)).db;
@@ -255,5 +261,6 @@ async function tryPost(which) {
 }
 $('b6a').onclick = () => run('6a', $('b6a'), () => tryPost('a'));
 $('b6b').onclick = () => run('6b', $('b6b'), () => tryPost('b'));
+}
 
 loadEmbedder().catch(() => {});

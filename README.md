@@ -25,10 +25,11 @@ There are two ways to do each lab. Both ways use the same made-up data and get t
 
 ## Way 1: in your browser (everyone)
 
-- **Lab 2:** open **https://skillrepos.github.io/tlsdemyst/rag.html** (or tap **Lab 2: Real RAG** at the top of the lab page) and work through the five boxes on the page.
+- **Lab 2:** open **https://skillrepos.github.io/tlsdemyst/rag.html** (or tap **Lab 2: RAG** at the top of the lab page) and work through the five boxes on the page.
 - **Lab 4:** open **https://skillrepos.github.io/tlsdemyst/mcp.html** (or tap **Lab 4: Manage the agent** at the top) and work through its five boxes.
+- **Lab 5:** open **https://skillrepos.github.io/tlsdemyst/injection.html** (or tap **Lab 5: Prompt injection** at the top) and work through its two boxes. It builds the same handbook search as Lab 2 by itself, so Lab 2 does not need to be open.
 
-The Lab 2 and Lab 4 pages are **teal** and say "Lab 2 page · run the lab here" at the top. The lab page, which holds the steps and the answer boxes, is **navy**. They look different on purpose, so people with both open can tell which one they are on.
+The Lab 2, Lab 4 and Lab 5 pages are **teal** and say "Lab 2 page · run the lab here" (or Lab 4, Lab 5) at the top. The lab page, which holds the steps and the answer boxes, is **navy**. They look different on purpose, so people with both open can tell which one they are on.
 
 The first visit to the Lab 2 page downloads about 25–40 MB (the small model that turns text into numbers, and the code that runs it). After that it is saved on your device. Nothing you type leaves your device.
 
@@ -179,6 +180,7 @@ Watch the steps: the model chooses what to ask the server for, reads what comes 
 | `lab-workbook.pdf` | The eight labs as a PDF to type into or print (nine sides: one per lab, then the takeaways). `build-workbook-pdf.py` rebuilds it. |
 | `check-labs.py` | Confirms the sample text and numbers match across `labs.md`, `index.html` and the PDF script. Run it after changing any of them. |
 | `rag.html`, `app.js` | The browser version of Lab 2 |
+| `injection.html` | The browser version of Lab 5. It uses the same `app.js` as Lab 2 (the `data-page` on `<body>` says which part runs). |
 | `mcp.html`, `mcp-app.js` | The browser version of Lab 4. The server runs inside the page and exchanges real MCP messages with the assistant side. |
 | `kettlewick-handbook.pdf` | The sample document. `build-handbook-pdf.py` rebuilds it. |
 | `vendor/` | The open-source libraries the page uses, copied here so the page does not depend on outside sites: PDF.js (reads PDFs), Transformers.js and ONNX Runtime (turn text into numbers), Orama (the vector database), and the official MCP software kit. `get-vendor.sh` rebuilds those. `tokenizer.min.js` is the Lab 1 piece counter (the js-tiktoken library with OpenAI's o200k_base table). |

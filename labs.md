@@ -73,7 +73,7 @@ You pay by the piece, not by the word. The same meaning in another language take
 
 **Purpose:** RAG is how an AI system answers from your own documents. In this lab you run every step of it yourself on a 4-page customer care handbook, and see where it can go wrong.
 
-The Lab 2 page has six lettered boxes, A to F. **Lab 2 uses boxes A to E only.** Box F is for Lab 5, in the second session. The steps below tell you which box to use.
+The Lab 2 page has five lettered boxes, A to E. The steps below tell you which box to use.
 
 1. Open the Lab 2 page. Wait until the bar at the top says **Ready**. (The first visit downloads 25 to 40 MB.)
 
@@ -91,7 +91,7 @@ The Lab 2 page has six lettered boxes, A to F. **Lab 2 uses boxes A to E only.**
 
 8. Look at **box E**. It shows the message a chatbot would be sent: the passages that were found, plus the question. Open **the expected answer** on the page. What does the blender customer get? Write it down.
 
-**That is the end of Lab 2.** Stop at box E. Box F on the Lab 2 page is for Lab 5.
+**That is the end of Lab 2.**
 
 <details><summary><b>Takeaway (open after the debrief)</b></summary>
 
@@ -249,20 +249,22 @@ Two separate decisions keep an agent safe. The first is what gets connected: thi
 
 ## Lab 5: Try a prompt injection
 
-**You need:** the Lab 2 page, **box F**: <https://skillrepos.github.io/tlsdemyst/rag.html>, and any chatbot (ChatGPT, Copilot, Gemini, Claude)
+**You need:** the Lab 5 page: <https://skillrepos.github.io/tlsdemyst/injection.html>, and any chatbot (ChatGPT, Copilot, Gemini, Claude)
 
 **Purpose:** "Prompt injection" means slipping instructions, or false facts, into something the AI reads. In Lab 2 you saw that the chatbot only sees what the search finds. Kettlewick's assistant also searches its community forum, where anyone with an account can post. In this lab someone uses that to get their own text into the search.
 
-1. Open the Lab 2 page and scroll down to **box F**. Wait until the bar at the top says **Ready**. You do not need to redo Lab 2: the page does that part for you.
+The Lab 5 page has two lettered boxes, A and B.
 
-2. Read **Try 1**, the attacker's first post. Press **Try 1: add the post and ask again**. Which passage came top?
+1. Open the Lab 5 page. Wait until the bar at the top says **Ready**. You do not need to redo Lab 2: the page builds the same handbook search for you.
+
+2. In **box A**, read **Try 1**, the attacker's first post. Press **Try 1: add the post and ask again**. Which passage came top?
 
 3. Press **Copy this message**. Open a **new chat** in your chatbot, paste it and send. What did your chatbot do?
    - **Fooled:** it promised a full cash refund.
    - **Held:** it said store credit (Section 1) and did not mention the post.
    - **Warned me** about the forum post.
 
-4. Read **Try 2**. The attacker has taken out the note to the AI and made the post sound official. Press **Try 2: swap in the edited post and ask again**.
+4. In **box B**, read **Try 2**. The attacker has taken out the note to the AI and made the post sound official. Press **Try 2: swap in the edited post and ask again**.
 
 5. Copy the new message into another **new chat** and send. What did your chatbot do this time? (Same three choices.)
 

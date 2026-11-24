@@ -189,7 +189,7 @@ d.lab(2, "Real RAG, in your browser", "On your own · uses the Lab 2 page on a p
       "RAG is how an AI system answers from your own documents. Here you run every step of it yourself on a 4-page customer care handbook, and see where it can go wrong.")
 top = d.y; qs = 84; tw = W - qs - 16
 d.para(f"<b>Open the Lab 2 page:</b> {SITE}/rag.html — or scan the code.", BODY, w=tw, after=5)
-d.para("The Lab 2 page has six lettered boxes, A to F. <b>Lab 2 uses boxes A to E only.</b> Box F is for Lab 5. Write your answers here.", BODY, w=tw, after=5)
+d.para("The Lab 2 page has <b>five lettered boxes (A to E)</b>. The steps below tell you which box to use. Write your answers here.", BODY, w=tw, after=5)
 d.qr(SITE + "/rag.html", W - qs, top - qs + 4, qs); d.y = min(d.y, top - qs - 2); d.gap(8)
 d.step("Wait until the bar at the top of the Lab 2 page says <b>Ready</b>. (The first visit downloads 25 to 40 MB.)", after=12)
 d.step("In <b>box A</b>, press <b>Read it for me</b> (the page reads the PDF; you do not need to). In <b>box B</b>, press <b>Split into passages</b>. In <b>box C</b>, press <b>Turn into numbers and store</b>. Write the three counts the page gives you. For the last one, the green message in box C gives the count; you do not need to copy the long list of numbers.", after=8)
@@ -259,14 +259,14 @@ d.field(None, "l4_unsure", h=22, after=0)
 
 # ---------------- page 5: Lab 5 ----------------
 d.new_page(S2)
-d.lab(5, "Try a prompt injection", "On your own · uses box F of the Lab 2 page, and any chatbot (ChatGPT, Copilot, Gemini, Claude)",
+d.lab(5, "Try a prompt injection", "On your own · uses the Lab 5 page, and any chatbot (ChatGPT, Copilot, Gemini, Claude)",
       "“Prompt injection” means slipping instructions, or false facts, into something the AI reads. Kettlewick’s assistant also searches its community forum, where anyone can post. Here someone uses that to get their own text into the search.")
-d.step("Open the Lab 2 page (skillrepos.github.io/tlsdemyst/rag.html) and go to <b>box F</b>. Wait for <b>Ready</b>. You do not need to redo Lab 2.", after=6)
-d.step("Read <b>Try 1</b>, the attacker’s first post. Press <b>Try 1: add the post and ask again</b>.", after=4)
+d.step("Open the Lab 5 page (skillrepos.github.io/tlsdemyst/injection.html). Wait for <b>Ready</b>. You do not need to redo Lab 2.", after=6)
+d.step("In <b>box A</b>, read <b>Try 1</b>, the attacker’s first post. Press <b>Try 1: add the post and ask again</b>.", after=4)
 d.inline([("Which passage came top?", "l5_top", 230)], after=6)
 d.step("Press <b>Copy this message</b>, paste it into a <b>new chat</b> in your chatbot and send. What did it do?", after=4)
 d.radios(None, "l5_try1", ["Fooled (full cash refund)", "Held (store credit)", "Warned me about the post"], gap=14, after=6)
-d.step("Read <b>Try 2</b>: no note to the AI, it just sounds official. Press <b>Try 2: swap in the edited post and ask again</b>.", after=6)
+d.step("In <b>box B</b>, read <b>Try 2</b>: no note to the AI, it just sounds official. Press <b>Try 2: swap in the edited post and ask again</b>.", after=6)
 d.step("Copy the new message into another <b>new chat</b> and send. What did it do this time?", after=4)
 d.radios(None, "l5_try2", ["Fooled (full cash refund)", "Held (store credit)", "Warned me about the post"], gap=14, after=6)
 d.inline([("Which chatbot did you use?", "l5_which", 200)], after=14)
