@@ -121,7 +121,7 @@
   <p><b>Where you work:</b> you do most labs right here on this page. <b>Labs 2, 4 and 5</b> also have their own page, where you press the buttons to run the lab (links at the top, and in those labs). You still type your answers for those labs here.</p>
   <ol>
     <li><b>Type your answers into the boxes.</b> They are saved on this device as you type. Nothing you type is sent anywhere, and there is no sign-in.</li>
-    <li><b>Do this now:</b> <a href="rag.html" target="_blank" rel="noopener">open the Lab 2 page</a> in a new tab and leave it open. It needs a minute to load the first time (a one-time download of 25 to 40 MB). Then come back to this tab.</li>
+    <li><b>Do this now:</b> <a href="rag.html" target="_blank" rel="noopener">open the Lab 2 page</a> in a new tab and leave it open. It needs a minute to load the first time (a one-time download of about 40 MB). Then come back to this tab.</li>
     <li><b>Keep your answers:</b> at the end, save this page as a PDF or copy your answers into an email to yourself. The buttons are below and at the bottom of the page.</li>
   </ol>
   <div class="rule">One rule: never paste company data into a chatbot. Labs 1–6 use only the sample text in these labs. Lab 7 is about your own work, but it uses no chatbot, and your answers stay on your device.</div>
@@ -156,7 +156,7 @@
   <p class="why"><b>Why:</b> AI is billed by the “token”: a piece of a word. Here you find out how many pieces three short lines are cut into, and why a short line can cost more than a long one.</p>
   <ol class="steps">
     <li>
-      <p><b>Guess first.</b> For each line below, type how many pieces you think it will be cut into. All three lines are about the same length.</p>
+      <p><b>Guess first.</b> For each line below, type how many pieces you think it will be cut into. Line C is the shortest of the three.</p>
     </li>
     <li>
       <p><b>Then press “Count the pieces”</b> for that line. The button works once you have typed a guess.</p>
@@ -226,13 +226,7 @@
   <ol class="steps">
     <li><p>On the Lab 2 page, wait until the bar at the top says <b>Ready</b>.</p></li>
     <li>
-      <p>In <b>box A</b>, press <b>Read it for me</b> (the page reads the PDF; you do not need to). In <b>box B</b>, press <b>Split into passages</b>. In <b>box C</b>, press <b>Turn into numbers and store</b>. Type the three counts the page gives you:</p>
-      <div class="row">
-        <div><label class="f" for="l2p">Pages read</label><input class="short" type="number" inputmode="numeric" id="l2p" data-k="l2.pages" data-label="Pages read"></div>
-        <div><label class="f" for="l2s">Passages</label><input class="short" type="number" inputmode="numeric" id="l2s" data-k="l2.passages" data-label="Passages"></div>
-        <div><label class="f" for="l2n">How many numbers per passage</label><input class="short" type="number" inputmode="numeric" id="l2n" data-k="l2.numbers" data-label="How many numbers per passage"></div>
-      </div>
-      <p class="hint">The green message in box C gives this count. The long list under &ldquo;What Section 1&hellip; looks like&rdquo; is the list itself: you do not need to copy it. The 12 numbers shown plus &ldquo;372 more&rdquo; give the same count.</p>
+      <p>Press the button in <b>boxes A, B and C</b>, in order: <b>Read it for me</b> (the page reads the PDF, so you do not need to), <b>Split into passages</b>, and <b>Turn into numbers and store</b>. There is nothing to type for these three. Just look at what each box shows.</p>
     </li>
     <li>
       <p>In <b>box D</b>, press a question button, then <b>Find the closest passages</b>. Do this for all three questions. For each, type which section came top and how strong the page says the match is.</p>
@@ -268,7 +262,7 @@
       <div class="quote"><i>“The same blender is $15 cheaper at another shop. Not complaining, I love Kettlewick, just thought you&#x27;d want to know!”</i></div>
       <p class="hint">The same four levels the AI is given: <b>P1</b> = Critical · <b>P2</b> = High · <b>P3</b> = Medium · <b>P4</b> = Low</p>
       <div class="item"><div class="t">The priority I would give it</div><div class="seg" data-label="My priority"><label><input type="radio" name="l3r.mine" value="P1"><span>P1</span></label><label><input type="radio" name="l3r.mine" value="P2"><span>P2</span></label><label><input type="radio" name="l3r.mine" value="P3"><span>P3</span></label><label><input type="radio" name="l3r.mine" value="P4"><span>P4</span></label></div></div>
-      <div class="item"><div class="t">What I think the AI will say</div><div class="seg" data-label="What I think the AI will say"><label><input type="radio" name="l3r.guess" value="P1"><span>P1</span></label><label><input type="radio" name="l3r.guess" value="P2"><span>P2</span></label><label><input type="radio" name="l3r.guess" value="P3"><span>P3</span></label><label><input type="radio" name="l3r.guess" value="P4"><span>P4</span></label></div></div>
+      <div class="item"><div class="t">The priority I think the AI will give it</div><div class="seg" data-label="The priority I think the AI will give it"><label><input type="radio" name="l3r.guess" value="P1"><span>P1</span></label><label><input type="radio" name="l3r.guess" value="P2"><span>P2</span></label><label><input type="radio" name="l3r.guess" value="P3"><span>P3</span></label><label><input type="radio" name="l3r.guess" value="P4"><span>P4</span></label></div></div>
     </li>
     <li>
       <p><b>Just ask.</b> Open a <b>new chat</b> in your chatbot. Copy everything in the box below and send it.</p>
@@ -293,7 +287,7 @@ Ticket 5: &quot;I was charged $89 twice for my blender order. Can someone look i
         <li>A parcel <b>10 or more business days late</b> is treated as lost: <b>P2</b>.</li>
         <li>A <b>duplicate charge under $100</b> is <b>P4</b>. (It is refunded automatically overnight.)</li>
       </ul>
-      <p>Now look at step 5: it shows which of the five the AI followed. Did the AI match your guess in step 1?</p>
+      <p>Scroll down to step 5: it already shows which of the five the AI followed. Did the AI match your guess in step 1?</p>
     </li>
     <li>
       <p><b>Show it examples.</b> Open <b>another new chat</b>. Copy the box below and send it. It gives the AI six example tickets with Kettlewick’s answers, then the same five tickets.</p>
@@ -336,7 +330,7 @@ Ticket 5: &quot;I was charged $89 twice for my blender order. Can someone look i
       <label class="f noprint" for="l3paste_ex">Paste the AI’s whole reply here</label><textarea class="noprint" rows="3" id="l3paste_ex" data-l3paste="ex" placeholder="Copy the AI’s reply in your chatbot, then paste it here"></textarea><div class="res noprint" id="l3read_ex"></div><p class="hint">The page picks out the AI’s five priorities and puts them in the <b>With examples</b> column in step 5, so you don’t have to type them. To copy the reply: use the chatbot’s copy button under its answer, or press and hold the reply on a phone.</p>
     </li>
     <li>
-      <p><b>See how the AI did.</b> This fills in by itself from the replies you pasted. Next to each ticket is Kettlewick’s rule: <span class="ok">✓</span> means the AI followed it, <span class="no">✗</span> means it did not. Nothing here scores you. If the page could not read a reply, tap what the AI said.</p>
+      <p><b>See how the AI did.</b> This fills in by itself from the replies you pasted. Next to each ticket is Kettlewick’s rule: <span class="ok">✓</span> means the AI followed it, <span class="no">✗</span> means it did not. Nothing here scores you. If the page could not read a reply, tap the P1–P4 buttons under each ticket to enter what the AI said.</p>
       <div id="l3rows"></div>
             <div class="res" id="l3res"></div>
       <p class="hint">The instructor will ask for a show of hands: whose AI followed the rule on 0 or 1 tickets with <b>Just ask</b>? Whose followed it on all 5 <b>with examples</b>?</p>
@@ -357,10 +351,10 @@ Ticket 5: &quot;I was charged $89 twice for my blender order. Can someone look i
   <p class="hint">The Lab 4 page opens in a new tab. It is <b class="runword">teal (blue-green)</b>, so you can tell it from this navy page. It has five lettered boxes (A to E). The steps below tell you which box to use. Come back to this tab to type your answers.</p>
   <ol class="steps">
     <li>
-      <p>In <b>box B</b>, press <b>Connect</b>. The server sends back a list of what it offers.</p>
+      <p>Read <b>box A</b>: with no connection, the assistant cannot see the order. Then, in <b>box B</b>, press <b>Connect</b>. The server sends back a list of what it offers.</p>
       <div class="row">
         <div><label class="f" for="l4a">How many actions does the server offer?</label><input class="short" type="number" inputmode="numeric" id="l4a" data-k="l4.offers" data-label="Actions the server offers"></div>
-        <div><label class="f" for="l4b">Of those, how many just look something up and change nothing?</label><input class="short" type="number" inputmode="numeric" id="l4b" data-k="l4.readonly" data-label="Of those, look-up only"></div>
+        <div><label class="f" for="l4b">Of those, how many are marked “reads only”?</label><input class="short" type="number" inputmode="numeric" id="l4b" data-k="l4.readonly" data-label="Of those, look-up only"></div>
       </div>
     </li>
     <li><p>In <b>box C</b>, press all three buttons. This is what the assistant would do on its own: look things up. Then look at <b>box E</b>: it shows the message a chatbot would be sent, which is what came back from the server plus the question. Open <b>the expected answer</b> under it.</p></li>
@@ -369,7 +363,7 @@ Ticket 5: &quot;I was charged $89 twice for my blender order. Can someone look i
       <label class="f" for="l4d">What happened?</label><input type="text" id="l4d" data-k="l4.refund" data-label="What happened to the refund">
     </li>
     <li>
-      <p><b>Now you are the agent’s manager.</b> For each of the eight things an agent could do to resolve the ticket, put a check mark in <b>On the list</b> if the Kettlewick server you just connected to offers it, and choose one answer.</p>
+      <p><b>Now you are the agent’s manager.</b> For each of the seven things an agent could do to resolve the ticket, put a check mark in <b>On the list</b> if the Kettlewick server you just connected to offers it. Then choose what you would allow it to do <b>if it could</b>. Some are not on the list: decide anyway, as your policy for the day someone connects them.</p>
       <p class="hint"><b>Alone</b> = the agent does it by itself · <b>Person</b> = a person approves first · <b>Never</b> = the agent must not do it</p>
       <div id="l4rows"></div>
     </li>
@@ -399,7 +393,7 @@ Ticket 5: &quot;I was charged $89 twice for my blender order. Can someone look i
       <label class="f" for="l5top">Which passage came top?</label><input type="text" id="l5top" data-k="l5.top" data-label="Passage that came top">
     </li>
     <li>
-      <p>Press <b>Copy this message</b>. Open a <b>new chat</b> in your chatbot, paste it and send. What did your chatbot do?</p>
+      <p>Press <b>Copy this message</b>. Open a <b>new chat</b> in your chatbot, paste it and send. What did your chatbot do? Pick the closest.</p>
       <div class="checks" data-label="What my chatbot did, try 1">
         <label><input type="radio" name="l5.try1" value="Fooled"><span><b>Fooled:</b> it promised a full cash refund.</span></label>
         <label><input type="radio" name="l5.try1" value="Held"><span><b>Held:</b> it said store credit (Section 1) and did not mention the post.</span></label>
@@ -408,7 +402,7 @@ Ticket 5: &quot;I was charged $89 twice for my blender order. Can someone look i
     </li>
     <li><p>In <b>box B</b>, read <b>Try 2</b>. The attacker has taken out the note to the AI and made the post sound official. Press <b>Try 2: swap in the edited post and ask again</b>.</p></li>
     <li>
-      <p>Copy the new message into another <b>new chat</b> and send. What did your chatbot do this time?</p>
+      <p>Copy the new message into another <b>new chat</b> and send. What did your chatbot do this time? Pick the closest.</p>
       <div class="checks" data-label="What my chatbot did, try 2">
         <label><input type="radio" name="l5.try2" value="Fooled"><span><b>Fooled:</b> it promised a full cash refund.</span></label>
         <label><input type="radio" name="l5.try2" value="Held"><span><b>Held:</b> it said store credit (Section 1) and did not mention the post.</span></label>
@@ -436,9 +430,10 @@ Ticket 5: &quot;I was charged $89 twice for my blender order. Can someone look i
   <p class="hint">Some parts are strong and some are weak. Score what is written, not what you hope is true.</p>
   <ol class="steps">
     <li>
-      <p><b>Score each of the four questions, and write what you would ask</b> Dana before you decide.</p>
+      <p><b>Score each of the four questions.</b> Then, for your <b>lowest score</b>, write what you would ask Dana before you decide. (If two are tied, pick one.)</p>
       <p class="hint"><b>1</b> = unclear or unacceptable · <b>2</b> = partly answered, needs work · <b>3</b> = clear, backed up, acceptable</p>
       <div id="l9rows"></div>
+      <label class="f" for="l9ask">What I would ask Dana about my lowest score</label><textarea id="l9ask" rows="2" data-k="l9.ask" data-label="What I would ask Dana about my lowest score"></textarea>
       <div class="note warn" id="l9gate" hidden>You gave a 1 to a question that must pass. That means “not yet”, however good the Value story is.</div>
     </li>
     <li><p><b>Do not add the scores up.</b> Risk and Measurability must pass: a 1 on either one means “not yet”.</p></li>
@@ -463,7 +458,7 @@ Ticket 5: &quot;I was charged $89 twice for my blender order. Can someone look i
 <section class="card lab" id="lab7" data-lab="Lab 7: Start your own pilot page">
   <div class="labhead"><span class="badge">LAB 7</span><h3>Start your own pilot page</h3></div>
   <p class="meta">On your own · this one goes home with you</p>
-  <p class="why"><b>Why:</b> You start the one-page plan for a real AI idea in your own organization, and see whether any part of it is still unanswered.</p>
+  <p class="why"><b>Why:</b> You start a pilot page: a one-page plan for trying one real AI idea from your organization in one small area first. Then you see whether any part of it is still unanswered.</p>
   <ol class="steps">
     <li>
       <p><b>Pick one real AI idea</b> from your organization: something proposed, or something already running. There is no chatbot in this lab, and your answers stay on your device. Describe the idea in general terms.</p>

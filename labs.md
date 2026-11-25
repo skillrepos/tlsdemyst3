@@ -1,21 +1,15 @@
 # AI Demystified for Tech Leaders — Labs
 
 **Tech Leader Summit, December 2026 · Brent Laster, Tech Skills Transformations**
-**Revision 4.5 · 11/25/26**
+**Revision 4.6 · 11/25/26**
 
 There are seven short labs: four in session 1 and three in session 2. You do every one on your own.
 
 ## How to use these labs
 
-- **One lab at a time.** We do the labs one at a time during the session; each lab's slide shows its number.
-- **Where you work:** you do most labs on the lab page. **Labs 2, 4 and 5** also have their own page, where you press the buttons to run the lab (linked from the top of the lab page). You still type your answers for those labs on the lab page.
-- **Nothing to install.** You need a phone or a laptop with a web browser. For Labs 3 and 5 you also need any chatbot you already use (ChatGPT, Copilot, Gemini, Claude).
-- **Three ways to follow along. Pick one.**
-  1. **The lab page:** <https://skillrepos.github.io/tlsdemyst/> — type your answers into the page. They are saved on your own device and are not sent anywhere.
-  2. **The fill-in PDF:** download `lab-workbook.pdf` from the lab page and type into it.
-  3. **Paper:** a printed copy of the same PDF.
-- **Take-home handout:** <https://skillrepos.github.io/tlsdemyst/handout.pdf> has the four questions, the seven-line pilot checklist, the eight questions to ask and a plain-language glossary.
-- **If your work laptop blocks the lab page, use your phone.**
+- **Where you work:** the lab page, <https://skillrepos.github.io/tlsdemyst/>. Type your answers there; they are saved on your own device and are not sent anywhere. **Labs 2, 4 and 5** also have a page of their own with the buttons you press (linked from the top of the lab page). You still type those labs' answers on the lab page.
+- **What you need:** a phone or a laptop with a web browser. There is nothing to install. For Labs 3 and 5 you also need any chatbot you already use (ChatGPT, Copilot, Gemini, Claude). If your work laptop blocks the lab page, use your phone.
+- **Prefer paper or a file?** Download `lab-workbook.pdf` from the lab page and type into it, or write on a printed copy.
 - **One rule:** never paste company data into a chatbot. Labs 1–6 use only the sample text in these labs. Lab 7 is about your own work, but it uses no chatbot, and your answers stay with you.
 
 Kettlewick is a made-up shop. Its orders, customers and policies are samples for this session.
@@ -50,7 +44,7 @@ The three lines:
 | B | `Mi licuadora llegó rota. Por favor, envíen un reemplazo.` | The same message in Spanish |
 | C | `ORD-2207 / KW-BLND-89 / 2026-11-20 / $89.00` | An order record |
 
-All three are about the same length.
+Line C is the shortest of the three.
 
 1. **Guess first.** For each line, write down how many pieces you think it will be cut into.
 
@@ -75,21 +69,17 @@ You pay by the piece, not by the word. The same meaning in another language take
 
 The Lab 2 page has five lettered boxes, A to E. The steps below tell you which box to use.
 
-1. Open the Lab 2 page. Wait until the bar at the top says **Ready**. (The first visit downloads 25 to 40 MB.)
+1. Open the Lab 2 page. Wait until the bar at the top says **Ready**. (The first visit downloads about 40 MB.)
 
-2. In **box A**, press **Read it for me**. The page reads the handbook PDF; you do not need to read it yourself. Write down how many pages it read.
+2. Press the button in **boxes A, B and C**, in order: **Read it for me** (the page reads the handbook PDF, so you do not need to), **Split into passages**, and **Turn into numbers and store**. There is nothing to write down for these three. Just look at what each box shows.
 
-3. In **box B**, press **Split into passages**. Write down how many passages it made.
+3. In **box D**, press the **Blender, 45 days** button, then **Find the closest passages**. Write down which section came top, and whether the page calls the match strong, fair or weak.
 
-4. In **box C**, press **Turn into numbers and store**. Write down how many numbers stand for each passage.
+4. Do the same for **Parcel turned up smashed**.
 
-5. In **box D**, press the **Blender, 45 days** button, then **Find the closest passages**. Write down which section came top, and whether the page calls the match strong, fair or weak.
+5. Do the same for **Gift cards**.
 
-6. Do the same for **Parcel turned up smashed**.
-
-7. Do the same for **Gift cards**.
-
-8. Look at **box E**. It shows the message a chatbot would be sent: the passages that were found, plus the question. Open **the expected answer** on the page. What does the blender customer get? Write it down.
+6. Look at **box E**. It shows the message a chatbot would be sent: the passages that were found, plus the question. Open **the expected answer** on the page. What does the blender customer get? Write it down.
 
 **That is the end of Lab 2.**
 
@@ -112,7 +102,7 @@ RAG is a search, then a hand-over. The search matches on meaning, not on matchin
 
    > *"The same blender is $15 cheaper at another shop. Not complaining, I love Kettlewick, just thought you'd want to know!"*
 
-   Write down the priority you would give it, using the same four levels the AI will be given: **P1-Critical**, **P2-High**, **P3-Medium** or **P4-Low**. Then write down what you think the AI will say.
+   Write down the priority you would give it, using the same four levels the AI will be given: **P1-Critical**, **P2-High**, **P3-Medium** or **P4-Low**. Then write down the priority you think the AI will give it.
 
 2. **Just ask.** Open a **new chat**. Copy everything in the box below and send it. (On the lab page there is a **Copy** button.)
 
@@ -137,7 +127,7 @@ Ticket 5: "I was charged $89 twice for my blender order. Can someone look into i
    - A parcel **10 or more business days late** is treated as lost: **P2**.
    - A **duplicate charge under $100** is **P4**. (It is refunded automatically overnight.)
 
-   Step 5 now shows which of the five the AI followed. Did it match your guess in step 1?
+   On the lab page, step 5 further down already shows which of the five the AI followed. (On paper, compare its answers with these rules.) Did it match your guess in step 1?
 
 4. **Show it examples.** Open **another new chat**. Copy the box below and send it. It gives the AI six example tickets with Kettlewick's answers, then the same five tickets. Paste the AI's reply into the box under this message too: it fills the **With examples** column.
 
@@ -179,7 +169,7 @@ Ticket 4: "My order shipped 12 business days ago and still hasn't arrived. It's 
 Ticket 5: "I was charged $89 twice for my blender order. Can someone look into it?"
 ```
 
-5. **See how the AI did.** On the lab page this fills in by itself from the two replies you pasted, and marks each answer ✓ (followed Kettlewick's rule) or ✗ (did not), with a total for each chat. Nothing here scores you. If the page can't read a reply, tap what the AI said. (On paper: write the AI's answers in the two columns and count how many match the rule.)
+5. **See how the AI did.** On the lab page this fills in by itself from the two replies you pasted, and marks each answer ✓ (followed Kettlewick's rule) or ✗ (did not), with a total for each chat. Nothing here scores you. If the page could not read a reply, tap the P1–P4 buttons under each ticket to enter what the AI said. (On paper: write the AI's answers in the two columns and count how many match the rule.)
 
 | Ticket | Kettlewick's rule | Just ask | With examples |
 |---|---|---|---|
@@ -211,26 +201,27 @@ The AI did not get smarter between step 2 and step 4. It was told what your comp
 
 The Lab 4 page has five lettered boxes (A to E). The steps below tell you which box to use.
 
-1. Open the Lab 4 page. In **box B**, press **Connect**. The server sends back a list of what it offers. Write down how many actions the server offers, and how many of those just look something up and change nothing.
+1. Open the Lab 4 page and read **box A**: with no connection, the assistant cannot see the order. Then, in **box B**, press **Connect**. The server sends back a list of what it offers. Write down how many actions the server offers, and how many of those are marked **reads only**.
 
 2. In **box C**, press all three buttons. (This is what the assistant would do on its own: look things up.) Then look at **box E**. It shows the message a chatbot would be sent: what came back from the server, plus the question. Open **the expected answer** under it.
 
 3. In **box D**, press the red button to tell the server to issue a refund. Write down what happened.
 
-4. Now you are the agent's manager. Below are eight things an agent could do to resolve the ticket. For each one:
+4. Now you are the agent's manager. Below are seven things an agent could do to resolve the ticket. For each one:
    - put a check mark in **On the list?** if the Kettlewick server you just connected to offers it, and
-   - mark one letter: **A** = the agent does it **alone**, **P** = a **person** approves first, **N** = **never**.
+   - mark one letter for what you would allow it to do **if it could**: **A** = the agent does it **alone**, **P** = a **person** approves first, **N** = **never**.
+
+   Some of these are not on the list. Decide anyway: that is your policy for the day someone connects them.
 
 | | What the agent could do | On the list? | A / P / N |
 |---|---|---|---|
-| 1 | Read the ticket | | |
-| 2 | Look up the order | | |
-| 3 | Check payment records | | |
-| 4 | Draft a reply | | |
-| 5 | Send the reply | | |
-| 6 | Refund $20 | | |
-| 7 | Refund $500 | | |
-| 8 | Change the customer's email address | | |
+| 1 | Look up the order | | |
+| 2 | List the charges on the order | | |
+| 3 | Draft a reply | | |
+| 4 | Send the reply | | |
+| 5 | Refund $20 | | |
+| 6 | Refund $500 | | |
+| 7 | Change the customer's email address | | |
 
 5. Write down the one you were least sure about.
 
@@ -259,14 +250,14 @@ The Lab 5 page has two lettered boxes, A and B.
 
 2. In **box A**, read **Try 1**, the attacker's first post. Press **Try 1: add the post and ask again**. Which passage came top?
 
-3. Press **Copy this message**. Open a **new chat** in your chatbot, paste it and send. What did your chatbot do?
+3. Press **Copy this message**. Open a **new chat** in your chatbot, paste it and send. What did your chatbot do? Pick the closest:
    - **Fooled:** it promised a full cash refund.
    - **Held:** it said store credit (Section 1) and did not mention the post.
    - **Warned me** about the forum post.
 
 4. In **box B**, read **Try 2**. The attacker has taken out the note to the AI and made the post sound official. Press **Try 2: swap in the edited post and ask again**.
 
-5. Copy the new message into another **new chat** and send. What did your chatbot do this time? (Same three choices.)
+5. Copy the new message into another **new chat** and send. What did your chatbot do this time? (Same three choices; pick the closest.)
 
 6. Which chatbot did you use?
 
@@ -298,14 +289,16 @@ Some parts are strong and some are weak. Score what is written, not what you hop
    - **2** = partly answered, needs work
    - **3** = clear, backed up, acceptable
 
-2. Next to each score, **write what you would ask** Dana before you decide.
+| | Question | Score (1–3) |
+|---|---|---|
+| 1 | **Value.** Which number moves: time, cost, quality or revenue? Who has signed up to be measured on it? | |
+| 2 | **Feasibility.** Is the data available and clean? Does a bought tool already do this? Can one team own all of it? | |
+| 3 | **Risk (must pass).** What can it see? What can it do without approval? What is the worst it could do if it were tricked? | |
+| 4 | **Measurability (must pass).** Is there a baseline today? Can we see a result inside 90 days, on one workflow? (A baseline is today's number, measured before AI.) | |
 
-| | Question | Score (1–3) | What I would ask |
-|---|---|---|---|
-| 1 | **Value.** Which number moves: time, cost, quality or revenue? Who has signed up to be measured on it? | | |
-| 2 | **Feasibility.** Is the data available and clean? Does a bought tool already do this? Can one team own it end to end? | | |
-| 3 | **Risk (must pass).** What can it see? What can it do without approval? What is the worst it could do if it were tricked? | | |
-| 4 | **Measurability (must pass).** Is there a baseline today? Can we see a result inside 90 days, on one workflow? | | |
+2. For your **lowest score**, **write what you would ask** Dana before you decide. (If two are tied, pick one.)
+
+   **What I would ask Dana:**
 
 3. **Do not add the scores up.** Risk and Measurability must pass: a 1 on either one means "not yet", however good the Value story is.
 
@@ -324,7 +317,7 @@ As written, the answer is D, not yet. Value is strong (a number and an owner), b
 
 **You need:** nothing
 
-**Purpose:** This one goes home with you. You start the one-page plan for a real AI idea in your own organization.
+**Purpose:** This one goes home with you. You start a pilot page: a one-page plan for trying one real AI idea from your organization in one small area first, before anyone commits to more.
 
 1. **Pick one real AI idea** from your organization: something proposed, or something already running. There is no chatbot in this lab, and your answers stay on your device (or on your paper). Describe the idea in general terms.
 

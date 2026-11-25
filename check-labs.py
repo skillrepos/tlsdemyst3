@@ -9,7 +9,7 @@ MUST = [
     "Mi licuadora llegó rota. Por favor, envíen un reemplazo.",
     "ORD-2207 / KW-BLND-89 / 2026-11-20 / $89.00",
     "I was charged twice for order 1182. Please refund one charge.",
-    "Read the ticket", "Look up the order", "Check payment records", "Draft a reply", "Send the reply", "Refund $20", "Refund $500",
+    "Look up the order", "List the charges on the order", "Draft a reply", "Send the reply", "Refund $20", "Refund $500",
     "Which number moves: time, cost, quality or revenue?",
     "Is there a baseline today? Can we see a result inside 90 days, on one workflow?",
     "What is the worst it could do if it were tricked?",
@@ -19,12 +19,13 @@ MUST = [
     "10 or more business days late",
     "On the list",
     "Score the proposal", "Start your own pilot page",
+    "lowest score", "reads only", "about 40 MB", "Line C is the shortest",
 ]
 files = {"labs.md": open("labs.md", encoding="utf-8").read(),
          "index.html + labs.js": html.unescape(open("index.html", encoding="utf-8").read() + open("labs.js", encoding="utf-8").read()),
          "build-workbook-pdf.py": open("build-workbook-pdf.py", encoding="utf-8").read()}
 # Labs 6 (Three ticks) and 7 (inventory) were cut on 11/23, and Price the ticket on 11/24 (now slides); the old numbers must not come back.
-MUST_NOT = ["Price the ticket", "Lab 8", "LAB 8", "eight short labs", "Three ticks", "three-minute inventory", "Lab 9", "Lab 10", "LAB 9", "LAB 10", "ten labs", "ten short labs"]
+MUST_NOT = ["Read the ticket", "Check payment records", "end to end", "same length", "no right answer sheet", "25 to 40 MB", "Price the ticket", "Lab 8", "LAB 8", "eight short labs", "Three ticks", "three-minute inventory", "Lab 9", "Lab 10", "LAB 9", "LAB 10", "ten labs", "ten short labs"]
 bad = 0
 for name, text in files.items():
     for m in MUST:

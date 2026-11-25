@@ -5,7 +5,7 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 // ---------- rows that repeat ----------
-const ACTIONS = ['Read the ticket', 'Look up the order', 'Check payment records', 'Draft a reply', 'Send the reply', 'Refund $20', 'Refund $500', 'Change the customer’s email address'];
+const ACTIONS = ['Look up the order', 'List the charges on the order', 'Draft a reply', 'Send the reply', 'Refund $20', 'Refund $500', 'Change the customer’s email address'];
 $('l4rows').innerHTML = ACTIONS.map((a, i) => `
   <div class="item"><div class="t">${i + 1}. ${a}</div>
     <div class="checks"><label><input type="checkbox" data-k="l4.list.${i}" data-label="${i + 1}. ${a}: on the server's list"><span>On the list</span></label></div>
@@ -27,9 +27,9 @@ $('l3rows').innerHTML = TICKETS.map(([t, rule], i) => `
 
 const QUESTIONS = [
   ['value', 'Value', 'Which number moves: time, cost, quality or revenue? Who has signed up to be measured on it?', false],
-  ['feas', 'Feasibility', 'Is the data available and clean? Does a bought tool already do this? Can one team own it end to end?', false],
+  ['feas', 'Feasibility', 'Is the data available and clean? Does a bought tool already do this? Can one team own all of it?', false],
   ['risk', 'Risk', 'What can it see? What can it do without approval? What is the worst it could do if it were tricked?', true],
-  ['meas', 'Measurability', 'Is there a baseline today? Can we see a result inside 90 days, on one workflow?', true],
+  ['meas', 'Measurability', 'Is there a baseline today? Can we see a result inside 90 days, on one workflow? (A baseline is today’s number, measured before AI.)', true],
 ];
 $('l9rows').innerHTML = QUESTIONS.map(([k, name, q, gate], i) => `
   <div class="item"><div class="t">${i + 1}. ${name}${gate ? ' <span style="color:var(--red)">(must pass)</span>' : ''}</div>
@@ -39,7 +39,6 @@ $('l9rows').innerHTML = QUESTIONS.map(([k, name, q, gate], i) => `
       <label><input type="radio" name="l9.${k}" value="2"><span>2</span></label>
       <label><input type="radio" name="l9.${k}" value="3"><span>3</span></label>
     </div>
-    <textarea rows="2" placeholder="What I would ask" aria-label="What I would ask about ${name}" data-k="l9.${k}.ask" data-label="   I would ask"></textarea>
   </div>`).join('');
 
 // ---------- save and restore ----------
@@ -167,8 +166,8 @@ for (const box of document.querySelectorAll('[data-l3paste]')) {
     persist(); refresh();
     const n = found.filter(Boolean).length;
     msg.innerHTML = n === 5 ? '<span class="ok">Found all five.</span> They are in step 5.'
-      : n ? `Found ${n} of 5. Tap the missing ones in step 5.`
-      : 'Could not find the priorities in that. Tap what the AI said in step 5 instead.';
+      : n ? `Found ${n} of 5. Tap the missing ones in step 5 (the P1–P4 buttons).`
+      : 'Could not find the priorities in that. Tap the P1–P4 buttons in step 5 to enter what the AI said.';
   });
 }
 function l3score() {

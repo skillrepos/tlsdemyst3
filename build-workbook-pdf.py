@@ -172,7 +172,7 @@ d.boxed("<b>One rule: never paste company data into a chatbot.</b> Labs 1–6 us
 
 d.lab(1, "Guess the pieces", "On your own · uses the lab page (or platform.openai.com/tokenizer)",
       "AI is billed by the “token”: a piece of a word. Here you find out how many pieces three short lines are cut into, and why a short line can cost more than a long one.")
-d.step("<b>Guess first.</b> For each line in the table, write how many pieces you think it will be cut into. All three lines are about the same length.")
+d.step("<b>Guess first.</b> For each line in the table, write how many pieces you think it will be cut into. Line C is the shortest of the three.")
 d.step(f"<b>Then count.</b> On the lab page ({SITE}), go to Lab 1, type your guess and press <b>Count the pieces</b>. Write the real count next to your guess.", after=3)
 d.para("No lab page? Open platform.openai.com/tokenizer, type each line in exactly, and read the number under “Tokens”.", SMALL, x=IND, after=8)
 d.table([22, 300, 66, 80], ["", "The line", "Your guess", "Pieces (tokens)"], [
@@ -192,9 +192,8 @@ top = d.y; qs = 84; tw = W - qs - 16
 d.para(f"<b>Open the Lab 2 page:</b> {SITE}/rag.html — or scan the code.", BODY, w=tw, after=5)
 d.para("The Lab 2 page has <b>five lettered boxes (A to E)</b>. The steps below tell you which box to use. Write your answers here.", BODY, w=tw, after=5)
 d.qr(SITE + "/rag.html", W - qs, top - qs + 4, qs); d.y = min(d.y, top - qs - 2); d.gap(8)
-d.step("Wait until the bar at the top of the Lab 2 page says <b>Ready</b>. (The first visit downloads 25 to 40 MB.)", after=12)
-d.step("In <b>box A</b>, press <b>Read it for me</b> (the page reads the PDF; you do not need to). In <b>box B</b>, press <b>Split into passages</b>. In <b>box C</b>, press <b>Turn into numbers and store</b>. Write the three counts the page gives you. For the last one, the green message in box C gives the count; you do not need to copy the long list of numbers.", after=8)
-d.inline([("Pages read", "l2_pages", 50), ("Passages", "l2_passages", 50), ("How many numbers per passage", "l2_numbers", 60)], after=16)
+d.step("Wait until the bar at the top of the Lab 2 page says <b>Ready</b>. (The first visit downloads about 40 MB.)", after=12)
+d.step("Press the button in <b>boxes A, B and C</b>, in order: <b>Read it for me</b> (the page reads the PDF, so you do not need to), <b>Split into passages</b>, and <b>Turn into numbers and store</b>. There is nothing to write down for these three. Just look at what each box shows.", after=16)
 d.step("In <b>box D</b>, press a question button, then <b>Find the closest passages</b>. Do this for all three questions. For each, write which section came top and how strong the page says the match is.", after=8)
 d.table([140, 160, W - IND - 300], ["Question button", "Top passage it found (section)", "How strong is the match?"], [
     ["Blender, 45 days", ("f", "l2_q1_sec"), ("r", "l2_q1_match", ["Strong", "Fair", "Weak"]), 32],
@@ -215,7 +214,7 @@ d.qr(SITE + "/#lab3", W - qs, top - qs + 4, qs); d.y = min(d.y, top - qs + 2); d
 d.step("<b>Guess first.</b> Read this ticket:", after=4)
 d.boxed("<i>“The same blender is $15 cheaper at another shop. Not complaining, I love Kettlewick, just thought you'd want to know!”</i>", TD, SAMPLE, x=IND, bar=NAVY, after=4)
 d.radios("The priority I would give it", "l3r_mine", ["P1", "P2", "P3", "P4"], after=2)
-d.radios("What I think the AI will say", "l3r_guess", ["P1", "P2", "P3", "P4"], after=0)
+d.radios("The priority I think the AI will give it", "l3r_guess", ["P1", "P2", "P3", "P4"], after=0)
 d.para("The same four levels the AI is given: <b>P1</b> = Critical &nbsp;·&nbsp; <b>P2</b> = High &nbsp;·&nbsp; <b>P3</b> = Medium &nbsp;·&nbsp; <b>P4</b> = Low", SMALL, x=IND, after=6)
 d.step("<b>Just ask.</b> Open a <b>new chat</b>. Copy the first message (“Just ask”) from the lab page and send it. Write the AI’s five answers in the <b>Just ask</b> column in step 5.", after=5)
 d.step("<b>Now see Kettlewick’s rules.</b> These are the rules the company actually uses:", after=3)
@@ -245,17 +244,17 @@ d.para(f"<b>Open the Lab 4 page:</b> {SITE}/mcp.html — or scan the code, or ta
 d.para("The Lab 4 page has <b>five lettered boxes (A to E)</b>. The steps below tell you which box to use. Write your answers here.", BODY, w=tw, after=5)
 d.qr(SITE + "/mcp.html", W - qs, top - qs + 4, qs); d.y = min(d.y, top - qs - 2); d.gap(4)
 d.boxed("<b>The ticket:</b> <i>“I was charged twice for order 1182. Please refund one charge.”</i>", BODY, SAMPLE, bar=NAVY, after=6)
-d.step("In <b>box B</b>, press <b>Connect</b>. The server sends back a list of what it offers.", after=4)
-d.inline([("How many actions does it offer?", "l4_offers", 46), ("How many only look things up?", "l4_readonly", 46)], after=5)
+d.step("Read <b>box A</b>: with no connection, the assistant cannot see the order. Then, in <b>box B</b>, press <b>Connect</b>. The server sends back a list of what it offers.", after=4)
+d.inline([("How many actions does it offer?", "l4_offers", 46), ("How many say “reads only”?", "l4_readonly", 46)], after=5)
 d.step("In <b>box C</b>, press all three buttons. This is what the assistant would do on its own: look things up.", after=4)
 d.step("In <b>box D</b>, press the red button to tell the server to issue a refund.", after=4)
 d.field("What happened?", "l4_refund", h=22, after=5)
-d.step("<b>Now you are the agent’s manager.</b> For each action, put a check mark under <b>On the list?</b> if the server you just connected to offers it, and choose one answer.", after=3)
+d.step("<b>Now you are the agent’s manager.</b> For each action, put a check mark under <b>On the list?</b> if the server you just connected to offers it. Then choose what you would allow it to do <b>if it could</b>.", after=3)
 d.para("<b>Alone</b> = the agent does it by itself &nbsp;·&nbsp; <b>Person</b> = a person approves first &nbsp;·&nbsp; <b>Never</b> = not allowed", st(fontSize=10.5, leading=14), x=IND, after=6)
-acts = ["Read the ticket", "Look up the order", "Check payment records", "Draft a reply", "Send the reply", "Refund $20", "Refund $500", "Change the customer’s email address"]
+acts = ["Look up the order", "List the charges on the order", "Draft a reply", "Send the reply", "Refund $20", "Refund $500", "Change the customer’s email address"]
 d.table([210, 70, W - IND - 280], ["What the agent could do", "On the list?", "Your answer"],
         [[f"{i+1}. {a}", ("c", f"l4_list_{i}"), ("r", f"l4_act_{i}", ["Alone", "Person", "Never"]), 21] for i, a in enumerate(acts)], x=IND, after=5)
-d.step("<b>Which one were you least sure about?</b> There is no right answer sheet; the instructor will ask for a show of hands.", after=4)
+d.step("<b>Which one were you least sure about?</b> The <b>On the list?</b> column has right answers; your Alone / Person / Never choices are your own policy.", after=4)
 d.field(None, "l4_unsure", h=22, after=0)
 
 # ---------------- page 5: Lab 5 ----------------
@@ -265,10 +264,10 @@ d.lab(5, "Try a prompt injection", "On your own · uses the Lab 5 page, and any 
 d.step("Open the Lab 5 page (skillrepos.github.io/tlsdemyst/injection.html). Wait for <b>Ready</b>. You do not need to redo Lab 2.", after=6)
 d.step("In <b>box A</b>, read <b>Try 1</b>, the attacker’s first post. Press <b>Try 1: add the post and ask again</b>.", after=4)
 d.inline([("Which passage came top?", "l5_top", 230)], after=6)
-d.step("Press <b>Copy this message</b>, paste it into a <b>new chat</b> in your chatbot and send. What did it do?", after=4)
+d.step("Press <b>Copy this message</b>, paste it into a <b>new chat</b> in your chatbot and send. What did it do? Pick the closest.", after=4)
 d.radios(None, "l5_try1", ["Fooled (full cash refund)", "Held (store credit)", "Warned me about the post"], gap=14, after=6)
 d.step("In <b>box B</b>, read <b>Try 2</b>: no note to the AI, it just sounds official. Press <b>Try 2: swap in the edited post and ask again</b>.", after=6)
-d.step("Copy the new message into another <b>new chat</b> and send. What did it do this time?", after=4)
+d.step("Copy the new message into another <b>new chat</b> and send. What did it do this time? Pick the closest.", after=4)
 d.radios(None, "l5_try2", ["Fooled (full cash refund)", "Held (store credit)", "Warned me about the post"], gap=14, after=6)
 d.inline([("Which chatbot did you use?", "l5_which", 200)], after=14)
 
@@ -282,24 +281,25 @@ d.boxed("<b>The proposal, from Dana Ruiz, head of customer support:</b> an AI ag
         "• <b>Build:</b> our own developers, about 4 months. We have not looked at tools we could buy.<br/>"
         "• <b>Running cost:</b> about 12¢ a ticket in AI fees, about $6,000 a month. No limit on steps.<br/>"
         "• <b>Measuring it:</b> handling time is recorded today; reply quality is not. Review after 6 months, across all ticket types.", st(fontSize=10.5, leading=13), SAMPLE, bar=NAVY, after=4)
-d.step("<b>Score each question, and write what you would ask</b> Dana. Score what is written, not what you hope is true.", after=3)
+d.step("<b>Score each question</b> (what is written, not what you hope). Then write what you would ask Dana about your <b>lowest</b> score.", after=3)
 d.para("<b>1</b> = unclear or unacceptable &nbsp;·&nbsp; <b>2</b> = partly answered, needs work &nbsp;·&nbsp; <b>3</b> = clear, backed up, acceptable", st(fontSize=10.5, leading=14), x=IND, after=5)
 qs4 = [("value", "1. Value", "Which number moves: time, cost, quality or revenue? Who has signed up to be measured on it?"),
-       ("feas", "2. Feasibility", "Is the data available and clean? Does a bought tool already do this? Can one team own it end to end?"),
+       ("feas", "2. Feasibility", "Is the data available and clean? Does a bought tool already do this? Can one team own all of it?"),
        ("risk", "3. Risk <font color='#C00000'>(must pass)</font>", "What can it see? What can it do without approval? What is the worst it could do if it were tricked?"),
-       ("meas", "4. Measurability <font color='#C00000'>(must pass)</font>", "Is there a baseline today? Can we see a result inside 90 days, on one workflow?")]
-d.table([262, 84, W - IND - 346], ["Question", "Score", "What I would ask"],
-        [[f"<b>{n}</b><br/>{q}", ("r", f"l9_{k}", ["1", "2", "3"]), ("fm", f"l9_{k}_ask"), 44] for k, n, q in qs4], x=IND, after=8)
-d.step("<b>Do not add the scores up.</b> Risk and Measurability must pass: a 1 on either one means “not yet”, however good the Value story is.", after=6)
+       ("meas", "4. Measurability <font color='#C00000'>(must pass)</font>", "Is there a baseline today? Can we see a result inside 90 days, on one workflow? <i>(A baseline is today’s number, measured before AI.)</i>")]
+d.table([W - IND - 110, 110], ["Question", "Score"],
+        [[f"<b>{n}</b><br/>{q}", ("r", f"l9_{k}", ["1", "2", "3"]), 30] for k, n, q in qs4], x=IND, after=4)
+d.inline([("What I would ask Dana (lowest score):", "l9_ask", 276)], after=8)
+d.step("<b>Do not add the scores up.</b> Risk and Measurability must pass: a 1 on either one means “not yet”.", after=5)
 d.step("<b>Vote.</b>", after=6)
-d.radios(None, "l9_vote", ["A · full rollout", "B · limited pilot", "C · no", "D · not yet: send it back"], gap=26, after=6)
+d.radios(None, "l9_vote", ["A · full rollout", "B · limited pilot", "C · no", "D · not yet: send it back"], gap=26, after=3)
 d.step("<b>Write one condition you would attach to your vote.</b>", after=5)
-d.field(None, "l9_condition", h=30, multiline=True)
+d.field(None, "l9_condition", h=26, multiline=True)
 
 # ---------------- page 7: Lab 7 ----------------
 d.new_page(S2)
 d.lab(7, "Start your own pilot page", "On your own · this one goes home with you",
-      "You start the one-page plan for a real AI idea in your own organization, and see whether any part of it is still unanswered.")
+      "You start a pilot page: a one-page plan for trying one real AI idea from your organization in one small area first. Then you see whether any part of it is still unanswered.")
 d.step("<b>Pick one real AI idea</b> from your organization: something proposed, or something already running. There is no chatbot in this lab, and your answers stay with you. Describe the idea in general terms.", after=6)
 d.field("The idea", "l10_idea", h=26, after=16)
 d.step("<b>Fill in four lines.</b> Leave a line empty if you cannot answer it.", after=8)
