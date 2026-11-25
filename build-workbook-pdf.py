@@ -299,7 +299,7 @@ d.field(None, "l9_condition", h=30, multiline=True)
 # ---------------- page 7: Lab 7 ----------------
 d.new_page(S2)
 d.lab(7, "Start your own pilot page", "On your own · this one goes home with you",
-      "You start the one-page plan for a real AI idea in your own organization, and find out which part of it nobody has answered yet.")
+      "You start the one-page plan for a real AI idea in your own organization, and see whether any part of it is still unanswered.")
 d.step("<b>Pick one real AI idea</b> from your organization: something proposed, or something already running. There is no chatbot in this lab, and your answers stay with you. Describe the idea in general terms.", after=6)
 d.field("The idea", "l10_idea", h=26, after=16)
 d.step("<b>Fill in four lines.</b> Leave a line empty if you cannot answer it.", after=8)
@@ -320,10 +320,10 @@ takes = [
  ("1 · Guess the pieces", "You pay by the piece, not by the word. The same meaning in another language takes more pieces. Codes, dates and prices take more again. When a vendor quotes a price “per million tokens”, ask how many tokens your kind of work turns into."),
  ("2 · Real RAG, in your browser", "RAG is a search, then a hand-over. The search matches on meaning, not on matching words: the handbook never says “parcel” or “smashed”. But it always returns something, even when the handbook has no answer (gift cards). The model only sees what the search found."),
  ("3 · Teach it your rules", "The AI did not get smarter between step 2 and step 4. It was told what your company cares about. Without that, it judges by general good sense and by tone, and loud tickets look urgent. When a team says “the AI keeps getting this wrong”, ask: did anyone show it what right looks like?"),
- ("4 · Manage the agent", "Two decisions keep an agent safe: what gets connected (this server offers no refund, so no wording can make the agent issue one), and your policy for what it may do alone among the things it can reach. That policy is rarely written down. Writing it is your job, not the vendor’s."),
+ ("4 · Manage the agent", "Two decisions keep an agent safe: what gets connected (this server offers no refund, so no wording can make the agent issue one), and your policy for what it may do alone among the things it can reach. That policy is often not written down. Writing it is the company’s job, not the vendor’s."),
  ("5 · Try a prompt injection", "The attacker never touched the chatbot. A forum post written to sound like the question got handed over by the search. A clumsy note to the AI often gets caught; a post that just sounds official often does not. Ask of any AI system: what does it search, and who can write there?"),
  ("6 · Score the proposal", "As written, the answer is D, not yet: Value is strong, but Risk scores 1 (outsiders’ messages, customer data, refunds up to $500 with nobody approving, no step limit), and Risk must pass. With conditions it becomes B: a person approves every refund, one ticket category for 90 days, a quality check, a step limit. Change the facts and the answer changes."),
- ("7 · Start your own pilot page", "The line you could not fill in is your first question when you get back."),
+ ("7 · Start your own pilot page", "Any line you could not fill in is your first question when you get back."),
 ]
 for t, body in takes:
     d.boxed(f"<b>{t}.</b> {body}", TAKE, LILAC, after=6, pad=6)

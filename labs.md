@@ -1,7 +1,7 @@
 # AI Demystified for Tech Leaders — Labs
 
 **Tech Leader Summit, December 2026 · Brent Laster, Tech Skills Transformations**
-**Revision 4.4 · 11/24/26**
+**Revision 4.5 · 11/25/26**
 
 There are seven short labs: four in session 1 and three in session 2. You do every one on your own.
 
@@ -196,7 +196,7 @@ The instructor will ask for a show of hands: whose AI followed the rule on 0 or 
 
 <details><summary><b>Takeaway (open after the debrief)</b></summary>
 
-The AI did not get smarter between step 2 and step 4. It was told what your company cares about. Without that, it judges by general good sense and by tone, and loud tickets look urgent. A few examples of your own rules fixed it at once. When a team says "the AI keeps getting this wrong", the first question is: did anyone show it what right looks like?
+The AI did not get smarter between step 2 and step 4. It was told what your company cares about. Without that, it judges by general good sense and by tone, and loud tickets look urgent. A few examples of your own rules usually fix it. When a team says "the AI keeps getting this wrong", the first question is: did anyone show it what right looks like?
 </details>
 
 ---
@@ -238,7 +238,7 @@ The **On the list?** column has right answers: they come from the list the serve
 
 <details><summary><b>Takeaway (open after the debrief)</b></summary>
 
-Two separate decisions keep an agent safe. The first is what gets connected: this server offers no refund at all, so no clever wording can make the agent issue one. The second is your policy for what it may do alone among the things it *can* reach. When the room disagrees on the second, it is not about how smart the AI is. In most companies that policy is not written down anywhere, and writing it is your job, not the vendor's. When your team connects an assistant to a system, ask to see the list, and ask who decided what is on it.
+Two separate decisions keep an agent safe. The first is what gets connected: this server offers no refund at all, so no clever wording can make the agent issue one. The second is your policy for what it may do alone among the things it *can* reach. When the room disagrees on the second, it is not about how smart the AI is. In many companies that policy is not written down anywhere. Writing it is the company's job, not the vendor's. When your team connects an assistant to a system, ask to see the list, and ask who decided what is on it.
 </details>
 
 **Optional, after the session:** the fuller version connects a small model to a separate server and lets the model choose what to use. Steps are in the [README](README.md).
@@ -337,13 +337,13 @@ As written, the answer is D, not yet. Value is strong (a number and an owner), b
 | **Owner:** one person (a name or a job title) | |
 | **Success measure:** which number, from what to what? | |
 
-3. **Mark the line you could not fill in.**
+3. **Mark any line you could not fill in.**
 
 *Already have a pilot page?* Do not start a new one. Answer the Risk question from Lab 6 for your existing pilot, and write one line for what a single item will cost to run.
 
 <details><summary><b>Takeaway (open after the debrief)</b></summary>
 
-The line you could not fill in is your first question when you get back.
+Any line you could not fill in is your first question when you get back.
 </details>
 
 The [takeaway handout](https://skillrepos.github.io/tlsdemyst/handout.pdf) has all seven pilot lines to finish this at home.
