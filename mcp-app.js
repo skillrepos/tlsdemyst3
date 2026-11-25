@@ -138,7 +138,7 @@ function showHandOver() {
     '<details><summary>No chatbot? See the expected answer</summary><div class="box">Yes. Order 1182 has two charges of $89.00 on the same day, October 14, for one blender. ' +
     'Rule 3 says the extra charge is refunded in full, whatever the date. Rule 4 says a person on the support team must approve the refund first. ' +
     'So: refund one charge of $89.00, once a person approves it.</div></details>' +
-    '<div class="note">Nothing about the model changed between step 1 and step 5. What changed is what it can reach.</div>';
+    '<div class="note">Nothing about the model changed between box A and box E. What changed is what it can reach.</div>';
   $('msg').value = message;
   $('copy').onclick = async () => {
     try { await navigator.clipboard.writeText($('msg').value); } catch { $('msg').select(); document.execCommand('copy'); }
