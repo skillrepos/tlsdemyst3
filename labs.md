@@ -1,7 +1,7 @@
 # AI Demystified for Tech Leaders — Labs
 
 **Tech Leader Summit, December 2026 · Brent Laster, Tech Skills Transformations**
-**Revision 4.3 · 11/24/26**
+**Revision 4.4 · 11/24/26**
 
 There are seven short labs: four in session 1 and three in session 2. You do every one on your own.
 
@@ -14,6 +14,7 @@ There are seven short labs: four in session 1 and three in session 2. You do eve
   1. **The lab page:** <https://skillrepos.github.io/tlsdemyst/> — type your answers into the page. They are saved on your own device and are not sent anywhere.
   2. **The fill-in PDF:** download `lab-workbook.pdf` from the lab page and type into it.
   3. **Paper:** a printed copy of the same PDF.
+- **Take-home handout:** <https://skillrepos.github.io/tlsdemyst/handout.pdf> has the four questions, the seven-line pilot checklist, the eight questions to ask and a plain-language glossary.
 - **If your work laptop blocks the lab page, use your phone.**
 - **One rule:** never paste company data into a chatbot. Labs 1–6 use only the sample text in these labs. Lab 7 is about your own work, but it uses no chatbot, and your answers stay with you.
 
@@ -278,7 +279,7 @@ The attacker never touched the chatbot. They wrote a forum post that sounds like
 
 ## Lab 6: Score the proposal
 
-**You need:** nothing (the same four questions are on your takeaway handout)
+**You need:** nothing (the same four questions are on your [takeaway handout](https://skillrepos.github.io/tlsdemyst/handout.pdf))
 
 **Purpose:** This is the main exercise. You use four questions to decide whether to fund an AI proposal.
 
@@ -344,6 +345,8 @@ As written, the answer is D, not yet. Value is strong (a number and an owner), b
 
 The line you could not fill in is your first question when you get back.
 </details>
+
+The [takeaway handout](https://skillrepos.github.io/tlsdemyst/handout.pdf) has all seven pilot lines to finish this at home.
 
 ---
 

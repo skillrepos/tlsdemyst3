@@ -275,7 +275,7 @@ d.inline([("Which chatbot did you use?", "l5_which", 200)], after=14)
 # ---------------- page 6: Lab 6 ----------------
 d.new_page(S2)
 d.lab(6, "Score the proposal", "On your own · the main exercise",
-      "You use four questions to decide whether to fund an AI proposal. The same four are on your takeaway handout.")
+      "You use four questions to decide whether to fund an AI proposal. The same four are on your takeaway handout: skillrepos.github.io/tlsdemyst/handout.pdf")
 d.boxed("<b>The proposal, from Dana Ruiz, head of customer support:</b> an AI agent answers routine tickets on its own. It reads the ticket and the customer’s emails, looks up the order, sends the reply, and can issue refunds up to $500 without asking anyone.<br/>"
         "• <b>Why:</b> 50,000 tickets a month; a person takes 9 minutes on each. Target: under 2 minutes for routine tickets. I will own that number.<br/>"
         "• <b>Data:</b> three years of tickets in our help desk. Two versions of the refund policy are in use; nobody has said which is current.<br/>"
