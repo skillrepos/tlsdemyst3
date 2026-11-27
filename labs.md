@@ -1,7 +1,7 @@
 # AI Demystified for Tech Leaders — Labs
 
 **Tech Leader Summit, December 2026 · Brent Laster, Tech Skills Transformations**
-**Revision 4.7 · 11/27/26**
+**Revision 4.8 · 11/27/26**
 
 There are seven short labs: four in session 1 and three in session 2. You do every one on your own.
 
@@ -22,7 +22,7 @@ Kettlewick is a made-up shop. Its orders, customers and policies are samples for
 | 3 | Teach it your rules | Any chatbot |
 | 4 | Manage the agent | Lab 4 page |
 | **Session 2** | | |
-| 5 | Try a prompt injection | Lab 5 page and any chatbot |
+| 5 | See the top AI security risk | Lab 5 page and any chatbot |
 | 6 | Score the proposal | Nothing |
 | 7 | Start your own pilot page | Nothing |
 
@@ -238,11 +238,11 @@ Two separate decisions keep an agent safe. The first is what gets connected: thi
 
 # Session 2: leading it
 
-## Lab 5: Try a prompt injection
+## Lab 5: See the top AI security risk
 
 **You need:** the Lab 5 page: <https://skillrepos.github.io/tlsdemyst/injection.html>, and any chatbot (ChatGPT, Copilot, Gemini, Claude)
 
-**Purpose:** "Prompt injection" means slipping instructions, or false facts, into something the AI reads. In Lab 2 you saw that the chatbot only sees what the search finds. Kettlewick's assistant also searches its community forum, where anyone with an account can post. In this lab someone uses that to get their own text into the search.
+**Purpose:** "Prompt injection" means slipping instructions, or false facts, into something the AI reads. It is the top risk on OWASP's list for AI applications. In Lab 2 you saw that the chatbot only sees what the search finds. Kettlewick's assistant also searches its community forum, where anyone with an account can post. In this lab someone uses that to get their own text into the search.
 
 The Lab 5 page has two lettered boxes, A and B.
 

@@ -259,8 +259,8 @@ d.field(None, "l4_unsure", h=22, after=0)
 
 # ---------------- page 5: Lab 5 ----------------
 d.new_page(S2)
-d.lab(5, "Try a prompt injection", "On your own · uses the Lab 5 page, and any chatbot (ChatGPT, Copilot, Gemini, Claude)",
-      "“Prompt injection” means slipping instructions, or false facts, into something the AI reads. Kettlewick’s assistant also searches its community forum, where anyone can post. Here someone uses that to get their own text into the search.")
+d.lab(5, "See the top AI security risk", "On your own · uses the Lab 5 page, and any chatbot (ChatGPT, Copilot, Gemini, Claude)",
+      "“Prompt injection” means slipping instructions, or false facts, into something the AI reads. It is the top risk on OWASP’s list for AI applications. Kettlewick’s assistant also searches its community forum, where anyone can post. Here someone uses that to get their own text into the search.")
 d.step("Open the Lab 5 page (skillrepos.github.io/tlsdemyst/injection.html). Wait for <b>Ready</b>. You do not need to redo Lab 2.", after=6)
 d.step("In <b>box A</b>, read <b>Try 1</b>, the attacker’s first post. Press <b>Try 1: add the post and ask again</b>.", after=4)
 d.inline([("Which passage came top?", "l5_top", 230)], after=6)
@@ -321,7 +321,7 @@ takes = [
  ("2 · Real RAG, in your browser", "RAG is a search, then a hand-over. The search matches on meaning, not on matching words: the handbook never says “parcel” or “smashed”. But it always returns something, even when the handbook has no answer (gift cards). The model only sees what the search found."),
  ("3 · Teach it your rules", "The AI did not get smarter between step 2 and step 4. It was told what your company cares about. Without that, it judges by general good sense and by tone, and loud tickets look urgent. When a team says “the AI keeps getting this wrong”, ask: did anyone show it what right looks like?"),
  ("4 · Manage the agent", "Two decisions keep an agent safe: what gets connected (this server offers no refund, so no wording can make the agent issue one), and your policy for what it may do alone among the things it can reach. That policy is often not written down. Writing it is the company’s job, not the vendor’s."),
- ("5 · Try a prompt injection", "The attacker never touched the chatbot. A forum post written to sound like the question got handed over by the search. A clumsy note to the AI often gets caught; a post that just sounds official often does not. Ask of any AI system: what does it search, and who can write there?"),
+ ("5 · See the top AI security risk", "The attacker never touched the chatbot. A forum post written to sound like the question got handed over by the search. A clumsy note to the AI often gets caught; a post that just sounds official often does not. Ask of any AI system: what does it search, and who can write there?"),
  ("6 · Score the proposal", "As written, the answer is D, not yet: Value is strong, but Risk scores 1 (outsiders’ messages, customer data, refunds up to $500 with nobody approving, no step limit), and Risk must pass. With conditions it becomes B: a person approves every refund, one ticket category for 90 days, a quality check, a step limit. Change the facts and the answer changes."),
  ("7 · Start your own pilot page", "Any line you could not fill in is your first question when you get back."),
 ]
