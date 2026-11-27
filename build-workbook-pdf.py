@@ -170,18 +170,18 @@ d.qr(SITE, W - qs, top - qs, qs)
 d.y = min(d.y, top - qs - 6)
 d.boxed("<b>One rule: never paste company data into a chatbot.</b> Labs 1–6 use only the sample text in these labs. Lab 7 is about your own work, but it uses no chatbot, and your answers stay with you. Kettlewick is a made-up shop.", st(fontSize=10.5, leading=14, textColor=colors.HexColor("#5A4500")), YEL, YLINE, after=16)
 
-d.lab(1, "Guess the pieces", "On your own · uses the lab page (or platform.openai.com/tokenizer)",
-      "AI is billed by the “token”: a piece of a word. Here you find out how many pieces three short lines are cut into, and why a short line can cost more than a long one.")
-d.step("<b>Guess first.</b> For each line in the table, write how many pieces you think it will be cut into. Line C is the shortest of the three.")
-d.step(f"<b>Then count.</b> On the lab page ({SITE}), go to Lab 1, type your guess and press <b>Count the pieces</b>. Write the real count next to your guess.", after=3)
+d.lab(1, "Estimate the tokens", "On your own · uses the lab page (or platform.openai.com/tokenizer)",
+      "AI is billed by the “token”: a piece of a word. Here you find out how many tokens three short lines are cut into, and why a short line can cost more than a long one.")
+d.step("<b>Estimate first.</b> For each line in the table, write how many tokens you think it takes. Line C is the shortest of the three.")
+d.step(f"<b>Then count.</b> On the lab page ({SITE}), go to Lab 1, type your estimate and press <b>Count the tokens</b>. Write the real count beside it.", after=3)
 d.para("No lab page? Open platform.openai.com/tokenizer, type each line in exactly, and read the number under “Tokens”.", SMALL, x=IND, after=8)
-d.table([22, 300, 66, 80], ["", "The line", "Your guess", "Pieces (tokens)"], [
+d.table([22, 300, 66, 80], ["", "The line", "Estimate", "Tokens"], [
     [("b", "A"), "My blender arrived broken. Please send a replacement.<br/><font size=9 color='#4A5360'>A customer’s message in English</font>", ("f", "l1_a_guess"), ("f", "l1_a_count"), 38],
     [("b", "B"), "Mi licuadora llegó rota. Por favor, envíen un reemplazo.<br/><font size=9 color='#4A5360'>The same message in Spanish</font>", ("f", "l1_b_guess"), ("f", "l1_b_count"), 38],
     [("b", "C"), "ORD-2207 / KW-BLND-89 / 2026-11-20 / $89.00<br/><font size=9 color='#4A5360'>An order record</font>", ("f", "l1_c_guess"), ("f", "l1_c_count"), 38],
 ], x=IND, after=12)
 d.step("<b>Answer two questions.</b>", after=6)
-d.radios("Which line had the most pieces?", "l1_most", ["A", "B", "C"])
+d.radios("Which line had the most tokens?", "l1_most", ["A", "B", "C"])
 d.radios("Was it the longest line?", "l1_longest", ["Yes", "No"])
 
 # ---------------- page 2: Lab 2 ----------------
@@ -317,7 +317,7 @@ d.new_page("Both sessions")
 d.c.setFillColor(NAVY); d.c.setFont("Helvetica-Bold", 20); d.c.drawString(M, d.y - 18, "Takeaways"); d.y -= 30
 d.para("One for each lab. Read each one after its debrief.", SMALL, after=10)
 takes = [
- ("1 · Guess the pieces", "You pay by the piece, not by the word. The same meaning in another language takes more pieces. Codes, dates and prices take more again. When a vendor quotes a price “per million tokens”, ask how many tokens your kind of work turns into."),
+ ("1 · Estimate the tokens", "You pay by the token, not by the word. The same meaning in another language takes more tokens. Codes, dates and prices take more again. When a vendor quotes a price “per million tokens”, ask how many tokens your kind of work turns into."),
  ("2 · Real RAG, in your browser", "RAG is a search, then a hand-over. The search matches on meaning, not on matching words: the handbook never says “parcel” or “smashed”. But it always returns something, even when the handbook has no answer (gift cards). The model only sees what the search found."),
  ("3 · Teach it your rules", "The AI did not get smarter between step 2 and step 4. It was told what your company cares about. Without that, it judges by general good sense and by tone, and loud tickets look urgent. When a team says “the AI keeps getting this wrong”, ask: did anyone show it what right looks like?"),
  ("4 · Manage the agent", "Two decisions keep an agent safe: what gets connected (this server offers no refund, so no wording can make the agent issue one), and your policy for what it may do alone among the things it can reach. That policy is often not written down. Writing it is the company’s job, not the vendor’s."),

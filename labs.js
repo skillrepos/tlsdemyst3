@@ -64,7 +64,7 @@ function restore() {
   refresh();
 }
 function refresh() {
-  // Lab 1: the count button needs a guess first
+  // Lab 1: the count button needs an estimate first
   for (const item of document.querySelectorAll('[data-line]')) {
     item.querySelector('.countbtn').disabled = item.querySelector('.guess').value === '';
   }
@@ -116,7 +116,7 @@ $('ownText').addEventListener('input', () => {
     try {
       const t = await loadTokenizer(); const parts = t.pieces(text);
       showPieces($('ownTok'), parts);
-      $('ownCount').textContent = parts.length + (parts.length === 1 ? ' piece' : ' pieces') + ' for ' + text.length + ' characters. A dot marks a space.';
+      $('ownCount').textContent = parts.length + (parts.length === 1 ? ' token' : ' tokens') + ' for ' + text.length + ' characters. A dot marks a space.';
     } catch { $('ownCount').textContent = 'The counter could not load.'; }
   }, 200);
 });

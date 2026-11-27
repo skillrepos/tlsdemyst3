@@ -1,7 +1,7 @@
 # AI Demystified for Tech Leaders — Labs
 
 **Tech Leader Summit, December 2026 · Brent Laster, Tech Skills Transformations**
-**Revision 4.6 · 11/25/26**
+**Revision 4.7 · 11/27/26**
 
 There are seven short labs: four in session 1 and three in session 2. You do every one on your own.
 
@@ -17,7 +17,7 @@ Kettlewick is a made-up shop. Its orders, customers and policies are samples for
 | Lab | Title | You need |
 |---|---|---|
 | **Session 1** | | |
-| 1 | Guess the pieces | Lab page (or OpenAI's tokenizer page) |
+| 1 | Estimate the tokens | Lab page (or OpenAI's tokenizer page) |
 | 2 | Real RAG, in your browser | Lab 2 page |
 | 3 | Teach it your rules | Any chatbot |
 | 4 | Manage the agent | Lab 4 page |
@@ -30,11 +30,11 @@ Kettlewick is a made-up shop. Its orders, customers and policies are samples for
 
 # Session 1: the technology
 
-## Lab 1: Guess the pieces
+## Lab 1: Estimate the tokens
 
 **You need:** the lab page, or <https://platform.openai.com/tokenizer>
 
-**Purpose:** AI is billed by the "token": a piece of a word. In this lab you find out how many pieces three short lines turn into, and why a short line can cost more than a long one.
+**Purpose:** AI is billed by the "token": a piece of a word. In this lab you find out how many tokens three short lines turn into, and why a short line can cost more than a long one.
 
 The three lines:
 
@@ -46,17 +46,17 @@ The three lines:
 
 Line C is the shortest of the three.
 
-1. **Guess first.** For each line, write down how many pieces you think it will be cut into.
+1. **Estimate first.** For each line, write down how many tokens you think it will be cut into.
 
-2. **Count.** On the lab page, press **Count the pieces** next to each line. (If you are using OpenAI's tokenizer page instead, type each line in and read the number under "Tokens".)
+2. **Count.** On the lab page, press **Count the tokens** next to each line. (If you are using OpenAI's tokenizer page instead, type each line in and read the number under "Tokens".)
 
-3. Write the real count next to your guess.
+3. Write the real count next to your estimate.
 
-4. Answer two questions: Which line had the most pieces? Was it the longest line?
+4. Answer two questions: Which line had the most tokens? Was it the longest line?
 
 <details><summary><b>Takeaway (open after the debrief)</b></summary>
 
-You pay by the piece, not by the word. The same meaning in another language takes more pieces. Codes, dates and prices take more again. When a vendor quotes a price "per million tokens", ask how many tokens your kind of work turns into.
+You pay by the token, not by the word. The same meaning in another language takes more tokens. Codes, dates and prices take more again. When a vendor quotes a price "per million tokens", ask how many tokens your kind of work turns into.
 </details>
 
 ---
